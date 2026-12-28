@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
 <title>Kornia news</title>
-<link>https://www.kornia.org/#news</link>
+<link>https://www.kornia.org/news/</link>
 <description>Releases, talks and milestones across the Kornia ecosystem</description>
 <language>en</language>
 <atom:link href="https://www.kornia.org/feed.xml" rel="self" type="application/rss+xml"/>
@@ -62,6 +62,15 @@
 <pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
 <category>kornia-rs</category>
 <description>Re-releases the 0.1.15 milestone (yanked for semver breaking changes) under 0.2: a workspace-wide security audit, byte-exact CPU/CUDA &lt;code&gt;StereoRectifier&lt;/code&gt;, bit-exact CUDA and NEON SIFT matching &lt;code&gt;cv::SIFT&lt;/code&gt;, the new &lt;code&gt;kornia-calib&lt;/code&gt; multi-camera calibration crate, Schur BA with intrinsics and SPRT RANSAC, CUDA &lt;code&gt;remap&lt;/code&gt;, unified/pinned CUDA allocators, 5.7x RVL/RVLD depth compression, and Windows ARM64 Python wheels. Simplifies &lt;code&gt;Image&lt;/code&gt; and &lt;code&gt;Tensor&lt;/code&gt; by removing the compile-time allocator type parameter.</description>
+</item>
+<item>
+<title>GSoC 2026: GPU acceleration for kornia-rs</title>
+<link>https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-08-22/GSoC 2026: GPU acceleration for kornia-rs</guid>
+<pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+<category>kornia-rs</category>
+<category>community</category>
+<description>Inchara J writes up building a CUDA backend for &lt;code&gt;kornia-rs&lt;/code&gt; (resize, warp, remap and colour kernels), benchmarks against CPU and OpenCV, and three optimizations that turned out to be wrong.</description>
 </item>
 <item>
 <title>kornia-slam: visual-inertial bundle adjustment lands</title>
@@ -223,6 +232,22 @@
 <category>kornia-rs</category>
 <category>community</category>
 <description>A new repository collecting dora-rs nodes maintained by Kornia, making the library usable directly inside dora robotics dataflows.</description>
+</item>
+<item>
+<title>Image Registration with Kornia and PyTorch on GPU</title>
+<link>https://www.kornia.org/blog/image-registration/</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2021-09-09/Image Registration with Kornia and PyTorch on GPU</guid>
+<pubDate>Thu, 09 Sep 2021 00:00:00 +0000</pubDate>
+<category>kornia</category>
+<description>Introduces the &lt;code&gt;ImageRegistrator&lt;/code&gt; high-level API for aligning images on the GPU by direct gradient optimization with PyTorch autograd.</description>
+</item>
+<item>
+<title>Kornia v0.5.5 released</title>
+<link>https://www.kornia.org/blog/kornia-release-055/</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2021-06-27/Kornia v0.5.5 released</guid>
+<pubDate>Sun, 27 Jun 2021 00:00:00 +0000</pubDate>
+<category>kornia</category>
+<description>Adds PyTorch 1.9.0 support, a stereo camera interface, &lt;code&gt;random_apply&lt;/code&gt; for augmentation containers, visual documentation examples and bug fixes.</description>
 </item>
 </channel>
 </rss>

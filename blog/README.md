@@ -17,6 +17,8 @@ Source posts live as plain Markdown files in `blog/posts/` and images live in `b
    ---
 
    Write your post in Markdown. Reference images as `![Alt text](../images/your_image.png)`.
+
+   Set `archived: true` in frontmatter to keep an older announcement live at `/blog/<slug>/` while excluding it from `/blog/index.html`, `/blog/feed.xml`, and active post prev/next navigation.
    ```
 
 2. Build the static HTML pages and RSS feed:

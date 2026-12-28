@@ -5,6 +5,7 @@ description: Kornia - Open Source Differentiable Computer Vision Library for PyT
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 **Kornia team** is happy to announce the release for v0.5.5.
@@ -48,9 +49,9 @@ Visit our documentation here: [https://kornia.readthedocs.io/en/latest/enhance.h
 
 Visit our website 🚀 [www.kornia.org](https://www.kornia.org/) 🚀
 
-Give us a star in Github ⭐️ [https://github.com/kornia/kornia/stargazers](https://github.com/kornia/kornia/stargazers) ⭐️
+Give us a star on GitHub: [https://github.com/kornia/kornia](https://github.com/kornia/kornia)
 
-Follow us on Twitter 🐦 [https://twitter.com/kornia_foss](https://twitter.com/kornia_foss) 🐦
+Follow us on X: [https://x.com/kornia_foss](https://x.com/kornia_foss)
 
 Donate (@opencollective) 🙏 [https://opencollective.com/kornia](https://opencollective.com/kornia) 🙏
 

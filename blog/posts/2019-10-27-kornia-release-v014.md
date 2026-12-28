@@ -5,6 +5,7 @@ description: Kornia - Open Source Differentiable Computer Vision Library for PyT
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 We have just released **Kornia: a differentiable computer vision library for PyTorch**.

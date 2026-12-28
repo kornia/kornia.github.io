@@ -47,7 +47,7 @@ def main():
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "<channel>",
         "<title>Kornia news</title>",
-        f"<link>{SITE}#news</link>",
+        f"<link>{SITE}news/</link>",
         "<description>Releases, talks and milestones across the Kornia ecosystem</description>",
         "<language>en</language>",
         f'<atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>',
@@ -55,7 +55,7 @@ def main():
     if items:
         out.append(f"<lastBuildDate>{format_datetime(items[0][0])}</lastBuildDate>")
     for when, item in items:
-        link = item.get("link") or f"{SITE}#news"
+        link = item.get("link") or f"{SITE}news/"
         guid = f"{SITE}news/{when.date().isoformat()}/{escape(item['title'])}"
         out += [
             "<item>",

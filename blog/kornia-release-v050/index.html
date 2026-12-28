@@ -153,7 +153,11 @@
                         </a>
                         <a href="../../blog/">
                             <span class="nav-dd-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering notes and release stories</span></span>
+                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering reports and stories</span></span>
+                        </a>
+                        <a href="../../news/">
+                            <span class="nav-dd-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">News</span><span class="nav-dd-desc">Releases and milestones</span></span>
                         </a>
                     </div>
                 </div>
@@ -193,7 +197,7 @@
     <main class="subpage blog-post-page">
         <section class="page-head blog-post-head">
             <div class="page-head-inner">
-                <a class="blog-back" href="../">&larr; All blog posts</a>
+                <a class="blog-back" href="../../news/">&larr; All news</a>
                 <div class="blog-meta">
                     <time datetime="2021-03-17">17 Mar 2021</time>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
@@ -210,6 +214,9 @@
             <div class="rail-main">
                 <section class="blog-body">
                     <div class="blog-inner">
+                        <aside class="blog-archive-notice" aria-label="Historical notice">
+                            <p><strong>Historical archive (2021):</strong> This announcement is preserved at its original URL as part of the Kornia News archive. See <a href="../../news/">News</a> for recent releases and updates.</p>
+                        </aside>
                         <article class="blog-article">
 <p>In this release we have focused on bringing more classic Computer Vision functionalities to the PyTorch ecosystem, like morphological operators and more diversity with Deep Local Descriptors, color conversions and drawing functions. In addition, we have worked towards improving the integration with TPU and better support with Torchscript.</p>
 <h2 id="sec-morphological-operators">Morphological Operators</h2>
@@ -222,7 +229,7 @@ plot_morph_image(dilated_image)  # Plot
 </code></pre>
 <p><img alt="Morphological operators applied to cat images" src="../images/morphology_cats.png"></p>
 <p>See a full tutorial here:
-<a href="https://github.com/kornia/tutorials/blob/master/source/morphology_101.ipynb" target="_blank" rel="noopener">https://github.com/kornia/tutorials/blob/master/source/morphology_101.ipynb</a></p>
+<a href="https://github.com/kornia/tutorials/blob/dcb00af6dea5ce932bdf606fb4638e57ba561877/nbs/morphology_101.ipynb" target="_blank" rel="noopener">https://github.com/kornia/tutorials/blob/dcb00af6dea5ce932bdf606fb4638e57ba561877/nbs/morphology_101.ipynb</a></p>
 <h2 id="sec-deep-descriptors">Deep Descriptors</h2>
 <p>We have added a set of local feature-related models: <code>MKDDescriptor</code> #841 implemented and ported to kornia by <a href="https://github.com/manyids2" target="_blank" rel="noopener">@manyids2</a>; also we ported <code>TFeat</code>, <code>AffNet</code>, <code>OriNet</code> from authors repos #846.</p>
 <p>Here is a <a href="https://github.com/kornia/kornia-examples/blob/master/MKD_TFeat_descriptors_in_kornia.ipynb" target="_blank" rel="noopener">notebook</a>, showing the usage and benefits of new features. We also show how to seamlessly integrate kornia and opencv code via new conversion library <a href="https://github.com/ducha-aiki/kornia_moons" target="_blank" rel="noopener"><code>kornia_moons</code></a>.</p>
@@ -250,7 +257,7 @@ out = aug_list(input)
 <p>See a full example in the following Colab:
 <a href="https://colab.research.google.com/drive/12dmHNkvEQrG-PHElbCXT9FgCr_aAGQSI?usp=sharing" target="_blank" rel="noopener">https://colab.research.google.com/drive/12dmHNkvEQrG-PHElbCXT9FgCr_aAGQSI?usp=sharing</a></p>
 <h2 id="sec-draw-functions">Draw functions</h2>
-<p>We include an experimental functionality <a href="https://kornia.readthedocs.io/en/latest/utils.html#kornia.utils.draw_rectangle" target="_blank" rel="noopener"><code>draw_rectangle</code></a> implemented in pure <code>torch.tensor</code>. Contributed by <a href="https://github.com/mmathew23" target="_blank" rel="noopener">@mmathew23</a>.</p>
+<p>We include an experimental functionality <a href="https://github.com/kornia/kornia/blob/v0.5.0/kornia/utils/draw.py#L5" target="_blank" rel="noopener"><code>draw_rectangle</code></a> implemented in pure <code>torch.tensor</code>. Contributed by <a href="https://github.com/mmathew23" target="_blank" rel="noopener">@mmathew23</a>.</p>
 <pre><code class="language-python">rects = torch.tensor([[[110., 50., 310., 275.], [325., 100., 435., 275.]]])
 color = torch.tensor([255., 0., 0.])
 
@@ -300,16 +307,6 @@ This comes from the motivation to match the behavior of the warping functions wi
 <a href="https://github.com/kornia/kornia/blob/master/CHANGELOG.md" target="_blank" rel="noopener">https://github.com/kornia/kornia/blob/master/CHANGELOG.md</a></p>
 <p>Thanks to all our contributors!!! 😎</p>
                         </article>
-                <nav class="blog-pager" aria-label="Post navigation">
-                    <a class="blog-pager__link" href="../kornia-roadmap-v060/">
-                        <span class="blog-pager__label">&larr; Newer</span>
-                        <span class="blog-pager__title">Roadmap Kornia v0.6.0!</span>
-                    </a>
-                    <a class="blog-pager__link blog-pager__link--next" href="../kornia-release-v041/">
-                        <span class="blog-pager__label">Older &rarr;</span>
-                        <span class="blog-pager__title">Kornia v0.4.1 release</span>
-                    </a>
-                </nav>
                     </div>
                 </section>
             </div>

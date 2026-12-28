@@ -153,7 +153,11 @@
                         </a>
                         <a href="../../blog/">
                             <span class="nav-dd-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering notes and release stories</span></span>
+                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering reports and stories</span></span>
+                        </a>
+                        <a href="../../news/">
+                            <span class="nav-dd-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">News</span><span class="nav-dd-desc">Releases and milestones</span></span>
                         </a>
                     </div>
                 </div>
@@ -193,7 +197,7 @@
     <main class="subpage blog-post-page">
         <section class="page-head blog-post-head">
             <div class="page-head-inner">
-                <a class="blog-back" href="../">&larr; All blog posts</a>
+                <a class="blog-back" href="../../news/">&larr; All news</a>
                 <div class="blog-meta">
                     <time datetime="2021-09-09">9 Sep 2021</time>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
@@ -210,9 +214,12 @@
             <div class="rail-main">
                 <section class="blog-body">
                     <div class="blog-inner">
+                        <aside class="blog-archive-notice" aria-label="Historical notice">
+                            <p><strong>Historical archive (2021):</strong> This announcement is preserved at its original URL as part of the Kornia News archive. See <a href="../../news/">News</a> for recent releases and updates. For the current runnable walkthrough, see the <a href="https://www.kornia.org/tutorials/nbs/image_registration.html">Image Registration tutorial</a>.</p>
+                        </aside>
                         <article class="blog-article">
 <p>Dear kornians,</p>
-<p>As previously announced, we are starting to include more high level APIs in <a href="https://kornia.readthedocs.io/en/latest/tasks.html" target="_blank" rel="noopener">Kornia</a> to help developers and researchers create innovative applications for Computer Vision.</p>
+<p>As previously announced, we are starting to include more high level APIs in <a href="https://kornia.readthedocs.io/en/latest/geometry.transform.html" target="_blank" rel="noopener">Kornia</a> to help developers and researchers create innovative applications for Computer Vision.</p>
 <p><img alt="Kornia logo" src="../images/kornia_logo.png"></p>
 <p>The first release in that direction is our <a href="https://kornia.readthedocs.io/en/latest/geometry.transform.html#kornia.geometry.transform.image_registrator.ImageRegistrator" target="_blank" rel="noopener">ImageRegistration</a> API that leverages PyTorch Autograd engine and the GPU power to solve by direct optimization the problem of aligning two images on the fly.</p>
 <pre><code class="language-python">import kornia.geometry as KG
@@ -223,7 +230,7 @@ model, interm = registrator.register(img1, img2, output_intermediate_models=True
 <p>Image registration is the process of transforming different sets of data into one coordinate system. Data may be multiple photographs, data from different sensors, times, depths, or viewpoints. It is used in computer vision, medical imaging, and compiling and analyzing images and data from satellites. Registration is necessary in order to be able to compare or integrate the data obtained from these different measurements.</p>
 <p><img alt="Medical image registration alignment animation" src="../images/medical_registration.gif"></p>
 <p>Learn more @ Papers with Code: <a href="https://paperswithcode.com/task/image-registration" target="_blank" rel="noopener">https://paperswithcode.com/task/image-registration</a></p>
-<p>Finally, in order to create a more advanced application e.g. for computational photography you can refer to our <a href="https://kornia.readthedocs.io/en/latest/tasks.html" target="_blank" rel="noopener">documentation</a> and <a href="https://kornia-tutorials.readthedocs.io/en/latest/image_registration.html" target="_blank" rel="noopener">tutorials</a>.</p>
+<p>Finally, in order to create a more advanced application e.g. for computational photography you can refer to our <a href="https://kornia.readthedocs.io/en/latest/geometry.transform.html" target="_blank" rel="noopener">documentation</a> and <a href="https://www.kornia.org/tutorials/nbs/image_registration.html" target="_blank" rel="noopener">runnable tutorial</a>.</p>
 <div class="blog-video">
   <iframe src="https://www.youtube.com/embed/Re1q6vRfZac" title="Image Registration with Kornia and PyTorch on GPU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
@@ -231,21 +238,10 @@ model, interm = registrator.register(img1, img2, output_intermediate_models=True
 <p>Stay tuned for upcoming news and projects around the #kornia universe.</p>
 <hr>
 <p>Visit our website 🚀 <a href="https://www.kornia.org/" target="_blank" rel="noopener">www.kornia.org</a> 🚀</p>
-<p>Give us a star in Github ⭐️ <a href="https://github.com/kornia/kornia/stargazers" target="_blank" rel="noopener">https://github.com/kornia/kornia/stargazers</a> ⭐️</p>
-<p>Follow us on Twitter 🐦 <a href="https://twitter.com/kornia_foss" target="_blank" rel="noopener">https://twitter.com/kornia_foss</a> 🐦</p>
+<p>Give us a star on GitHub: <a href="https://github.com/kornia/kornia" target="_blank" rel="noopener">https://github.com/kornia/kornia</a></p>
+<p>Follow us on X: <a href="https://x.com/kornia_foss" target="_blank" rel="noopener">https://x.com/kornia_foss</a></p>
 <p>Donate (@opencollective) 🙏 <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">https://opencollective.com/kornia</a> 🙏</p>
-<p>Join our community: <a href="https://www.librecv.org/" target="_blank" rel="noopener">www.librecv.org</a></p>
                         </article>
-                <nav class="blog-pager" aria-label="Post navigation">
-                    <a class="blog-pager__link" href="../gsoc-2026-gpu-acceleration-kornia-rs/">
-                        <span class="blog-pager__label">&larr; Newer</span>
-                        <span class="blog-pager__title">GSoC 2026: GPU acceleration for kornia-rs</span>
-                    </a>
-                    <a class="blog-pager__link blog-pager__link--next" href="../kornia-release-055/">
-                        <span class="blog-pager__label">Older &rarr;</span>
-                        <span class="blog-pager__title">Kornia 0.5.5 release</span>
-                    </a>
-                </nav>
                     </div>
                 </section>
             </div>

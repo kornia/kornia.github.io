@@ -222,6 +222,11 @@ def validate_news(data) -> None:
         for t in item.get("tags", []):
             if t not in known:
                 error(f"{where}: tag {t!r} is not declared in the top-level 'tags' list")
+        link = item.get("link")
+        if link:
+            parsed = urlparse(link)
+            if parsed.scheme not in ("http", "https") or not parsed.netloc:
+                error(f"{where}: link {link!r} must be an absolute http(s) URL")
 
 
 def validate_stats(data) -> None:
@@ -288,6 +293,11 @@ def main() -> int:
     pages = sorted(ROOT.glob("*.html"))
     if not pages:
         error("no .html files found at the repository root")
+
+    # Include the blog index, every blog article, and the news page.
+    extra = [ROOT / "news" / "index.html", ROOT / "blog" / "index.html"]
+    extra.extend(sorted(ROOT.glob("blog/*/index.html")))
+    pages = sorted(set(pages) | {p for p in extra if p.exists()})
 
     for page in pages:
         check_page(page)

@@ -5,6 +5,7 @@ description: 3D augmentations, volumetric data, local features matching, homogra
 categories: [release]
 image: match_kornia.png
 author: The Kornia team
+archived: true
 ---
 
 **Kornia team** is happy to announce the release for v0.4.0.

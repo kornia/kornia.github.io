@@ -5,6 +5,7 @@ description: A long time ago in a galaxy far, far away...
 categories: [community, announcement]
 image: kornia_planet.png
 author: The Kornia team
+archived: true
 ---
 
 ## "A long time ago in a galaxy far, far away..."

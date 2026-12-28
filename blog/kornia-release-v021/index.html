@@ -153,7 +153,11 @@
                         </a>
                         <a href="../../blog/">
                             <span class="nav-dd-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering notes and release stories</span></span>
+                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering reports and stories</span></span>
+                        </a>
+                        <a href="../../news/">
+                            <span class="nav-dd-icon"><i class="fas fa-bolt" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">News</span><span class="nav-dd-desc">Releases and milestones</span></span>
                         </a>
                     </div>
                 </div>
@@ -193,7 +197,7 @@
     <main class="subpage blog-post-page">
         <section class="page-head blog-post-head">
             <div class="page-head-inner">
-                <a class="blog-back" href="../">&larr; All blog posts</a>
+                <a class="blog-back" href="../../news/">&larr; All news</a>
                 <div class="blog-meta">
                     <time datetime="2020-04-21">21 Apr 2020</time>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
@@ -210,6 +214,9 @@
             <div class="rail-main">
                 <section class="blog-body">
                     <div class="blog-inner">
+                        <aside class="blog-archive-notice" aria-label="Historical notice">
+                            <p><strong>Historical archive (2020):</strong> This announcement is preserved at its original URL as part of the Kornia News archive. See <a href="../../news/">News</a> for recent releases and updates.</p>
+                        </aside>
                         <article class="blog-article">
 <p>In this release we support compatibility between <code>kornia.augmentation</code> and <code>torchvision.transforms</code>.</p>
 <p>We now support all the same existing operations with <code>torch.Tensor</code> in the GPU with extra features such as returning for each operator the transformation matrix generated to produce such transformation.</p>
@@ -237,7 +244,7 @@ transform_fcn = T.transforms.Compose([
 <p>Check this Google Colab to see how to reproduce same results <a href="https://colab.research.google.com/drive/1T20UNAG4SdlE2n2wstuhiewve5Q81VpS#revisionId=0B4unZG1uMc-WdzZqaStjVzZ1U0hHOHphQkgvcGFCZ1RlUzJvPQ" target="_blank" rel="noopener">[Colab]</a></p>
 <h2 id="sec-kornia-augmentation-as-a-framework"><code>kornia.augmentation</code> as a framework</h2>
 <p>In addition, we have re-designed <code>kornia.augmentation</code> such in a way that users can easily contribute with more operators, or just use it as a framework to create their custom operators.</p>
-<p>Each of the <code>kornia.augmentation</code> modules inherit from <a href="https://github.com/kornia/kornia/blob/master/kornia/augmentation/augmentation.py#L23" target="_blank" rel="noopener"><code>AugmentationBase</code></a> and one can easily define a new operator by creating a subclass and overriding a couple of methods.</p>
+<p>Each of the <code>kornia.augmentation</code> modules inherit from <a href="https://github.com/kornia/kornia/blob/v0.2.1/kornia/augmentation/augmentation.py#L23" target="_blank" rel="noopener"><code>AugmentationBase</code></a> and one can easily define a new operator by creating a subclass and overriding a couple of methods.</p>
 <p>Let's take a look at a custom <code>MyRandomRotation</code>. The class inherits from <code>AugmentationBase</code> making it a <code>nn.Module</code> so that it can be stacked in a <code>nn.Sequential</code> to compute chained transformations.</p>
 <p>To implement a new functionality two things are needed: override <strong>get_params</strong> and <strong>apply</strong>.</p>
 <p>The <code>get_params</code> receives the shape of the input tensor and returns a dictionary with the parameters to use in the <code>apply</code> function.</p>
@@ -279,16 +286,6 @@ img2, transform = aug(img1)  # BxDxHxW - Bx3x3
 <p>Have a happy coding day 😎</p>
 <p><strong>The Kornia team</strong></p>
                         </article>
-                <nav class="blog-pager" aria-label="Post navigation">
-                    <a class="blog-pager__link" href="../kornia-release-v030/">
-                        <span class="blog-pager__label">&larr; Newer</span>
-                        <span class="blog-pager__title">Kornia 0.3.0 release</span>
-                    </a>
-                    <a class="blog-pager__link blog-pager__link--next" href="../kornia-release-v020/">
-                        <span class="blog-pager__label">Older &rarr;</span>
-                        <span class="blog-pager__title">Kornia 0.2.0 release</span>
-                    </a>
-                </nav>
                     </div>
                 </section>
             </div>

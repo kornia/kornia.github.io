@@ -5,6 +5,7 @@ description: Data augmentation API, color conversion improvements, GPU tests and
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 Kornia v0.2.0 release is now available.

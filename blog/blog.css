@@ -134,6 +134,48 @@
     font-size: 0.95rem;
 }
 
+.blog-archive-link {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-light);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.blog-archive-link a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.blog-archive-link a:hover {
+    text-decoration: underline;
+}
+
+.blog-archive-notice {
+    max-width: 78ch;
+    margin: 0 0 1.75rem;
+    padding: 0.85rem 1.1rem;
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 3px;
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.blog-archive-notice p {
+    margin: 0;
+}
+
+.blog-archive-notice a {
+    color: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 /* ---- Article page ---- */
 
 .blog-post-head {
