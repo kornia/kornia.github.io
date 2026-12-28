@@ -48,12 +48,15 @@ jobs:
 
       # Nu Html Checker, the same engine as validator.w3.org.
       #
-      # --ignore-re suppresses one stale rule: Nu's bundled CSS parser does
-      # not know `color-scheme`, which is a standard property (CSS Color
-      # Adjustment Module Level 1) supported by every current browser and
-      # used in 404.html so form controls and scrollbars follow the user's
-      # colour preference. The property is correct; the validator is behind.
+      # --ignore-re suppresses two stale rules in Nu's bundled validator:
+      # 1. `color-scheme` is a standard CSS Color Adjustment Level 1 property
+      #    used in 404.html so form controls and scrollbars follow the user's
+      #    colour preference.
+      # 2. `<script type="importmap">` is standard HTML used in robot/index.html
+      #    for Three.js and MuJoCo ES module imports.
+      # Both are valid; the bundled validator jar is behind.
       - name: Validate HTML
         run: |
           html5validator --root . --match "*.html" \
-            --ignore-re 'Property .color-scheme. doesn.t exist'
+            --ignore-re 'Property .color-scheme. doesn.t exist' \
+                        'Bad value .importmap. for attribute .type. on element .script.'
