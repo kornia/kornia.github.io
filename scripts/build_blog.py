@@ -66,6 +66,7 @@ class Post:
     categories: list[str]
     image: str | None
     author: str
+    archived: bool
     body_md: str
     body_html: str
     toc_html: str
@@ -178,6 +179,7 @@ def load_posts() -> list[Post]:
         else:
             author = str(raw_author or "The Kornia team").strip()
         include_toc = str(meta.get("toc") or "").strip().lower() in ("true", "yes", "1")
+        archived = str(meta.get("archived") or "").strip().lower() in ("true", "yes", "1")
         body_html, toc_html = render_markdown(body, include_toc=include_toc)
         posts.append(
             Post(
@@ -188,6 +190,7 @@ def load_posts() -> list[Post]:
                 categories=categories,
                 image=image,
                 author=author,
+                archived=archived,
                 body_md=body,
                 body_html=body_html,
                 toc_html=toc_html,
@@ -278,7 +281,7 @@ def render_page(
 '''
 
 
-def render_index(posts: list[Post]) -> str:
+def render_index(posts: list[Post], archived_count: int = 0) -> str:
     esc = html.escape
     all_cats = sorted({c for p in posts for c in p.categories})
 
@@ -289,6 +292,19 @@ def render_index(posts: list[Post]) -> str:
         tag_buttons.append(
             f'<button type="button" class="news-tag" data-tag="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
         )
+    tags_html = (
+        f'                        <div class="news-tags" id="blog-tags" role="group" aria-label="Filter by category">\n'
+        f'                            {"".join(tag_buttons)}\n'
+        f'                        </div>\n'
+        if len(posts) > 1
+        else ""
+    )
+    archive_note = (
+        '                        <p class="blog-archive-link">Looking for 2019&ndash;2021 release notes and early announcements? '
+        'They are indexed in <a href="../news/">News &rarr;</a></p>\n'
+        if archived_count
+        else ""
+    )
 
     cards: list[str] = []
     for p in posts:
@@ -325,12 +341,13 @@ def render_index(posts: list[Post]) -> str:
                     </li>'''
         )
 
+    blog_subtitle = "Engineering reports, experiments, research explanations and community stories from the Kornia ecosystem."
     main_html = f'''    <main class="subpage blog-page">
         <section class="page-head">
             <div class="page-head-inner page-head-row">
                 <div>
                     <h1>Blog</h1>
-                    <p>Engineering notes, release write-ups and community stories from the Kornia ecosystem.</p>
+                    <p>{blog_subtitle}</p>
                 </div>
                 <div class="news-tools">
                     <label class="news-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="blog-search" placeholder="Search posts" autocomplete="off"></label>
@@ -342,14 +359,11 @@ def render_index(posts: list[Post]) -> str:
             <div class="rail-main">
                 <section class="blog-body">
                     <div class="blog-inner">
-                        <div class="news-tags" id="blog-tags" role="group" aria-label="Filter by category">
-                            {"".join(tag_buttons)}
-                        </div>
-                        <ol class="blog-list" id="blog-list">
+{tags_html}                        <ol class="blog-list" id="blog-list">
 {chr(10).join(cards)}
                         </ol>
                         <p class="blog-empty" id="blog-empty" hidden>No posts match. Clear the search or pick another category.</p>
-                    </div>
+{archive_note}                    </div>
                 </section>
             </div>
 {sponsor_rail("../")}
@@ -360,7 +374,7 @@ def render_index(posts: list[Post]) -> str:
         "@context": "https://schema.org",
         "@type": "Blog",
         "name": "Kornia Blog",
-        "description": "Engineering notes, release write-ups and community stories from the Kornia ecosystem.",
+        "description": blog_subtitle,
         "url": f"{SITE}/blog/",
         "publisher": {"@type": "Organization", "name": "Kornia", "url": f"{SITE}/"},
     }
@@ -369,7 +383,7 @@ def render_index(posts: list[Post]) -> str:
         prefix="../",
         blog_prefix="",
         title="Blog - Kornia",
-        description="Engineering notes, release write-ups and community stories from the Kornia ecosystem.",
+        description=blog_subtitle,
         canonical=f"{SITE}/blog/",
         og_type="website",
         og_image=f"{SITE}/assets/kornia-logo.png",
@@ -414,10 +428,29 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
         else ""
     )
 
+    back_href = "../../news/" if post.archived else "../"
+    back_label = "&larr; All news" if post.archived else "&larr; All blog posts"
+    if post.archived:
+        extra_hint = (
+            ' For the current runnable walkthrough, see the '
+            '<a href="https://www.kornia.org/tutorials/nbs/image_registration.html">Image Registration tutorial</a>.'
+            if post.slug == "image-registration"
+            else ""
+        )
+        archive_banner = (
+            f'                        <aside class="blog-archive-notice" aria-label="Historical notice">\n'
+            f'                            <p><strong>Historical archive ({post.date.year}):</strong> '
+            f'This announcement is preserved at its original URL as part of the Kornia News archive. '
+            f'See <a href="../../news/">News</a> for recent releases and updates.{extra_hint}</p>\n'
+            f'                        </aside>\n'
+        )
+    else:
+        archive_banner = ""
+
     main_html = f'''    <main class="subpage blog-post-page">
         <section class="page-head blog-post-head">
             <div class="page-head-inner">
-                <a class="blog-back" href="../">&larr; All blog posts</a>
+                <a class="blog-back" href="{back_href}">{back_label}</a>
                 <div class="blog-meta">
                     <time datetime="{post.date_iso}">{esc(post.date_human)}</time>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
@@ -433,7 +466,7 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
             <div class="rail-main">
                 <section class="blog-body">
                     <div class="blog-inner">
-{toc_block}                        <article class="blog-article">
+{archive_banner}{toc_block}                        <article class="blog-article">
 {post.body_html}
                         </article>{pager_html}
                     </div>
@@ -478,7 +511,7 @@ def render_feed(posts: list[Post]) -> str:
         "<channel>",
         "<title>Kornia Blog</title>",
         f"<link>{SITE}/blog/</link>",
-        "<description>Engineering notes, release write-ups and community stories from the Kornia ecosystem</description>",
+        "<description>Engineering reports, experiments, research explanations and community stories from the Kornia ecosystem</description>",
         "<language>en</language>",
         f'<atom:link href="{SITE}/blog/feed.xml" rel="self" type="application/rss+xml"/>',
     ]
@@ -505,17 +538,30 @@ def main() -> int:
         print("error: no markdown posts found in blog/posts/", file=sys.stderr)
         return 1
 
-    (BLOG_DIR / "index.html").write_text(render_index(posts), encoding="utf-8")
+    active_posts = [p for p in posts if not p.archived]
+    archived_posts = [p for p in posts if p.archived]
 
-    for idx, post in enumerate(posts):
-        newer = posts[idx - 1] if idx > 0 else None
-        older = posts[idx + 1] if idx + 1 < len(posts) else None
+    (BLOG_DIR / "index.html").write_text(
+        render_index(active_posts, archived_count=len(archived_posts)), encoding="utf-8"
+    )
+
+    for idx, post in enumerate(active_posts):
+        newer = active_posts[idx - 1] if idx > 0 else None
+        older = active_posts[idx + 1] if idx + 1 < len(active_posts) else None
         out_dir = BLOG_DIR / post.slug
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(render_post(post, newer, older), encoding="utf-8")
 
-    (BLOG_DIR / "feed.xml").write_text(render_feed(posts), encoding="utf-8")
-    print(f"blog built: {len(posts)} posts -> blog/index.html, blog/<slug>/index.html, blog/feed.xml")
+    for post in archived_posts:
+        out_dir = BLOG_DIR / post.slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "index.html").write_text(render_post(post, None, None), encoding="utf-8")
+
+    (BLOG_DIR / "feed.xml").write_text(render_feed(active_posts), encoding="utf-8")
+    print(
+        f"blog built: {len(active_posts)} active, {len(archived_posts)} archived "
+        "-> blog/index.html, blog/<slug>/index.html, blog/feed.xml"
+    )
     return 0
 
 

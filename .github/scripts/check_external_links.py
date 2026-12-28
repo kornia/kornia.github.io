@@ -40,7 +40,13 @@ SKIP_HOSTS = {"fonts.googleapis.com", "fonts.gstatic.com"}
 def collect_urls() -> set[str]:
     urls: set[str] = set()
 
-    for path in sorted(ROOT.glob("*.html")):
+    html_pages = list(sorted(ROOT.glob("*.html")))
+    for extra in (ROOT / "news" / "index.html", ROOT / "blog" / "index.html"):
+        if extra.exists():
+            html_pages.append(extra)
+    html_pages.extend(sorted(ROOT.glob("blog/*/index.html")))
+
+    for path in html_pages:
         text = path.read_text(encoding="utf-8")
         urls |= set(re.findall(r'(?:href|src)="(https?://[^"]+)"', text))
 

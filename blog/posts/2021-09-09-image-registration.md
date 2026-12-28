@@ -5,11 +5,12 @@ description: Learn how to align automatically with Kornia Image Registration API
 categories: [announcement]
 image: medical_registration.gif
 author: The Kornia team
+archived: true
 ---
 
 Dear kornians,
 
-As previously announced, we are starting to include more high level APIs in [Kornia](https://kornia.readthedocs.io/en/latest/tasks.html) to help developers and researchers create innovative applications for Computer Vision.
+As previously announced, we are starting to include more high level APIs in [Kornia](https://kornia.readthedocs.io/en/latest/geometry.transform.html) to help developers and researchers create innovative applications for Computer Vision.
 
 ![Kornia logo](../images/kornia_logo.png)
 
@@ -28,7 +29,7 @@ Image registration is the process of transforming different sets of data into on
 
 Learn more @ Papers with Code: [https://paperswithcode.com/task/image-registration](https://paperswithcode.com/task/image-registration)
 
-Finally, in order to create a more advanced application e.g. for computational photography you can refer to our [documentation](https://kornia.readthedocs.io/en/latest/tasks.html) and [tutorials](https://kornia-tutorials.readthedocs.io/en/latest/image_registration.html).
+Finally, in order to create a more advanced application e.g. for computational photography you can refer to our [documentation](https://kornia.readthedocs.io/en/latest/geometry.transform.html) and [runnable tutorial](https://www.kornia.org/tutorials/nbs/image_registration.html).
 
 <div class="blog-video">
   <iframe src="https://www.youtube.com/embed/Re1q6vRfZac" title="Image Registration with Kornia and PyTorch on GPU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -40,10 +41,8 @@ Stay tuned for upcoming news and projects around the #kornia universe.
 
 Visit our website 🚀 [www.kornia.org](https://www.kornia.org/) 🚀
 
-Give us a star in Github ⭐️ [https://github.com/kornia/kornia/stargazers](https://github.com/kornia/kornia/stargazers) ⭐️
+Give us a star on GitHub: [https://github.com/kornia/kornia](https://github.com/kornia/kornia)
 
-Follow us on Twitter 🐦 [https://twitter.com/kornia_foss](https://twitter.com/kornia_foss) 🐦
+Follow us on X: [https://x.com/kornia_foss](https://x.com/kornia_foss)
 
 Donate (@opencollective) 🙏 [https://opencollective.com/kornia](https://opencollective.com/kornia) 🙏
-
-Join our community: [www.librecv.org](https://www.librecv.org/)

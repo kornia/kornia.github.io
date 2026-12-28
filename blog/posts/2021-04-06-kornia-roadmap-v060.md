@@ -5,6 +5,7 @@ description: Roadmap Kornia v0.6.0 announcement.
 categories: [community, announcement]
 image: kornia_banner.png
 author: The Kornia team
+archived: true
 ---
 
 ## Roadmap Kornia v0.6.0 announcement
@@ -25,7 +26,7 @@ In the upcoming release we will target the following high level features:
 
 Feel free to volunteer yourself if you are interested in trying out some items (they do not have to be on the list).
 
-Please, take also a read on the [CONTRIBUTING](https://github.com/kornia/kornia/blob/master/CONTRIBUTING.rst) notes.
+Please, take also a read on the [CONTRIBUTING](https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md) notes.
 
 Stay tuned and have a happy coding day! 😎
 

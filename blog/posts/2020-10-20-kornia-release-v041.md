@@ -5,6 +5,7 @@ description: Improve 3D augmentations and 3D transforms low level API.
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 **Kornia team** is happy to announce the release for v0.4.1.

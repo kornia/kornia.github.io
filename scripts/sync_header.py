@@ -36,7 +36,8 @@ def docs_items(prefix: str) -> list[tuple[str, str, str, str]]:
         ("kornia-rs", "https://docs.rs/kornia-imgproc", '<i class="fab fa-rust" aria-hidden="true"></i>', "Crate docs on docs.rs"),
         ("Bubbaloop", "https://www.kornia.org/bubbaloop/", '<span aria-hidden="true">&#129412;</span>', "Install and run an agent"),
         ("Tutorials", "https://www.kornia.org/tutorials/", '<i class="fas fa-graduation-cap" aria-hidden="true"></i>', "Runnable notebooks"),
-        ("Blog", prefix + "blog/", '<i class="fas fa-pen-nib" aria-hidden="true"></i>', "Engineering notes and release stories"),
+        ("Blog", prefix + "blog/", '<i class="fas fa-pen-nib" aria-hidden="true"></i>', "Engineering reports and stories"),
+        ("News", prefix + "news/", '<i class="fas fa-bolt" aria-hidden="true"></i>', "Releases and milestones"),
     ]
 
 

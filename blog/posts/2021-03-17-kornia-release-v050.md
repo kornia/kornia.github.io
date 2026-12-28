@@ -5,6 +5,7 @@ description: Morphological operators, Deep descriptors, Video Augmentations and 
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 In this release we have focused on bringing more classic Computer Vision functionalities to the PyTorch ecosystem, like morphological operators and more diversity with Deep Local Descriptors, color conversions and drawing functions. In addition, we have worked towards improving the integration with TPU and better support with Torchscript.
@@ -25,7 +26,7 @@ plot_morph_image(dilated_image)  # Plot
 ![Morphological operators applied to cat images](../images/morphology_cats.png)
 
 See a full tutorial here:
-[https://github.com/kornia/tutorials/blob/master/source/morphology_101.ipynb](https://github.com/kornia/tutorials/blob/master/source/morphology_101.ipynb)
+[https://github.com/kornia/tutorials/blob/dcb00af6dea5ce932bdf606fb4638e57ba561877/nbs/morphology_101.ipynb](https://github.com/kornia/tutorials/blob/dcb00af6dea5ce932bdf606fb4638e57ba561877/nbs/morphology_101.ipynb)
 
 ## Deep Descriptors
 
@@ -66,7 +67,7 @@ See a full example in the following Colab:
 
 ## Draw functions
 
-We include an experimental functionality [`draw_rectangle`](https://kornia.readthedocs.io/en/latest/utils.html#kornia.utils.draw_rectangle) implemented in pure `torch.tensor`. Contributed by [@mmathew23](https://github.com/mmathew23).
+We include an experimental functionality [`draw_rectangle`](https://github.com/kornia/kornia/blob/v0.5.0/kornia/utils/draw.py#L5) implemented in pure `torch.tensor`. Contributed by [@mmathew23](https://github.com/mmathew23).
 
 ```python
 rects = torch.tensor([[[110., 50., 310., 275.], [325., 100., 435., 275.]]])

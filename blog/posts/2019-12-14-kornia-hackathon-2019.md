@@ -5,6 +5,7 @@ description: First hackathon BCN Winter 2019.
 categories: [community]
 image: poster_hackathon_kornia.jpg
 author: The Kornia team
+archived: true
 ---
 
 ![Kornia Barcelona Hackathon 2019 poster](../images/poster_hackathon_kornia.jpg)
@@ -21,7 +22,7 @@ A solid knowledge of PyTorch, Computer Vision and Deep Learning would be ideal. 
 
 ## Registration
 
-Registration is open until December 12th here: [https://forms.gle/xRGw1k6njDzthRkB6](https://forms.gle/xRGw1k6njDzthRkB6)
+Registration closed (this event took place on December 14, 2019).
 
 ## About Kornia
 

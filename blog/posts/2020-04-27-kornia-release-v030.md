@@ -5,6 +5,7 @@ description: PyTorch 1.5 support, accelerated Data Augmentation, stable GPU test
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 Today we released 0.3.0 which aligns with PyTorch releases cycle and includes:

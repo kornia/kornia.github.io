@@ -5,6 +5,7 @@ description: Data augmentation framework, deep descriptors and more.
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team
+archived: true
 ---
 
 In this release we support compatibility between `kornia.augmentation` and `torchvision.transforms`.
@@ -41,7 +42,7 @@ Check this Google Colab to see how to reproduce same results [[Colab]](https://c
 
 In addition, we have re-designed `kornia.augmentation` such in a way that users can easily contribute with more operators, or just use it as a framework to create their custom operators.
 
-Each of the `kornia.augmentation` modules inherit from [`AugmentationBase`](https://github.com/kornia/kornia/blob/master/kornia/augmentation/augmentation.py#L23) and one can easily define a new operator by creating a subclass and overriding a couple of methods.
+Each of the `kornia.augmentation` modules inherit from [`AugmentationBase`](https://github.com/kornia/kornia/blob/v0.2.1/kornia/augmentation/augmentation.py#L23) and one can easily define a new operator by creating a subclass and overriding a couple of methods.
 
 Let's take a look at a custom `MyRandomRotation`. The class inherits from `AugmentationBase` making it a `nn.Module` so that it can be stacked in a `nn.Sequential` to compute chained transformations.
 

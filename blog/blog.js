@@ -7,7 +7,7 @@
   var list = document.getElementById("blog-list");
   var empty = document.getElementById("blog-empty");
 
-  if (tagsBox && list) {
+  if (list) {
     var items = Array.prototype.slice.call(list.querySelectorAll("[data-categories]"));
     var active = "all";
 
@@ -24,16 +24,18 @@
       if (empty) empty.hidden = shown > 0;
     }
 
-    tagsBox.addEventListener("click", function (e) {
-      var btn = e.target.closest(".news-tag");
-      if (!btn) return;
-      active = btn.dataset.tag || "all";
-      tagsBox.querySelectorAll(".news-tag").forEach(function (b) {
-        b.classList.toggle("is-active", b === btn);
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+    if (tagsBox) {
+      tagsBox.addEventListener("click", function (e) {
+        var btn = e.target.closest(".news-tag");
+        if (!btn) return;
+        active = btn.dataset.tag || "all";
+        tagsBox.querySelectorAll(".news-tag").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        render();
       });
-      render();
-    });
+    }
 
     if (search) search.addEventListener("input", render);
   }
