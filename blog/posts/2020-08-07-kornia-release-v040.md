@@ -20,7 +20,7 @@ In short, we list the following new features:
 
 ## Local features matching
 
-We include a [`kornia.feature.matching`](https://kornia.readthedocs.io/en/latest/feature.html#matching) API to perform local descriptors matching such as classical and derived versions of nearest neighbor (NN).
+We include a [`kornia.feature.matching`](https://github.com/kornia/kornia/blob/v0.4.0/kornia/feature/matching.py) API to perform local descriptors matching such as classical and derived versions of nearest neighbor (NN).
 
 ![Local feature matching visualization in Kornia](../images/match_kornia.png)
 
@@ -89,7 +89,7 @@ tensor([[[[[0., 0., 1.],
             [1., 0., 0.]]]]])
 ```
 
-Finally, we also introduce a low level API to perform 4D features transformations [`kornia.warp_projective`](https://kornia.readthedocs.io/en/latest/geometry.transform.html#kornia.geometry.transform.warp_projective) and extending the filtering operators to support 3D kernels [`kornia.filter3D`](https://kornia.readthedocs.io/en/latest/filters.html#kornia.filters.filter3D).
+Finally, we also introduce a low level API to perform 4D features transformations [`kornia.warp_projective`](https://github.com/kornia/kornia/blob/v0.4.0/kornia/geometry/transform/projwarp.py#L16) and extending the filtering operators to support 3D kernels [`kornia.filter3D`](https://github.com/kornia/kornia/blob/v0.4.0/kornia/filters/filter.py#L102).
 
 ## More 2D operators
 
