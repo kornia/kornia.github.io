@@ -294,8 +294,8 @@ def main() -> int:
     if not pages:
         error("no .html files found at the repository root")
 
-    # Include the blog index, every blog article, and the news page.
-    extra = [ROOT / "news" / "index.html", ROOT / "blog" / "index.html"]
+    # Include the public entry pages and every blog article.
+    extra = [ROOT / section / "index.html" for section in ("news", "blog", "projects")]
     extra.extend(sorted(ROOT.glob("blog/*/index.html")))
     pages = sorted(set(pages) | {p for p in extra if p.exists()})
 

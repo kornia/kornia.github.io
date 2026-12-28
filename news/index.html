@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-system-theme>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,7 +9,7 @@
     <link rel="canonical" href="https://www.kornia.org/news/">
     <link rel="alternate" type="application/rss+xml" title="Kornia news" href="https://www.kornia.org/feed.xml">
     <meta name="theme-color" content="#1a1a2e">
-    <link rel="icon" href="/assets/kornia-logo-mini.svg" type="image/svg+xml">
+    <link rel="icon" href="../assets/kornia-logo-mini.svg" type="image/svg+xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:title" content="News - Kornia">
@@ -21,345 +21,226 @@
     <meta name="twitter:description" content="Selected releases, talks and milestones across the Kornia projects.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
-          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
-          crossorigin="anonymous">
-    <link rel="stylesheet" href="../styles.css?v=20260992">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
           integrity="sha384-blOohCVdhjmtROpu8+CfTnUWham9nkX7P7OZQMst+RUnhtoY/9qemFAkIKOYxDI3"
           crossorigin="anonymous">
-
-    <style>
-        html { scroll-behavior: smooth; }
-
-        .project-logo { width: 60px; height: 60px; object-fit: contain; }
-        .project-icon {
-            display: flex; align-items: center; justify-content: center;
-            background: none !important; padding: 0 !important; margin-right: 15px;
-        }
-        .project-icon i { font-size: 56px; }
-        .project-emoji { font-size: 48px; line-height: 1; }
-        .logo a, .logo a:hover, .logo a:visited, .logo a:active {
-            color: var(--text-secondary); text-decoration: none;
-        }
-
-        /* ---- Hero CTA ---- */
-        .hero-actions {
-            display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 2rem;
-        }
-        .hero-install {
-            display: flex; align-items: center; gap: 0.75rem;
-            background: var(--code-bg); color: #e2e8f0;
-            border-radius: 8px; padding: 0.7rem 1rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-            font-size: 0.95rem; margin-bottom: 1.25rem; max-width: 22rem;
-        }
-        .hero-install code { color: #e2e8f0; background: none; padding: 0; }
-        .copy-btn {
-            margin-left: auto; background: none; border: 1px solid #475569;
-            color: #cbd5e1; border-radius: 6px; cursor: pointer;
-            min-width: 44px; min-height: 32px; padding: 0.2rem 0.6rem; font-size: 0.85rem;
-        }
-        .copy-btn:hover { background: var(--code-bg-2); }
-
-        /* ---- Ecosystem / stack ---- */
-        .ecosystem { padding: 5rem 2rem; background: var(--surface-color); }
-        .ecosystem-container { max-width: 1200px; margin: 0 auto; }
-        .stack { display: flex; flex-direction: column; gap: 0.6rem; margin: 2.5rem 0 1rem; }
-        .stack-group-label {
-            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
-            font-weight: 700; color: var(--text-secondary); margin: 1.25rem 0 0.5rem;
-        }
-        .stack-layer {
-            display: grid; grid-template-columns: 11rem 1fr; gap: 1rem;
-            align-items: baseline; text-decoration: none;
-            background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid #6c5ce7;
-            border-radius: 8px; padding: 1rem 1.25rem; transition: transform 0.15s, box-shadow 0.15s;
-        }
-        .stack-layer:hover { transform: translateX(4px); box-shadow: 0 4px 12px rgba(0,0,0,0.07); }
-        .stack-layer h3 { font-size: 1.05rem; margin: 0; color: #0f172a; font-weight: 700; }
-        .stack-layer p { margin: 0; color: var(--text-secondary); font-size: 0.94rem; }
-        .stack-layer.is-pytorch { border-left-color: #ee4c2c; }
-        .stack-note { color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.75rem; }
-        .ecosystem-doors {
-            display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem;
-            padding-top: 1.5rem; border-top: 1px solid var(--border-color);
-        }
-
-        /* ---- Maturity badges ---- */
-        .maturity {
-            display: inline-block; font-size: 0.7rem; font-weight: 700;
-            text-transform: uppercase; letter-spacing: 0.05em;
-            padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.5rem; vertical-align: middle;
-        }
-        .maturity-stable { background: #dcfce7; color: #166534; }
-        .maturity-beta   { background: #dbeafe; color: #1e40af; }
-        .maturity-early  { background: var(--warn-bg); color: #854d0e; }
-
-        /* ---- Contribute ---- */
-        .contribute { padding: 5rem 2rem; }
-        .contribute-container { max-width: 1200px; margin: 0 auto; }
-        .paths-grid {
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem; margin-top: 2.5rem;
-        }
-        .path-card {
-            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.75rem;
-        }
-        .path-card h3 { font-size: 1.15rem; margin-bottom: 0.75rem; color: #0f172a; }
-        .path-card p { color: var(--text-secondary); font-size: 0.95rem; }
-        .path-links { list-style: none; padding: 0; margin: 1rem 0 0; }
-        .path-links li { padding: 0.3rem 0; font-size: 0.92rem; }
-        .contribute-closing {
-            margin-top: 2rem; padding: 1.25rem 1.5rem;
-            background: var(--border-light); border-radius: 8px; color: var(--text-primary);
-        }
-
-        /* ---- Sponsors ---- */
-        .sponsors { padding: 5rem 2rem; background: var(--surface-color); }
-        .sponsors-container { max-width: 1100px; margin: 0 auto; }
-        .sponsor-what { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin: 2rem 0; }
-        .sponsor-what div { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.25rem; }
-        .sponsor-what h3 { font-size: 1rem; margin-bottom: 0.4rem; color: #0f172a; }
-        .sponsor-what p { margin: 0; font-size: 0.92rem; color: var(--text-secondary); }
-        .sponsor-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
-        .sponsor-wall { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); }
-        .sponsor-wall h3 { font-size: 1.05rem; margin-bottom: 1rem; }
-        .backer-list { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; padding: 0; }
-        .backer-list li {
-            background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 999px;
-            padding: 0.35rem 0.9rem; font-size: 0.9rem; color: var(--text-primary);
-        }
-        .ledger-note { margin-top: 1.25rem; font-size: 0.92rem; color: var(--text-secondary); }
-
-        @media (max-width: 640px) {
-            .stack-layer { grid-template-columns: 1fr; gap: 0.25rem; }
-        }
-    </style>
-    <script src="../theme.js?v=20260990"></script>
+    <link rel="stylesheet" href="../vision.css">
+    <script src="../theme.js?v=20261228"></script>
 </head>
 <body>
     <header>
-        <nav>
-            <div class="logo">
-                <a href="../">kornia.org</a>
-            </div>
-
-            <button type="button"
-                    class="nav-toggle"
-                    aria-label="Toggle navigation menu"
-                    aria-expanded="false"
-                    aria-controls="primary-nav-links">
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-            </button>
-
-            <div class="nav-links" id="primary-nav-links">
-                <div class="nav-dropdown nav-mega">
-                    <a href="../playground/" class="nav-experiment" data-section="playground" role="button" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-flask" aria-hidden="true"></i> Experiment <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
-                    <div class="nav-dropdown-content nav-mega-content">
-                        <a class="nav-card" href="../playground/">
-                            <span class="nav-card-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
-                            <span class="nav-card-title">Vision operators</span>
-                            <span class="nav-card-desc">Every kornia image operator running live in your browser, with the code in Python and Rust and an ONNX download.</span>
-                        </a>
-                        <a class="nav-card" href="../playground/models/object-detection-rtdetr/">
-                            <span class="nav-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
-                            <span class="nav-card-title">Models</span>
-                            <span class="nav-card-desc">Detection, faces, depth, features, classification and edges, in your browser or on kornia's server.</span>
-                        </a>
-                        <a class="nav-card" href="../playground/pipelines/">
-                            <span class="nav-card-icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
-                            <span class="nav-card-title">Pipelines</span>
-                            <span class="nav-card-desc">Chain operators and a model, run the chain on images or clips, export it as one ONNX graph.</span>
-                        </a>
-                        <a class="nav-card" href="../robot/" data-section="robot">
-                            <span class="nav-card-icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
-                            <span class="nav-card-title">Robot simulator</span>
-                            <span class="nav-card-desc">Simulated robots in MuJoCo, a car, an arm and a humanoid, with kornia operators on their cameras and the true depth beside them.</span>
-                        </a>
-                    </div>
-                </div>
-                <div class="nav-dropdown">
-                    <a href="../projects/" role="button" aria-haspopup="menu" aria-expanded="false">Projects <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
-                    <div class="nav-dropdown-content">
-                        <a href="https://github.com/kornia/kornia" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">kornia</span><span class="nav-dd-desc">Differentiable vision for PyTorch</span></span>
-                        </a>
-                        <a href="https://github.com/kornia/kornia-rs" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fab fa-rust" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">kornia-rs</span><span class="nav-dd-desc">Image and 3D kernels in Rust</span></span>
-                        </a>
-                        <a href="https://github.com/kornia/bubbaloop" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><span aria-hidden="true">&#129412;</span></span>
-                            <span><span class="nav-dd-name">Bubbaloop</span><span class="nav-dd-desc">Vision agent runtime for Jetson and Pi</span></span>
-                        </a>
-                        <a href="../slam/">
-                            <span class="nav-dd-icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">kornia-slam</span><span class="nav-dd-desc">Real-time pose and mapping</span></span>
-                        </a>
-                        <a href="https://github.com/kornia/vision-rt" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">vision-rt</span><span class="nav-dd-desc">TensorRT inference on Jetson Orin</span></span>
-                        </a>
-                        <a href="https://github.com/kornia/sensor-rt" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fas fa-camera" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">sensor-rt</span><span class="nav-dd-desc">Camera, stereo and IMU drivers</span></span>
-                        </a>
-                        <a class="nav-dd-all" href="../projects/">All projects, with install commands &rarr;</a>
-                    </div>
-                </div>
-                <div class="nav-dropdown">
-                    <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
-                    <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
-                        </a>
-                        <a href="https://docs.rs/kornia-imgproc" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fab fa-rust" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">kornia-rs</span><span class="nav-dd-desc">Crate docs on docs.rs</span></span>
-                        </a>
-                        <a href="https://www.kornia.org/bubbaloop/" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><span aria-hidden="true">&#129412;</span></span>
-                            <span><span class="nav-dd-name">Bubbaloop</span><span class="nav-dd-desc">Install and run an agent</span></span>
-                        </a>
-                        <a href="https://www.kornia.org/tutorials/" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Tutorials</span><span class="nav-dd-desc">Runnable notebooks</span></span>
-                        </a>
-                    </div>
-                </div>
-                <a href="../blog/" data-section="blog">Blog</a>
-                <a href="../news/" data-section="news">News</a>
-                <div class="nav-dropdown">
-                    <a href="../sponsor/" role="button" aria-haspopup="menu" aria-expanded="false">Support <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
-                    <div class="nav-dropdown-content">
-                        <a href="../sponsor/">
-                            <span class="nav-dd-icon"><i class="fas fa-heart" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Sponsor Kornia</span><span class="nav-dd-desc">What funding buys, and the tiers</span></span>
-                        </a>
-                        <a href="../community/">
-                            <span class="nav-dd-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Community</span><span class="nav-dd-desc">Get help, contribute, programmes</span></span>
-                        </a>
-                        <a href="https://discord.gg/HfnywwpBnD" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fab fa-discord" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Discord</span><span class="nav-dd-desc">Quick questions, same-day answers</span></span>
-                        </a>
-                        <a href="https://github.com/kornia/kornia/discussions" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">GitHub Discussions</span><span class="nav-dd-desc">Design questions and proposals</span></span>
-                        </a>
-                        <a href="https://github.com/kornia/kornia/issues/new/choose" target="_blank" rel="noopener">
-                            <span class="nav-dd-icon"><i class="fas fa-bug" aria-hidden="true"></i></span>
-                            <span><span class="nav-dd-name">Report a bug</span><span class="nav-dd-desc">Issue templates</span></span>
-                        </a>
-                    </div>
-                </div>
-                <button type="button" class="nav-icon nav-theme" aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
-                <a href="https://github.com/kornia" target="_blank" rel="noopener" class="nav-icon" aria-label="Kornia on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
-                <div class="nav-auth" id="nav-auth"><a class="btn nav-signin-btn" href="../dashboard/"><i class="fas fa-user" aria-hidden="true"></i> Sign in</a></div>
-                <script>/* paint the remembered signed-in state at parse time; auth.js confirms it once Firebase answers */(function(){try{var s=JSON.parse(localStorage.getItem("kornia-auth-state")||"null");if(!s)return;var c=document.getElementById("nav-auth");c.innerHTML='<a class="nav-avatar" href="../dashboard/" title="'+(s.displayName||s.email||"").replace(/"/g,"")+'"><img alt="" width="28" height="28" referrerpolicy="no-referrer" src="'+(s.photoURL||"../assets/kornia-logo-mini.svg").replace(/"/g,"")+'"></a>';}catch(e){}})();</script>
-            </div>
-        </nav>
+    <div>
+      <a class="brand" href="../" aria-label="Kornia home">
+        <svg viewBox="0 0 315.51 359.54" aria-hidden="true">
+          <path fill="currentColor" d="M315.51 89.88 157.76 0 0 89.88V269.66L157.76 359.54 315.51 269.66Z"/>
+          <path fill="#3980f5" d="M171.74 301.68V184.53L273.48 126V243.09Z"/>
+          <path fill="#30c730" d="M42 126V243.09L143.74 301.68V184.53Z"/>
+          <path fill="#f01616" d="M53.53 104.23 156.65 162.36 259.76 104.23 156.65 46.07Z"/>
+        </svg>Kornia
+      </a>
+      <nav aria-label="Main">
+        <a href="https://kornia.readthedocs.io/en/stable/">Docs</a><a href="https://kornia.readthedocs.io/en/stable/api.html">API</a>
+        <a href="../playground/">Playground</a>
+        <a href="../projects/">Projects</a><a href="../blog/">Blog</a><a href="../news/" aria-current="page">News</a>
+      </nav>
+      <div class="tools">
+        <a href="https://github.com/kornia">GitHub ↗</a>
+        <button class="icon nav-theme" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
     </header>
-
-    <main class="subpage news-page">
-        <section class="page-head">
-            <div class="page-head-inner page-head-row">
-                <div>
-                    <h1>News</h1>
-                    <p>Selected releases, talks and milestones across the projects. Newest first.</p>
-                </div>
-                <div class="news-tools">
-                    <label class="news-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="news-search" placeholder="Search the news" autocomplete="off"></label>
-                    <a class="btn btn-secondary" href="../feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
-                </div>
-            </div>
-        </section>
-        <div class="rail-layout">
-            <div class="rail-main">
-
-        <section class="news-body">
-            <div class="news-inner">
-                <div class="news-tags" id="news-tags" role="group" aria-label="Filter by project"></div>
-                <ol class="timeline" id="news-timeline">
-                    <li class="timeline-loading">Loading the news…</li>
-                </ol>
-                <p class="news-empty" id="news-empty" hidden>Nothing matches. Clear the search or pick another project.</p>
-            </div>
-        </section>
-            </div>
-            <aside class="site-rail" aria-label="Sponsors">
-                <div class="site-sponsors">
-                    <p class="site-sponsors__title">Sponsors</p>
-                    <p>Your logo can be here &mdash; we welcome sponsors who help keep Kornia free and maintained.</p>
-                    <p>You may <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">directly sponsor</a> or contact us through <a href="mailto:sponsor@kornia.org">sponsor@kornia.org</a>.</p>
-                    <p><a class="site-sponsors__more" href="../sponsor/">What sponsorship funds &rarr;</a></p>
-                </div>
-            </aside>
-        </div>
-    </main>
-
+<main>
+<section id="news" class="journal">
+  <div class="row"><h1>News</h1><a href="../feed.xml">RSS ↗</a></div>
+  <div class="row" id="archive-tools" hidden>
+    <div class="feedways" role="group" aria-label="News filter">
+      <a href="#all">All</a><a id="releases" href="#releases">Releases</a><a id="articles" href="#articles">Articles</a>
+    </div>
+    <input class="search" type="search" id="news-search" placeholder="Search news" aria-label="Search news">
+    <select class="search" aria-label="Filter by project" id="news-tags"><option value="">All projects</option></select>
+  </div>
+  <div id="all">
+    <!-- archive -->
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2026-12-27">27 Dec 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.10.0">Kornia v0.10.0 — CLIDD, EfficientLoFTR, mask warps and explicit box keys ↗</a></h2><p>CLIDD and EfficientLoFTR ship with pretrained weights. Grid, fisheye and 3D affine transforms now warp images and their masks together.</p><details><summary>Details</summary><p>Adds two pretrained image matchers — <code>CLIDD</code> (nine compact variants, 76.8% IMC21 mAA in 1.88 ms/pair) and <code>EfficientLoFTR</code> (83.6% mAA in 37.0 ms/pair in FP16, 30% faster than LoFTR) — alongside aligned 2D/3D mask warping (<code>RandomGridDistortion</code>, <code>RandomFisheye</code> and <code>RandomAffine3D</code> in <code>AugmentationSequential</code>) and explicit bounding-box coordinate keys (<code>bbox_xyxy_edge</code> and <code>bbox_xyxy_index</code>). Also brings major speed and memory gains (batched CUDA plane fitting up to 621x faster, binary PLY reads 52x faster, instance-mask augmentation up to 80% less GPU memory) and makes NumPy optional (install <code>kornia[io]</code> for I/O and NumPy helpers).</p></details></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-rs">
+      <time datetime="2026-12-24">24 Dec 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.2.1">kornia-rs v0.2.1 — security fix for JPEG decoding ↗</a></h2><p>This patch fixes JPEG decoding for truncated files and decoders shared across threads. The API stays the same.</p><details><summary>Details</summary><p>A security patch (GHSA-p497-67ww-qh66) for <code>kornia-io</code> and the free-threaded Python <code>ImageDecoder</code> (3.13t/3.14t) fixing out-of-bounds writes and stale image dimensions when sharing a decoder across threads or decoding truncated JPEGs. Every call now uses its own handle, enabling concurrent decoding from shared decoders with no API changes.</p></details></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2026-11-16">16 Nov 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.9.2">Kornia v0.9.2 — kornia.feature speed-ups and float16 fixes ↗</a></h2><p>LightGlue matching speeds up with ALIKED, DISK and XFeat. This release also fixes an overflow in half-precision LoFTR.</p><details><summary>Details</summary><p>A focused patch release reducing host-device synchronizations and kernel launches across <code>kornia.feature</code>: <code>LightGlue</code> matching is 2–13% faster with ALIKED, DISK and XFeat features, XFeat* matching ~10% faster, and <code>ALIKED</code> 8–11% faster on CUDA (~5% on CPU). Also fixes <code>LoFTR</code> float16 attention overflow, 3D half-precision crops, <code>rotate3d</code> and <code>raw_to_rgb</code> under autocast, and <code>So3</code> second derivatives at zero rotation.</p></details></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2026-11-13">13 Nov 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.9.1">Kornia v0.9.1 — 192 fixes, image-matching guide and faster features ↗</a></h2><p>The new image matching guide compares local features and matchers on CUDA, x86 CPUs and Apple M1.</p><details><summary>Details</summary><p>Ships 192 bug fixes across augmentation, geometry, feature, filters, color, losses and models — including exact Euclidean <code>distance_transform</code>, scipy-matching <code>get_tps_transform</code> and balanced <code>apply_colormap</code> — plus a new image-matching guide benchmarking local-feature pipelines on CUDA, x86 CPU and Apple M1. Speedups cover descriptor matchers (up to 7.7x on MPS, 1.2–1.9x on CUDA), batched <code>match_xfeat</code> (1.6–3.8x on CUDA), ALIKED, <code>canny</code>, <code>nms2d</code> and channels-last patch networks.</p></details></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2026-10-23">23 Oct 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.9.0">Kornia v0.9.0 — half-precision geometry, major speed-ups and agent docs ↗</a></h2><p>Run more geometry operations in half precision and check which operators support compilation and export.</p><details><summary>Details</summary><p>Follows a three-month correctness and performance audit across 995 merged PRs and 800+ resolved issues. Brings working float16/bfloat16 warps and geometry, published CPU and GPU flagship benchmarks, large speedups (16x faster Gaussian blur on Apple CPU, 2000x faster CLAHE on MPS, 4x faster morphology, 10x fewer host syncs in augmentations, faster RANSAC and SIFT), clearer rotation conventions, and machine-readable <code>llms.txt</code> / <code>llms-full.txt</code> reference docs. Requires Python 3.11+, PyTorch 2.5.1+ and <code>kornia_rs</code> 0.2.0+.</p></details></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-slam">
+      <time datetime="2026-09-27">27 Sep 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-slam/releases/tag/v0.1.0">kornia-slam v0.1.0 — first public release and IROS 2026 paper ↗</a></h2><p>Track camera motion and build a map from video, with optional inertial measurements.</p><details><summary>Details</summary><p>First public release of the Rust visual and visual-inertial SLAM stack built on kornia-rs 0.2: monocular, stereo and stereo-inertial tracking, local mapping with visual-inertial bundle adjustment, DBoW2 loop closing and pose-graph optimization, plus standalone IMU preintegration in <code>kornia-sensors</code>. Ships prebuilt Linux x86_64/aarch64 CLI binaries with TUI, Rerun streaming, EuRoC/Hilti/MCAP/OAK-D support, Copper integration via <code>cu-kornia-vio</code>, and the IROS 2026 Rust for Robotics workshop paper and poster.</p></details></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-rs">
+      <time datetime="2026-09-26">26 Sep 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.2.0">kornia-rs v0.2.0 — CUDA SIFT and stereo, kornia-calib and security hardening ↗</a></h2><p>Run SIFT and stereo on CUDA and use the new Rust image processing tools.</p><details><summary>Details</summary><p>Re-releases the 0.1.15 milestone (yanked for semver breaking changes) under 0.2: a workspace-wide security audit, byte-exact CPU/CUDA <code>StereoRectifier</code>, bit-exact CUDA and NEON SIFT matching <code>cv::SIFT</code>, the new <code>kornia-calib</code> multi-camera calibration crate, Schur BA with intrinsics and SPRT RANSAC, CUDA <code>remap</code>, unified/pinned CUDA allocators, 5.7x RVL/RVLD depth compression, and Windows ARM64 Python wheels. Simplifies <code>Image</code> and <code>Tensor</code> by removing the compile-time allocator type parameter.</p></details></div>
+    </article>
+    <article data-kind="articles" data-tags="kornia-rs community">
+      <time datetime="2026-08-22">22 Aug 2026</time>
+      <div><h2><a href="../blog/gsoc-2026-gpu-acceleration-kornia-rs/">GSoC 2026: GPU acceleration for kornia-rs →</a></h2><p>Inchara J writes up building a CUDA backend for <code>kornia-rs</code> (resize, warp, remap and colour kernels), benchmarks against CPU and OpenCV, and three optimizations that turned out to be wrong.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="kornia-slam">
+      <time datetime="2026-07-22">22 Jul 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-slam/pull/46">kornia-slam: visual-inertial bundle adjustment lands ↗</a></h2><p>IMU integration merged into kornia-slam — a visual-inertial BA prototype on top of the stereo-inertial initialisation and gyro-bias estimation added in June. The tracker now fuses IMU with vision instead of relying on frames alone.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-rs">
+      <time datetime="2026-07-20">20 Jul 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.1.15-rc.5">kornia-rs v0.1.15-rc.5 — connected components 3-5x faster on CPU ↗</a></h2><p>Connected-component labeling drops from 4.9-6.1 ms to 0.67-1.40 ms on 1080p CPU and from 2.5-3.0 ms to 1.09-1.60 ms on GPU, with labels still exactly equal to OpenCV's CCL_WU. Also in this candidate: a shared CUDA error/helper definition across the newer kernel families, faster pyramid borders (1080p u8 pyrdown 0.62 to 0.44 ms), and a runnable <code>cuda_fusion</code> example composing preprocess chains at ~0.13 ms/frame on Orin. The 0.1.15 candidate line opened on 6 July with rc.1 through rc.4.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2026-07-19">19 Jul 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.9.0rc1">Kornia 0.9.0rc1 — compile-first, deployable augmentations ↗</a></h2><p>The first 0.9.0 release candidate makes deterministic transforms and <code>AugmentationSequential</code> pipelines capture cleanly under <code>torch.export</code>, and takes roughly 20 ops graph-break-free under <code>torch.compile</code> with a PR-time dynamo CI job. Measured GPU speedups include equalize 18x, <code>elastic_transform2d</code> 40x, posterize 16x, and <code>RandomChannelShuffle</code> 12x; cusolver-free warps mean geometric ops now run on the Jetson wheel. Install with <code>pip install --pre kornia</code>.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="sensor-rt">
+      <time datetime="2026-07-09">09 Jul 2026</time>
+      <div><h2><a href="https://github.com/kornia/sensor-rt">sensor-rt: sensor drivers for the Rust vision stack ↗</a></h2><p>A new open-source repository for real-time sensor drivers in Rust — async RTSP/NVMM GStreamer capture and OAK-D stereo plus IMU — emitting kornia images ready for inference. Apache-2.0, built for Jetson.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="vision-rt">
+      <time datetime="2026-07-08">08 Jul 2026</time>
+      <div><h2><a href="https://github.com/kornia/vision-rt">vision-rt: real-time neural vision on Jetson Orin, from Rust ↗</a></h2><p>vision-rt is now open source, starting with the XFeat feature-matching chain: Rust plus TensorRT inference with GPU pre- and post-processing on NVIDIA Jetson Orin. Apache-2.0, with optional prebuilt engine distribution guarded by TensorRT and SM version.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="kornia-slam">
+      <time datetime="2026-06-10">10 Jun 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-slam/pull/43">kornia-slam: local-map tracking and a Hilti-Trimble dataset reader ↗</a></h2><p>Tracking moves to a local map with an epipolar filter, an undistort cache, and PnP normalisation. A Hilti-Trimble dataset reader landed two days earlier, adding a second public benchmark alongside EuRoC.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="kornia-slam">
+      <time datetime="2026-05-24">24 May 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-slam/pull/35">kornia-slam gets a terminal UI and a unified frame source ↗</a></h2><p>The ORB-SLAM example now runs with a TUI by default, including a live bird's-eye view, an in-TUI debug panel, and a webcam source, with Rerun made optional. A shared <code>FrameSource</code> trait unifies the EuRoC and OAK-D examples behind one interface.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2026-05-19">19 May 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.8.3">Kornia v0.8.3 — XFeat, ALIKED and half-precision support ↗</a></h2><p>A patch release rolling up about 175 commits: the XFeat and ALIKED local feature detectors and descriptors, batched VisualPrompter inference, float16/bfloat16 support with test infrastructure, MPS device and ONNX export fixes, and core geometry speedups (<code>depth_to_normals</code> ~3x, <code>denormalize_points_with_intrinsics</code> ~2x).</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-rs">
+      <time datetime="2026-05-19">19 May 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.1.14">kornia-rs v0.1.14 — turbojpeg reachable from Python ↗</a></h2><p>The libjpeg-turbo encode/decode symbols were compiled into the wheels in 0.1.13 but gated behind an inactive feature flag, so they were silently missing from the Python API. 0.1.14 activates the flag by default, with the kornia-py test suite asserting the symbols now passing on Linux, macOS and Windows.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="bubbaloop">
+      <time datetime="2026-05-19">19 May 2026</time>
+      <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.14">Bubbaloop v0.0.14 — the agent can see your cameras ↗</a></h2><p>A new <code>grab_frame</code> tool lets the agent pull a JPEG from any camera node and hand it to a vision-capable model, with multi-camera fan-out. The dashboard gains a Chat tab over HTTP+SSE with tool-call traces, inline images and turn cancellation; v0.0.15 followed the same day to auto-install missing packages in the one-line installer.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-rs">
+      <time datetime="2026-05-04">04 May 2026</time>
+      <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.1.11">kornia-rs v0.1.11 — 122 commits, PnP solvers and cross-architecture SIMD ↗</a></h2><p>The first release in six months bundles 122 commits across the Rust core, Python bindings and C++ surface. Highlights include the kornia-pnp crate (PnP solvers plus factor-graph optimisation), the shared kornia-algebra crate, AVX2 and NEON SIMD paths for ORB/FAST/imgproc, Suzuki-Abe contour finding, morphological operations, a linear-time euclidean distance transform, and a PIL-parity Python Image API with zero-copy numpy interop.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="bubbaloop">
+      <time datetime="2026-03-08">08 Mar 2026</time>
+      <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.11">Bubbaloop v0.0.11 — Physical AI memory and missions ↗</a></h2><p>Agents get persistent, sensor-grounded awareness across conversations and reboots through a four-tier memory: live world state in SQLite written by sensors with no LLM in the path, short-term conversation, episodic NDJSON+FTS5, and semantic beliefs. Missions are markdown files dropped into an agent directory and picked up within five seconds, with DAG dependencies and per-mission safety constraints (workspace bounds, velocity caps, forbidden zones, force limits) checked before any actuator command.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="bubbaloop">
+      <time datetime="2026-03-07">07 Mar 2026</time>
+      <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.10">Bubbaloop v0.0.10 — agent setup wizard and first-run onboarding ↗</a></h2><p>A guided setup wizard and first-run onboarding flow for configuring an agent on a fresh device.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="bubbaloop">
+      <time datetime="2026-03-06">06 Mar 2026</time>
+      <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.9">Bubbaloop v0.0.9 — multi-agent runtime and local LLM support ↗</a></h2><p>A multi-agent Zenoh gateway with per-agent state, three-tier memory and adaptive heartbeat, plus opt-in local inference through Ollama alongside Claude. Also adds a telemetry watchdog over CPU, RAM and disk with automatic circuit breakers, three-tier RBAC across 30 MCP tools, and a documentation pass that corrected 31 claims against the actual Rust source.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="bubbaloop">
+      <time datetime="2026-02-27">27 Feb 2026</time>
+      <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.6">Bubbaloop v0.0.6 — MCP as the sole control interface ↗</a></h2><p>The node lifecycle is now complete over MCP: uninstall, clean, and enable or disable autostart join the existing tools, and <code>install_node</code> accepts marketplace names to download a precompiled binary, register the node and create its systemd service in one step.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="community">
+      <time datetime="2026-02-19">19 Feb 2026</time>
+      <div><h2><a href="https://summerofcode.withgoogle.com/programs/2026/organizations/kornia">kornia.org accepted for Google Summer of Code 2026 ↗</a></h2><p>Kornia is again one of the mentoring organisations for Google Summer of Code, listed among the 183 organisations announced for the 2026 programme. Contributors interested in applying should read the project ideas and join the Discord.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="bubbaloop">
+      <time datetime="2026-01-31">31 Jan 2026</time>
+      <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.1">Bubbaloop v0.0.1 — rebuilt as a single Rust binary ↗</a></h2><p>Bubbaloop was restarted from scratch in December 2025 and this first release of the new codebase merges the daemon into the CLI as one 7.4 MB binary with a ratatui terminal UI, a Zenoh-based node system, a dashboard and a Foxglove bridge. The previous serving-platform codebase remains available at kornia/bubbaloop_old.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2025-11-08">08 Nov 2025</time>
+      <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.8.2">Kornia v0.8.2 released ↗</a></h2><p>A maintenance release with Otsu thresholding for automatic segmentation, MPS resize support, connected-components and DeDoDe fixes, a memory reduction in <code>find_homography_dlt</code>, several profiled speedups from community contributors, and the end of support for torch below 2.0.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia-rs">
+      <time datetime="2025-11-08">08 Nov 2025</time>
+      <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.1.10">kornia-rs v0.1.10 — Lie groups, AprilTag and camera capture crates ↗</a></h2><p>This release introduces several new crates: kornia-lie (SO2/SE2/SO3/SE3 on glam-rs), kornia-apriltag, kornia-nn with SIMD linear layers, kornia-vlm, and a v4l2 crate for camera capture. Also adds zero-copy images from GStreamer, Arrow support for the image type, a video reader, adaptive thresholding, and custom allocators for <code>Image</code>.</p></div>
+    </article>
+    <article data-kind="updates" data-tags="kornia-rs community">
+      <time datetime="2025-07-01">01 Jul 2025</time>
+      <div><h2><a href="https://github.com/kornia/dora-nodes-hub">dora-nodes-hub: Kornia-maintained nodes for dora-rs ↗</a></h2><p>A new repository collecting dora-rs nodes maintained by Kornia, making the library usable directly inside dora robotics dataflows.</p></div>
+    </article>
+    <article data-kind="articles" data-tags="kornia">
+      <time datetime="2021-09-09">09 Sep 2021</time>
+      <div><h2><a href="../blog/image-registration/">Image Registration with Kornia and PyTorch on GPU →</a></h2><p>Introduces the <code>ImageRegistrator</code> high-level API for aligning images on the GPU by direct gradient optimization with PyTorch autograd.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2021-06-27">27 Jun 2021</time>
+      <div><h2><a href="../blog/kornia-release-055/">Kornia v0.5.5 released →</a></h2><p>Adds PyTorch 1.9.0 support, a stereo camera interface, <code>random_apply</code> for augmentation containers, visual documentation examples and bug fixes.</p></div>
+    </article>
+    <article data-kind="articles" data-tags="kornia community">
+      <time datetime="2021-04-06">06 Apr 2021</time>
+      <div><h2><a href="../blog/kornia-roadmap-v060/">Roadmap for Kornia v0.6.0 →</a></h2><p>Publishes the community roadmap for Kornia v0.6.0 targeting TorchScript-ready augmentations, expanded <code>kornia.color</code> losses and a new <code>kornia.nn</code> module.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2021-03-17">17 Mar 2021</time>
+      <div><h2><a href="../blog/kornia-release-v050/">Kornia v0.5.0 — morphological operators, deep descriptors and video augmentations →</a></h2><p>Introduces <code>kornia.morphology</code>, deep local descriptors (<code>MKDDescriptor</code>, <code>TFeat</code>, <code>AffNet</code>, <code>OriNet</code>), <code>VideoSequential</code> for video augmentations, pure-tensor <code>draw_rectangle</code> and thin-plate spline warps.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2020-10-20">20 Oct 2020</time>
+      <div><h2><a href="../blog/kornia-release-v041/">Kornia v0.4.1 — expanded 3D augmentations and volumetric transforms →</a></h2><p>Adds 3D augmentations (<code>RandomCrop3D</code>, <code>CenterCrop3D</code>, <code>RandomMotionBlur3D</code>, <code>RandomEqualize3D</code>) and volumetric geometry operators including <code>warp_affine3d</code>, <code>warp_perspective3d</code> and <code>crop_by_boxes3d</code>.</p></div>
+    </article>
+    <article data-kind="articles" data-tags="community">
+      <time datetime="2020-10-02">02 Oct 2020</time>
+      <div><h2><a href="../blog/hello-world/">Hello World from Planet Kornia →</a></h2><p>Inaugural welcome note launching the Kornia community blog for releases, announcements and ecosystem updates.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2020-08-07">07 Aug 2020</time>
+      <div><h2><a href="../blog/kornia-release-v040/">Kornia v0.4.0 — 3D augmentations, local feature matching and epipolar geometry →</a></h2><p>Adds PyTorch 1.6 support, <code>kornia.feature.matching</code>, differentiable homography estimators, <code>kornia.geometry.epipolar</code> for Structure from Motion, 3D volumetric augmentations and AutoAugment color operators.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2020-04-27">27 Apr 2020</time>
+      <div><h2><a href="../blog/kornia-release-v030/">Kornia v0.3.0 — PyTorch 1.5 support and accelerated GPU augmentations →</a></h2><p>Aligns with PyTorch 1.5, brings <code>torchvision</code>-compatible GPU data augmentations, semi-automated GPU test coverage and PyTorch Lightning integration examples.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2020-04-21">21 Apr 2020</time>
+      <div><h2><a href="../blog/kornia-release-v021/">Kornia v0.2.1 — redesigned data augmentation framework →</a></h2><p>Adds compatibility between <code>kornia.augmentation</code> and <code>torchvision.transforms</code> on GPU tensors, transformation-matrix outputs and the extensible <code>AugmentationBase</code> class.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2020-01-27">27 Jan 2020</time>
+      <div><h2><a href="../blog/kornia-release-v020/">Kornia v0.2.0 — new data augmentation API and CUDA test suite →</a></h2><p>Updates to PyTorch 1.4 with over 50 commits, introducing the batched GPU <code>kornia.augmentation</code> API with transformation-matrix outputs, improved color conversions and CUDA testing.</p></div>
+    </article>
+    <article data-kind="articles" data-tags="community">
+      <time datetime="2019-12-14">14 Dec 2019</time>
+      <div><h2><a href="../blog/kornia-hackathon-2019/">Kornia BCN Hackathon 2019 →</a></h2><p>First hands-on Kornia hackathon hosted at the Computer Vision Center in Barcelona as a satellite event of the Deep Learning Symposium Barcelona.</p></div>
+    </article>
+    <article data-kind="releases" data-tags="kornia">
+      <time datetime="2019-10-27">27 Oct 2019</time>
+      <div><h2><a href="../blog/kornia-release-v014/">Kornia v0.1.4 — reorganized differentiable computer vision API →</a></h2><p>Over 300 commits reorganizing Kornia into modular packages (<code>color</code>, <code>contrib</code>, <code>feature</code>, <code>filters</code>, <code>geometry</code>, <code>losses</code>, <code>utils</code>) with anti-aliased patch extraction, classical corner detectors and SIFT descriptors.</p></div>
+    </article>
+    <!-- /archive -->
+  </div>
+  <p id="news-empty" role="status" hidden>No matches. Clear the search or choose another project.</p>
+</section>
+</main>
     <footer>
-        <div class="footer-content">
-            <div class="footer-section">
-                <h4>Kornia</h4>
-                <p>Computer vision for robotics &amp; spatial AI</p>
-            </div>
-            <div class="footer-section">
-                <h4>Projects</h4>
-                <a href="https://github.com/kornia/kornia">Kornia</a>
-                <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
-                <a href="../slam/">kornia-slam</a>
-                <a href="https://github.com/kornia/vision-rt">vision-rt</a>
-                <a href="https://github.com/kornia/sensor-rt">sensor-rt</a>
-                <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
-            </div>
-            <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
-                <a href="https://www.kornia.org/tutorials/">Tutorials</a>
-                <a href="../playground/">Experiment</a>
-                <a href="../robot/">Robot simulator</a>
-                <a href="../blog/">Blog</a>
-                <a href="../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
-                <a href="../playground/CREDITS.md">Credits</a>
-            </div>
-            <div class="footer-section">
-                <h4>Contribute</h4>
-                <a href="../community/#contribute">Start contributing</a>
-                <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
-                <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
-                <a href="../sponsor/">Sponsor</a>
-            </div>
-            <div class="footer-section">
-                <h4>Community</h4>
-                <a href="https://discord.gg/HfnywwpBnD">Discord</a>
-                <a href="https://x.com/kornia_foss">X</a>
-                <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
-            </div>
-            <div class="footer-section">
-                <h4>Contact</h4>
-                <span id="email-contact"></span>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 kornia.org</p>
-        </div>
+      <p id="sponsors">Kornia is an open-source nonprofit funded by its users. <a href="../sponsor/">Sponsor Kornia →</a></p>
+      <div class="footlinks">
+        <a href="https://www.kornia.org/tutorials/">Tutorials</a>
+        <a href="../playground/pipelines/">Pipeline builder</a>
+        <a href="../community/">Community</a>
+        <a href="../hub/">Hub</a>
+        <a href="../dashboard/">Dashboard</a>
+        <a href="../feed.xml">News RSS</a>
+        <a href="../blog/feed.xml">Blog RSS</a>
+      </div>
     </footer>
-
-    <script src="../site.js?v=20260905"></script>
-    <script src="../script.js?v=20260903"></script>
-    <script src="news-page.js?v=20260904b"></script>
-    <script src="../dashboard/firebase-config.js?v=20260950"></script>
-    <script type="module" src="../auth.js?v=20260976"></script>
+<script src="news-page.js"></script>
 </body>
 </html>
