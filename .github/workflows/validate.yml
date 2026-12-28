@@ -28,6 +28,13 @@ jobs:
       - name: Check site structure
         run: python3 .github/scripts/check_site.py
 
+      # Ensure generated RSS feeds stay in sync with news.json and blog posts
+      # (protected master rejects bot pushes, so feeds must be committed in PRs).
+      - name: Check RSS feed is up to date
+        run: |
+          python3 .github/scripts/build_feed.py
+          git diff --exit-code -- feed.xml
+
   html:
     name: HTML conformance
     runs-on: ubuntu-latest

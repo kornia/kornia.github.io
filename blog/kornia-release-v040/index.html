@@ -221,7 +221,7 @@
 <li>3D augmentations and low-level API to work with volumetric data.</li>
 </ul>
 <h2 id="sec-local-features-matching">Local features matching</h2>
-<p>We include a <a href="https://kornia.readthedocs.io/en/latest/feature.html#matching" target="_blank" rel="noopener"><code>kornia.feature.matching</code></a> API to perform local descriptors matching such as classical and derived versions of nearest neighbor (NN).</p>
+<p>We include a <a href="https://github.com/kornia/kornia/blob/v0.4.0/kornia/feature/matching.py" target="_blank" rel="noopener"><code>kornia.feature.matching</code></a> API to perform local descriptors matching such as classical and derived versions of nearest neighbor (NN).</p>
 <p><img alt="Local feature matching visualization in Kornia" src="../images/match_kornia.png"></p>
 <pre><code class="language-python">import torch
 import kornia as K
@@ -274,7 +274,7 @@ tensor([[[[[0., 0., 1.],
             [0., 1., 0.],
             [1., 0., 0.]]]]])
 </code></pre>
-<p>Finally, we also introduce a low level API to perform 4D features transformations <a href="https://kornia.readthedocs.io/en/latest/geometry.transform.html#kornia.geometry.transform.warp_projective" target="_blank" rel="noopener"><code>kornia.warp_projective</code></a> and extending the filtering operators to support 3D kernels <a href="https://kornia.readthedocs.io/en/latest/filters.html#kornia.filters.filter3D" target="_blank" rel="noopener"><code>kornia.filter3D</code></a>.</p>
+<p>Finally, we also introduce a low level API to perform 4D features transformations <a href="https://github.com/kornia/kornia/blob/v0.4.0/kornia/geometry/transform/projwarp.py#L16" target="_blank" rel="noopener"><code>kornia.warp_projective</code></a> and extending the filtering operators to support 3D kernels <a href="https://github.com/kornia/kornia/blob/v0.4.0/kornia/filters/filter.py#L102" target="_blank" rel="noopener"><code>kornia.filter3D</code></a>.</p>
 <h2 id="sec-more-2d-operators">More 2D operators</h2>
 <p>We expand as well the list of the 2D image augmentations based on the paper <a href="https://arxiv.org/pdf/1805.09501.pdf" target="_blank" rel="noopener">AutoAugment: Learning Augmentation Policies from Data</a>.</p>
 <ul>

@@ -1,6 +1,7 @@
 # Refreshes stats.json (GitHub stars, PyPI monthly downloads, contributors,
-# dependents, playground counts) and feed.xml (RSS built from news.json) once
-# a day, and feed.xml again whenever news.json changes.
+# dependents, playground counts) once a day and opens/updates a PR against
+# protected master. feed.xml is built alongside news.json in PRs and enforced
+# by validate.yml.
 #
 # The site reads the committed stats.json directly, so visitors make no
 # third-party requests and are never rate limited. This job uses the
@@ -11,7 +12,7 @@
 # if its fetch fails. pypistats in particular rate limits with a 429 that has
 # an HTML body, so a naive parse would write null into the page. A run that
 # cannot fetch anything rewrites the file with the values it already had and
-# commits nothing.
+# proposes no PR.
 name: Refresh stats
 
 on:
@@ -21,10 +22,11 @@ on:
   workflow_dispatch:
   push:
     branches: [master]
-    paths: [news.json, playground/registry.json]
+    paths: [playground/registry.json]
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: stats
@@ -42,17 +44,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 .github/scripts/build_stats.py
 
-      - name: Build feed.xml
-        run: python3 .github/scripts/build_feed.py
-
-      - name: Commit if changed
-        run: |
-          if git diff --quiet -- stats.json feed.xml; then
-            echo "stats.json and feed.xml unchanged — nothing to commit."
-            exit 0
-          fi
-          git config user.name  "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add stats.json feed.xml
-          git commit -m "chore: refresh stats.json and feed.xml"
-          git push
+      - name: Propose stats.json update via PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automated/refresh-stats
+          commit-message: "chore: refresh stats.json"
+          title: "chore: refresh stats.json"
+          body: "Automated daily refresh of `stats.json` (GitHub stars, PyPI downloads, contributors, dependents, and Playground counts)."
+          add-paths: stats.json
+          delete-branch: true

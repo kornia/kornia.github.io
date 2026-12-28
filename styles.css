@@ -2897,8 +2897,10 @@ footer a:focus-visible {
 
 .news-tools {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.6rem;
     align-items: center;
+    max-width: 100%;
 }
 
 .news-search {
@@ -2910,6 +2912,8 @@ footer a:focus-visible {
     border-radius: 2px;
     background: var(--card-bg);
     color: var(--text-muted);
+    max-width: 100%;
+    min-width: 0;
 }
 
 .news-search input {
@@ -2917,6 +2921,8 @@ footer a:focus-visible {
     outline: none;
     font: inherit;
     width: 14rem;
+    max-width: 100%;
+    min-width: 0;
     background: transparent;
     color: var(--text-primary);
 }
@@ -3079,8 +3085,14 @@ footer a:focus-visible {
 }
 
 @media (max-width: 700px) {
+    .news-tools {
+        width: 100%;
+    }
+    .news-search {
+        flex: 1 1 11rem;
+    }
     .news-search input {
-        width: 9rem;
+        width: 100%;
     }
 }
 
