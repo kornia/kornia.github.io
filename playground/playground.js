@@ -218,10 +218,20 @@
     const values = {};
     op.params.forEach(function (p) { values[p.name] = fmtRust(state.params[p.name], p); });
     const image = registry.images.find(function (im) { return im.id === state.image; });
+    const fitToGuide = !image && !!op.guidance;
     const size = r.out_size ? fill(r.out_size, values) : "img.size()";
-    const needsImageSize = (size + "\n" + r.call.join("\n")).indexOf("ImageSize") !== -1;
+    const needsImageSize = fitToGuide || (size + "\n" + r.call.join("\n")).indexOf("ImageSize") !== -1;
     const imageUse = needsImageSize ? "kornia_image::{Image, ImageSize}" : "kornia_image::Image";
-    const uses = [imageUse, "kornia_io::functional::read_image_any_rgb8"].concat(r.use);
+    const extraUses = fitToGuide
+      ? [
+          "kornia_imgproc::crop::crop_image",
+          "kornia_imgproc::interpolation::InterpolationMode",
+          "kornia_imgproc::resize::resize"
+        ]
+      : [];
+    const uses = [imageUse, "kornia_io::functional::read_image_any_rgb8"].concat(r.use, extraUses).filter(function (u, i, arr) {
+      return arr.indexOf(u) === i;
+    });
     const lines = uses.map(function (u) { return "use " + u + ";"; });
     lines.push("");
     if (image) {
@@ -240,6 +250,25 @@
       lines.push("// the fixed guidance image (\"" + op.guidance.label + "\"): https://kornia.org/playground/" + op.guidance.file);
       lines.push("let img2 = read_image_any_rgb8(\"" + op.guidance.id + ".png\")?.into_inner()");
       lines.push(r.input_range === "0..255" ? "    .cast::<f32>()?;" : "    .cast_and_scale::<f32>(1.0 / 255.0)?;");
+      if (fitToGuide) {
+        lines.push("// scale and center-crop to match the guidance image (as in the playground preview)");
+        lines.push("let (src, dst) = (img.size(), img2.size());");
+        lines.push("let scale = (dst.width as f32 / src.width as f32).max(dst.height as f32 / src.height as f32);");
+        lines.push("let scaled_size = ImageSize {");
+        lines.push("    width: ((src.width as f32 * scale).round() as usize).max(dst.width),");
+        lines.push("    height: ((src.height as f32 * scale).round() as usize).max(dst.height),");
+        lines.push("};");
+        lines.push("let mut scaled = Image::<f32, 3>::from_size_val(scaled_size, 0.0)?;");
+        lines.push("resize(&img, &mut scaled, InterpolationMode::Bilinear)?;");
+        lines.push("let mut cropped = Image::<f32, 3>::from_size_val(dst, 0.0)?;");
+        lines.push("crop_image(");
+        lines.push("    &scaled,");
+        lines.push("    &mut cropped,");
+        lines.push("    (scaled_size.width - dst.width) / 2,");
+        lines.push("    (scaled_size.height - dst.height) / 2,");
+        lines.push(")?;");
+        lines.push("let img = cropped;");
+      }
     }
     lines.push("let mut out = Image::<f32, " + r.channels + ">::from_size_val(" + size + ", 0.0)?;");
     r.call.forEach(function (line) { lines.push(fill(line, values)); });
