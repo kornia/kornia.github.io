@@ -31,7 +31,7 @@ Learn more @ Papers with Code: [https://paperswithcode.com/task/image-registrati
 Finally, in order to create a more advanced application e.g. for computational photography you can refer to our [documentation](https://kornia.readthedocs.io/en/latest/tasks.html) and [tutorials](https://kornia-tutorials.readthedocs.io/en/latest/image_registration.html).
 
 <div class="blog-video">
-  <iframe src="https://www.youtube.com/embed/Re1q6vRfZac" title="Image Registration with Kornia and PyTorch on GPU" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  <iframe src="https://www.youtube.com/embed/Re1q6vRfZac" title="Image Registration with Kornia and PyTorch on GPU" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 </div>
 
 Stay tuned for upcoming news and projects around the #kornia universe.
