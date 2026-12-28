@@ -22,6 +22,8 @@ PRIORITY = [
     (re.compile(r"^playground/models/"), "0.8", "monthly"),
     (re.compile(r"^playground/ops/"), "0.7", "monthly"),
     (re.compile(r"^(playground/pipelines|robot)/$"), "0.8", "monthly"),
+    (re.compile(r"^blog/$"), "0.8", "weekly"),
+    (re.compile(r"^blog/"), "0.7", "monthly"),
     (re.compile(r"^news/$"), "0.7", "weekly"),
     (re.compile(r".*"), "0.6", "monthly"),
 ]
