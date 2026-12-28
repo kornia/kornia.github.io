@@ -14,7 +14,7 @@
   // pushState (which changes the document URL) never makes relative paths pile up.
   const ROOT = new URL(document.body.dataset.base || "./", window.location.href).href;
   const RUN_DELAY_MS = 30;
-  const RUST_VERSION = "0.1.14";
+  const RUST_VERSION = "0.2.0";
   let preferredLang = "python"; // code tab opened by default; the sidebar's Rust filter switches it
 
   // ------------------------------------------------------------------ helpers
@@ -218,7 +218,10 @@
     const values = {};
     op.params.forEach(function (p) { values[p.name] = fmtRust(state.params[p.name], p); });
     const image = registry.images.find(function (im) { return im.id === state.image; });
-    const uses = ["kornia_image::{Image, ImageSize, allocator::CpuAllocator}", "kornia_io::functional::read_image_any_rgb8"].concat(r.use);
+    const size = r.out_size ? fill(r.out_size, values) : "img.size()";
+    const needsImageSize = (size + "\n" + r.call.join("\n")).indexOf("ImageSize") !== -1;
+    const imageUse = needsImageSize ? "kornia_image::{Image, ImageSize}" : "kornia_image::Image";
+    const uses = [imageUse, "kornia_io::functional::read_image_any_rgb8"].concat(r.use);
     const lines = uses.map(function (u) { return "use " + u + ";"; });
     lines.push("");
     if (image) {
@@ -227,10 +230,18 @@
     } else {
       lines.push("// kornia-rs " + RUST_VERSION + ", on your own image:");
     }
-    lines.push("let img = read_image_any_rgb8(\"" + (image ? image.id : "my_photo") + ".png\")?;          // Image<u8, 3>");
-    lines.push("let img = img.cast_and_scale::<f32>(1.0 / 255.0)?;   // Image<f32, 3> in [0, 1]");
-    const size = r.out_size ? fill(r.out_size, values) : "img.size()";
-    lines.push("let mut out = Image::<f32, " + r.channels + ", _>::from_size_val(" + size + ", 0.0, CpuAllocator)?;");
+    lines.push("let img = read_image_any_rgb8(\"" + (image ? image.id : "my_photo") + ".png\")?.into_inner();  // Image<u8, 3>");
+    if (r.input_range === "0..255") {
+      lines.push("let img = img.cast::<f32>()?;                                // Image<f32, 3> in [0, 255]");
+    } else {
+      lines.push("let img = img.cast_and_scale::<f32>(1.0 / 255.0)?;           // Image<f32, 3> in [0, 1]");
+    }
+    if (op.guidance) {
+      lines.push("// the fixed guidance image (\"" + op.guidance.label + "\"): https://kornia.org/playground/" + op.guidance.file);
+      lines.push("let img2 = read_image_any_rgb8(\"" + op.guidance.id + ".png\")?.into_inner()");
+      lines.push(r.input_range === "0..255" ? "    .cast::<f32>()?;" : "    .cast_and_scale::<f32>(1.0 / 255.0)?;");
+    }
+    lines.push("let mut out = Image::<f32, " + r.channels + ">::from_size_val(" + size + ", 0.0)?;");
     r.call.forEach(function (line) { lines.push(fill(line, values)); });
     if (r.note) lines.push("// " + r.note);
     return lines.join("\n");

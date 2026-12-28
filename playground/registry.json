@@ -2304,7 +2304,7 @@
      "kornia_imgproc::color::{gray_from_rgb, rgb_from_gray}"
     ],
     "call": [
-     "let mut gray = Image::<f32, 1, _>::from_size_val(img.size(), 0.0, CpuAllocator)?;",
+     "let mut gray = Image::<f32, 1>::from_size_val(img.size(), 0.0)?;",
      "gray_from_rgb(&img, &mut gray)?;",
      "rgb_from_gray(&gray, &mut out)?;"
     ],
@@ -2842,6 +2842,7 @@
     ],
     "channels": 3,
     "out_size": "",
+    "input_range": "0..255",
     "note": ""
    },
    "stochastic": false,
@@ -3650,7 +3651,6 @@
      "kornia_imgproc::enhance::add_weighted"
     ],
     "call": [
-     "// img2: the second image, the same size as img",
      "add_weighted(&img, {alpha}, &img2, {beta}, {gamma}, &mut out)?;"
     ],
     "channels": 3,
@@ -6808,11 +6808,11 @@
    "module_snippet": "kornia.geometry.transform.Resize(({size}, {size}))({img})",
    "rust": {
     "use": [
-     "kornia_imgproc::resize::resize_native",
+     "kornia_imgproc::resize::resize",
      "kornia_imgproc::interpolation::InterpolationMode"
     ],
     "call": [
-     "resize_native(&img, &mut out, InterpolationMode::Bilinear)?;"
+     "resize(&img, &mut out, InterpolationMode::Bilinear)?;"
     ],
     "channels": 3,
     "out_size": "ImageSize { width: {size}, height: {size} }",
