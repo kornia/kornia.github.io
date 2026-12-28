@@ -60,8 +60,8 @@ playground/
 ## Rust snippets
 
 `Rust` in a spec holds the kornia-rs call; the page adds the prelude that loads the sample with
-`kornia_io` and allocates the output image. Signatures follow `kornia-imgproc` 0.1.14 on docs.rs
-and have not been compiled here; operators without a kornia-rs counterpart say so in the tab.
+`kornia_io` and allocates the output image. Signatures follow `kornia-imgproc` 0.2.0 on docs.rs;
+operators without a kornia-rs counterpart say so in the tab.
 
 ## Models
 
