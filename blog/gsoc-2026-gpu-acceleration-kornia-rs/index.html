@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GSoC 2026: GPU acceleration for kornia-rs - Kornia Blog</title>
+    <meta name="description" content="A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.">
+    <link rel="canonical" href="https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/">
+    <link rel="alternate" type="application/rss+xml" title="Kornia blog" href="https://www.kornia.org/blog/feed.xml">
+    <meta name="theme-color" content="#1a1a2e">
+    <link rel="icon" href="../../assets/kornia-logo-mini.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/kornia-logo.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kornia">
+    <meta property="og:url" content="https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/">
+    <meta property="og:title" content="GSoC 2026: GPU acceleration for kornia-rs - Kornia Blog">
+    <meta property="og:description" content="A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.">
+    <meta property="og:image" content="https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@kornia_foss">
+    <meta name="twitter:title" content="GSoC 2026: GPU acceleration for kornia-rs - Kornia Blog">
+    <meta name="twitter:description" content="A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.">
+    <meta name="twitter:image" content="https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png">
+    <meta property="article:published_time" content="2026-08-22">
+
+    <link rel="stylesheet" href="../../styles.css?v=20260992">
+    <link rel="stylesheet" href="../blog.css?v=20261228">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+          integrity="sha384-blOohCVdhjmtROpu8+CfTnUWham9nkX7P7OZQMst+RUnhtoY/9qemFAkIKOYxDI3"
+          crossorigin="anonymous">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "GSoC 2026: GPU acceleration for kornia-rs",
+  "description": "A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.",
+  "datePublished": "2026-08-22",
+  "author": {
+    "@type": "Person",
+    "name": "Inchara J"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kornia",
+    "url": "https://www.kornia.org/"
+  },
+  "image": "https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/"
+  }
+}
+    </script>
+    <script src="../../theme.js?v=20260990"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="../../">kornia.org</a>
+            </div>
+
+            <button type="button"
+                    class="nav-toggle"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="primary-nav-links">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div class="nav-links" id="primary-nav-links">
+                <div class="nav-dropdown nav-mega">
+                    <a href="../../playground/" class="nav-experiment" data-section="playground" role="button" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-flask" aria-hidden="true"></i> Experiment <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content nav-mega-content">
+                        <a class="nav-card" href="../../playground/">
+                            <span class="nav-card-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Vision operators</span>
+                            <span class="nav-card-desc">Every kornia image operator running live in your browser, with the code in Python and Rust and an ONNX download.</span>
+                        </a>
+                        <a class="nav-card" href="../../playground/models/object-detection-rtdetr/">
+                            <span class="nav-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Models</span>
+                            <span class="nav-card-desc">Detection, faces, depth, features, classification and edges, in your browser or on kornia's server.</span>
+                        </a>
+                        <a class="nav-card" href="../../playground/pipelines/">
+                            <span class="nav-card-icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Pipelines</span>
+                            <span class="nav-card-desc">Chain operators and a model, run the chain on images or clips, export it as one ONNX graph.</span>
+                        </a>
+                        <a class="nav-card" href="../../robot/" data-section="robot">
+                            <span class="nav-card-icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Robot simulator</span>
+                            <span class="nav-card-desc">Simulated robots in MuJoCo, a car, an arm and a humanoid, with kornia operators on their cameras and the true depth beside them.</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <a href="../../projects/" role="button" aria-haspopup="menu" aria-expanded="false">Projects <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content">
+                        <a href="https://github.com/kornia/kornia" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia</span><span class="nav-dd-desc">Differentiable vision for PyTorch</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/kornia-rs" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-rust" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia-rs</span><span class="nav-dd-desc">Image and 3D kernels in Rust</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/bubbaloop" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><span aria-hidden="true">&#129412;</span></span>
+                            <span><span class="nav-dd-name">Bubbaloop</span><span class="nav-dd-desc">Vision agent runtime for Jetson and Pi</span></span>
+                        </a>
+                        <a href="../../slam/">
+                            <span class="nav-dd-icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia-slam</span><span class="nav-dd-desc">Real-time pose and mapping</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/vision-rt" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">vision-rt</span><span class="nav-dd-desc">TensorRT inference on Jetson Orin</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/sensor-rt" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-camera" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">sensor-rt</span><span class="nav-dd-desc">Camera, stereo and IMU drivers</span></span>
+                        </a>
+                        <a class="nav-dd-all" href="../../projects/">All projects, with install commands &rarr;</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content">
+                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
+                        </a>
+                        <a href="https://docs.rs/kornia-imgproc" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-rust" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia-rs</span><span class="nav-dd-desc">Crate docs on docs.rs</span></span>
+                        </a>
+                        <a href="https://www.kornia.org/bubbaloop/" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><span aria-hidden="true">&#129412;</span></span>
+                            <span><span class="nav-dd-name">Bubbaloop</span><span class="nav-dd-desc">Install and run an agent</span></span>
+                        </a>
+                        <a href="https://www.kornia.org/tutorials/" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Tutorials</span><span class="nav-dd-desc">Runnable notebooks</span></span>
+                        </a>
+                        <a href="../../blog/">
+                            <span class="nav-dd-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering notes and release stories</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <a href="../../sponsor/" role="button" aria-haspopup="menu" aria-expanded="false">Support <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content">
+                        <a href="../../sponsor/">
+                            <span class="nav-dd-icon"><i class="fas fa-heart" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Sponsor Kornia</span><span class="nav-dd-desc">What funding buys, and the tiers</span></span>
+                        </a>
+                        <a href="../../community/">
+                            <span class="nav-dd-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Community</span><span class="nav-dd-desc">Get help, contribute, programmes</span></span>
+                        </a>
+                        <a href="https://discord.gg/HfnywwpBnD" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-discord" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Discord</span><span class="nav-dd-desc">Quick questions, same-day answers</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/kornia/discussions" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">GitHub Discussions</span><span class="nav-dd-desc">Design questions and proposals</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/kornia/issues/new/choose" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-bug" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Report a bug</span><span class="nav-dd-desc">Issue templates</span></span>
+                        </a>
+                    </div>
+                </div>
+                <button type="button" class="nav-icon nav-theme" aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                <a href="https://github.com/kornia" target="_blank" rel="noopener" class="nav-icon" aria-label="Kornia on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <div class="nav-auth" id="nav-auth"><a class="btn nav-signin-btn" href="../../dashboard/"><i class="fas fa-user" aria-hidden="true"></i> Sign in</a></div>
+                <script>/* paint the remembered signed-in state at parse time; auth.js confirms it once Firebase answers */(function(){try{var s=JSON.parse(localStorage.getItem("kornia-auth-state")||"null");if(!s)return;var c=document.getElementById("nav-auth");c.innerHTML='<a class="nav-avatar" href="../../dashboard/" title="'+(s.displayName||s.email||"").replace(/"/g,"")+'"><img alt="" width="28" height="28" referrerpolicy="no-referrer" src="'+(s.photoURL||"../../assets/kornia-logo-mini.svg").replace(/"/g,"")+'"></a>';}catch(e){}})();</script>
+            </div>
+        </nav>
+    </header>
+
+    <main class="subpage blog-post-page">
+        <section class="page-head blog-post-head">
+            <div class="page-head-inner">
+                <a class="blog-back" href="../">&larr; All blog posts</a>
+                <div class="blog-meta">
+                    <time datetime="2026-08-22">22 Aug 2026</time>
+                    <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
+                    <span>28 min read</span>
+                    <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
+                    <span>Inchara J</span>
+                    <span class="blog-chip">gsoc</span><span class="blog-chip">announcement</span>
+                </div>
+                <h1>GSoC 2026: GPU acceleration for kornia-rs</h1>
+                <p class="blog-post-lead">A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.</p>
+            </div>
+        </section>
+        <div class="rail-layout">
+            <div class="rail-main">
+                <section class="blog-body">
+                    <div class="blog-inner">
+                        <nav class="blog-toc" aria-label="Table of contents">
+                            <p class="blog-toc__title">Contents</p>
+<div class="toc">
+<ul>
+<li><a href="#sec-picking-a-backend-then-changing-my-mind">Picking a backend, then changing my mind</a></li>
+<li><a href="#sec-how-it-works">How it works</a></li>
+<li><a href="#sec-texture-objects-tried-twice-dropped-twice">Texture objects, tried twice, dropped twice</a></li>
+<li><a href="#sec-results">Results</a><ul>
+<li><a href="#sec-what-about-nvidia-vpi">What about NVIDIA VPI?</a></li>
+<li><a href="#sec-what-byte-exactness-cost">What byte-exactness cost</a></li>
+<li><a href="#sec-the-result-that-changed-how-i-think-about-this">The result that changed how I think about this</a></li>
+</ul>
+</li>
+<li><a href="#sec-three-things-i-got-wrong">Three things I got wrong</a></li>
+<li><a href="#sec-the-bug-that-wasn-t">The bug that wasn't</a></li>
+<li><a href="#sec-what-shipped">What shipped</a></li>
+<li><a href="#sec-appendix-the-full-sweep">Appendix: the full sweep</a><ul>
+<li><a href="#sec-the-other-three-benchmarks-on-the-same-machine">The other three benchmarks on the same machine</a></li>
+</ul>
+</li>
+<li><a href="#sec-what-s-next-and-what-you-could-pick-up">What's next, and what you could pick up</a><ul>
+<li><a href="#sec-ready-to-pick-up">Ready to pick up</a></li>
+<li><a href="#sec-bigger-projects">Bigger projects</a></li>
+</ul>
+</li>
+<li><a href="#sec-thanks">Thanks</a></li>
+</ul>
+</div>
+
+                        </nav>
+                        <article class="blog-article">
+<p>I'm Inchara J, and this summer I worked on kornia-rs for Google Summer of Code.
+I built a CUDA backend for it: GPU kernels for resize, warp, remap and colour
+conversion, plus the memory model underneath them.</p>
+<p>Rust doesn't really have a GPU vision library. If you want a fast <code>resize</code> or
+<code>warp_affine</code> from Rust today, you either call into C++ or go through Python and
+pay for it. The tricky part isn't the maths, it's fitting CUDA into Rust
+properly: keeping <code>unsafe</code> in one small place, making device memory follow Rust's
+ownership rules, and not freezing the first call while something compiles.</p>
+<h2 id="sec-picking-a-backend-then-changing-my-mind">Picking a backend, then changing my mind</h2>
+<p>I started with <a href="https://github.com/tracel-ai/cubecl" target="_blank" rel="noopener">CubeCL</a>, a Rust GPU kernel
+DSL. Writing kernels in Rust instead of CUDA C sounded great, and I shipped three
+PRs on it: the allocator scaffold, the backend, and nearest plus bilinear resize.</p>
+<p>The kernels worked. They were also slow. Downscale ran at 8-12 GB/s on a card
+that can do 192 GB/s.</p>
+<p>To fix it I needed <code>__ldg</code>, the read-only cache load, and control over the L1
+cache setup. CubeCL doesn't give you either, and it can't really, because it
+targets CUDA and WGPU and others through one common layer and both of those are
+CUDA-only things. So I rewrote the kernels in plain CUDA C and compiled them at
+runtime with <a href="https://docs.nvidia.com/cuda/nvrtc/" target="_blank" rel="noopener">NVRTC</a>, using
+<a href="https://github.com/coreylowman/cudarc" target="_blank" rel="noopener">cudarc</a> for the driver bindings.</p>
+<p>Downscale jumped to about 70 GB/s. Six times faster, just from being allowed to
+write two things the abstraction wouldn't let me write.</p>
+<p>There was a second reason I hadn't even thought about. A reviewer pointed out
+that turning on the CubeCL feature pulled its whole compiler stack, an MLIR
+pipeline and an LLVM downloader, into everyone's build. It had also dragged a
+<code>js-sys</code> dependency into the workspace, which is usually a sign you've gone wrong
+somewhere in a computer vision crate. kornia-rs moved to cudarc soon after.</p>
+<p>Throwing away three PRs stung. But I don't think I could have made the argument
+without building on CubeCL first.</p>
+<h2 id="sec-how-it-works">How it works</h2>
+<p><img alt="Backend architecture" src="../images/gsoc2026-gpu/architecture.png" title="Backend architecture"></p>
+<p>Every kernel is a Rust <code>&amp;'static str</code> holding CUDA C. The first call compiles it
+to PTX with NVRTC and stores it in a <code>OnceLock&lt;CudaKernel&gt;</code>. Every call after
+that gets the cached one, with no recompiling per call or per image size. NVRTC
+takes 300-800 ms on the bigger kernels, which nobody notices once per process and
+everybody would notice once per frame.</p>
+<p>Compute capability is checked at runtime, so one build runs on any NVIDIA GPU.
+Each kernel also sets <code>CU_FUNC_CACHE_PREFER_L1</code>, which takes Turing's L1 from
+32 KB to 64 KB and helps the kernels doing scattered reads.</p>
+<p><img alt="Tensor memory model" src="../images/gsoc2026-gpu/memory-model.png" title="Tensor memory model"></p>
+<p>For memory, a <code>Tensor&lt;T, N&gt;</code> owns a <code>Box&lt;dyn MemoryResource&gt;</code> that carries a
+<code>MemoryDomain</code>: <code>Host</code>, <code>Device</code>, or <code>Unified</code>. Host slice access checks that the
+domain is host-readable, so passing a device tensor into a CPU function fails
+loudly instead of quietly reading device memory from the CPU.</p>
+<p>That same domain picks the path. <code>resize</code>, <code>warp_affine</code>, <code>warp_perspective</code> and
+the colour functions look exactly like they did before. Host inputs go to the CPU
+code, device inputs launch a kernel, and mixing the two is an error. Nothing
+moves between host and device on its own. If your data crosses PCIe, you wrote
+the line that moved it.</p>
+<h2 id="sec-texture-objects-tried-twice-dropped-twice">Texture objects, tried twice, dropped twice</h2>
+<p>Warp-affine with <code>BORDER_CONSTANT</code> normally needs a bounds check in every thread:
+if the mapped coordinate lands outside the image, write zero. Rotate by 45 degrees
+and about half your output pixels are black corners, so that branch splits the
+warp badly.</p>
+<p>Bind the source as a CUDA texture with <code>CU_TR_ADDRESS_MODE_BORDER</code> and the branch
+disappears, because out-of-bounds reads return the border colour in hardware. It
+worked, it was faster, it shipped.</p>
+<p>So I tried it on resize too, where it made things about 10% slower. <code>tex2D</code> costs
+around 100 cycles on Turing where <code>__ldg</code> costs about 30, and you're meant to win
+that back through 2D caching. But downscale reads straight along rows, which L1
+handles fine already, and there's no branch to remove. You pay and get nothing.</p>
+<p>Then the warp version had to go as well, and not because it was slow. A
+1-channel pitch-2D texture makes <code>pitchInBytes = src_w * 3 * 4</code>, and CUDA needs
+that to be a multiple of 32 bytes. Our rows are packed tight, so the kernels just
+failed on any image width that isn't a multiple of 8. Fixing the alignment would
+mean copying the image into a padded buffer on every call, which costs more than
+the branch it was saving.</p>
+<p>So textures are gone everywhere and everything reads through <code>__ldg</code>. I'm still a
+bit annoyed about that one, because the warp version was a good idea and it only
+broke on image sizes I hadn't tested.</p>
+<h2 id="sec-results">Results</h2>
+<p><img alt="kornia against OpenCV 5 and PyTorch, round-trip on three machines, and VPI on the Jetson" src="../images/gsoc2026-gpu/benchmarks.png" title="kornia against OpenCV 5 and PyTorch, round-trip on three machines, and VPI on the Jetson"></p>
+<p>GTX 1650, against OpenCV 5.0.0 CUDA and PyTorch 2.9.1, all measured on the same
+card on the same day with the desktop idle.</p>
+<p>Resize 1920x1080 to 960x540, and warp-affine at 30 degrees, kernel time:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th style="text-align: right;">kornia-rs</th>
+<th style="text-align: right;">OpenCV 5 CUDA</th>
+<th style="text-align: right;">PyTorch</th>
+<th style="text-align: right;">vs OpenCV</th>
+<th style="text-align: right;">vs PyTorch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resize nearest</td>
+<td style="text-align: right;">0.14 ms</td>
+<td style="text-align: right;">0.22 ms</td>
+<td style="text-align: right;">0.68 ms</td>
+<td style="text-align: right;"><strong>1.6x</strong></td>
+<td style="text-align: right;"><strong>4.9x</strong></td>
+</tr>
+<tr>
+<td>resize bilinear</td>
+<td style="text-align: right;">0.22 ms</td>
+<td style="text-align: right;">0.28 ms</td>
+<td style="text-align: right;">0.19 ms</td>
+<td style="text-align: right;"><strong>1.3x</strong></td>
+<td style="text-align: right;">0.9x</td>
+</tr>
+<tr>
+<td>resize bicubic</td>
+<td style="text-align: right;">0.24 ms</td>
+<td style="text-align: right;">0.48 ms</td>
+<td style="text-align: right;">1.55 ms</td>
+<td style="text-align: right;"><strong>2.0x</strong></td>
+<td style="text-align: right;"><strong>6.5x</strong></td>
+</tr>
+<tr>
+<td>warp-affine</td>
+<td style="text-align: right;">0.53 ms</td>
+<td style="text-align: right;">0.65 ms</td>
+<td style="text-align: right;">3.13 ms</td>
+<td style="text-align: right;">1.2x</td>
+<td style="text-align: right;"><strong>5.9x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>We beat OpenCV 5 CUDA on all of them. PyTorch is level on bilinear and well
+behind everywhere else, and the gap is biggest on warp because
+<code>F.affine_grid</code> plus <code>F.grid_sample</code> builds a whole coordinate grid tensor every
+call, and we build nothing.</p>
+<p>My mentor asked for this to cover more than OpenCV, which turned out to be a good
+push. Comparing against one library tells you whether you beat that library.
+Comparing against three tells you where you actually sit.</p>
+<h3 id="sec-what-about-nvidia-vpi">What about NVIDIA VPI?</h3>
+<p>VPI is NVIDIA's own vision library, and it is the strongest thing in this space
+on Jetson hardware. It is not distributed for x86 through the CUDA repo, so I
+measured it on the Orin Nano, against the OpenCV 4.8 CPU build that ships there:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation, 1080p u8</th>
+<th style="text-align: right;">VPI 3.2.4</th>
+<th style="text-align: right;">OpenCV 4.8 CPU</th>
+<th style="text-align: right;">VPI speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resize bilinear</td>
+<td style="text-align: right;">0.76 ms</td>
+<td style="text-align: right;">0.64 ms</td>
+<td style="text-align: right;">0.8x</td>
+</tr>
+<tr>
+<td>warp-affine</td>
+<td style="text-align: right;">3.26 ms</td>
+<td style="text-align: right;">13.00 ms</td>
+<td style="text-align: right;"><strong>4.0x</strong></td>
+</tr>
+<tr>
+<td>gaussian 3x3</td>
+<td style="text-align: right;">0.79 ms</td>
+<td style="text-align: right;">1.06 ms</td>
+<td style="text-align: right;">1.3x</td>
+</tr>
+<tr>
+<td>box blur 3x3</td>
+<td style="text-align: right;">0.88 ms</td>
+<td style="text-align: right;">6.48 ms</td>
+<td style="text-align: right;"><strong>7.4x</strong></td>
+</tr>
+<tr>
+<td>dilate 3x3</td>
+<td style="text-align: right;">0.98 ms</td>
+<td style="text-align: right;">2.20 ms</td>
+<td style="text-align: right;"><strong>2.2x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>VPI is fast where you would expect a fixed-function vision library to be fast.
+It is also narrow: <strong>16 of the 46 operations in my sweep exist in VPI at all.</strong>
+No cubic interpolation. No Laplacian. Filters want single-channel u8 rather than
+RGB, and morphology wants a 2D kernel array rather than a size. That is a
+reasonable trade for a library aimed at embedded pipelines, but it does mean VPI
+and kornia are not really substitutes for each other.</p>
+<p>Colour conversion hits 170 GB/s at 1080p, which is 89% of what the card can do.
+That's the number I like most, because it isn't a comparison with anyone. It just
+says there isn't much left to get.</p>
+<h3 id="sec-what-byte-exactness-cost">What byte-exactness cost</h3>
+<p>Bilinear resize used to measure 0.101 ms. It's 0.178 ms now, about 70% slower,
+and nothing broke.</p>
+<p><code>CudaKernel::compile</code> passes <code>--fmad=false</code> to NVRTC now, which stops the
+compiler fusing multiply and add. A plain <code>a*b + c</code> then rounds twice, exactly
+like it does on the CPU. That's what makes the GPU output bit-identical to the
+CPU output instead of just close, and bit-identical is what the tests check.</p>
+<p>It didn't hit everything equally. Bicubic didn't slow down at all, because its
+weights were changed to call <code>fmaf()</code> directly, so kernels that want fusion can
+still ask for it. Bilinear's plain <code>a*b + c</code> pays.</p>
+<p>Worth 70% of one kernel? I think so, though I went back and forth. A GPU path
+that's <em>almost</em> the same as the CPU one gives you bug reports nobody can
+reproduce.</p>
+<h3 id="sec-the-result-that-changed-how-i-think-about-this">The result that changed how I think about this</h3>
+<p>Those are kernel times, which is the fair comparison against cv2 CUDA. It isn't
+what you actually get if your data starts on the CPU. So I built a benchmark that
+splits out upload, kernel, and download.</p>
+<p>On my GTX 1650:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Resolution</th>
+<th style="text-align: right;">CPU</th>
+<th style="text-align: right;">H2D</th>
+<th style="text-align: right;">Kernel</th>
+<th style="text-align: right;">D2H</th>
+<th style="text-align: right;">Kernel</th>
+<th style="text-align: right;">Round trip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resize (f32) bilinear</td>
+<td>1080p to 540p</td>
+<td style="text-align: right;">5.37 ms</td>
+<td style="text-align: right;">9.22 ms</td>
+<td style="text-align: right;">0.18 ms</td>
+<td style="text-align: right;">2.29 ms</td>
+<td style="text-align: right;"><strong>29.2x</strong></td>
+<td style="text-align: right;"><strong>0.5x</strong></td>
+</tr>
+<tr>
+<td>gray_from_rgb (u8)</td>
+<td>4K</td>
+<td style="text-align: right;">2.57 ms</td>
+<td style="text-align: right;">9.22 ms</td>
+<td style="text-align: right;">0.19 ms</td>
+<td style="text-align: right;">2.94 ms</td>
+<td style="text-align: right;"><strong>13.2x</strong></td>
+<td style="text-align: right;"><strong>0.2x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The kernel is 13 to 29 times faster and the round trip is still slower than just
+using the CPU. The transfers cost about sixty times what the kernel does. That's
+the whole reason the API refuses to move data on its own: a backend that quietly
+uploaded and downloaded around every call would be slower than the CPU while
+looking like a speedup, and you'd have no way to see it.</p>
+<p>I nearly wrote that up as a general fact about GPUs. Then a friend ran the same
+benchmark, same commit, on an RTX 3090:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>resize f32 bilinear, 1080p</th>
+<th style="text-align: right;">CPU</th>
+<th style="text-align: right;">H2D</th>
+<th style="text-align: right;">Kernel</th>
+<th style="text-align: right;">D2H</th>
+<th style="text-align: right;">Round trip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GTX 1650 (discrete)</td>
+<td style="text-align: right;">5.37 ms</td>
+<td style="text-align: right;">9.22 ms</td>
+<td style="text-align: right;">0.18 ms</td>
+<td style="text-align: right;">2.29 ms</td>
+<td style="text-align: right;"><strong>0.5x</strong></td>
+</tr>
+<tr>
+<td>Jetson Orin Nano (integrated)</td>
+<td style="text-align: right;">5.09 ms</td>
+<td style="text-align: right;">3.73 ms</td>
+<td style="text-align: right;">1.44 ms</td>
+<td style="text-align: right;">1.28 ms</td>
+<td style="text-align: right;"><strong>0.8x</strong></td>
+</tr>
+<tr>
+<td>RTX 3090 (discrete)</td>
+<td style="text-align: right;">6.95 ms</td>
+<td style="text-align: right;">2.71 ms</td>
+<td style="text-align: right;">0.04 ms</td>
+<td style="text-align: right;">1.11 ms</td>
+<td style="text-align: right;"><strong>1.8x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The kernel got 4.5x faster, which I expected. The transfers got 3.4x faster on
+the way up and 2x on the way down, which I hadn't thought about at all. On the
+3090 the round trip wins on 37 of the 58 operations, by up to 38x.</p>
+<p>The Jetson makes the same point from the other direction. Its GPU is far weaker
+than the 1650, and its kernel is eight times slower, but its round trip still
+comes out ahead, because CPU and GPU share the same physical RAM and there is no
+bus to cross. On bicubic it hits 1.9x where the 1650 manages 2.18x with a much
+faster kernel.</p>
+<p>So "PCIe dominates" was never a fact about GPUs. It was a fact about my GPU, and
+I was one sample away from writing it down as a law. What actually holds is
+smaller: whether a transfer pays for itself depends on your link and your CPU, it
+changes by more than 10x between cards, and you have to measure the machine
+you're shipping on. Which is why the benchmark prints the split instead of one
+number.</p>
+<p>Either way, the GPU path is at its best when a tensor goes to the device and
+<em>stays</em> there for several operations, so the transfer is paid once.</p>
+<h2 id="sec-three-things-i-got-wrong">Three things I got wrong</h2>
+<p>Halfway through I wrote a paper on this, and its future work section made
+predictions I then got to test. I don't fully recommend the experience.</p>
+<p><strong>Shared memory tiling. I said ~20% faster. It was 1.5x slower at 2x downscale
+and 7x slower at 4x.</strong> The classic move: neighbouring threads read overlapping
+pixels, so load a tile into shared memory once and work from there. But bilinear
+reads exactly four source pixels per output pixel whatever the scale. At 4x those
+four are spread far apart, so there's barely any overlap to reuse, while the tile
+load fetches everything in between anyway. I turned a sparse, well-cached read
+pattern into a dense one. The clue had been in my own benchmark output for weeks:
+downscale was already at 84-91% of the DRAM bandwidth I could get, so there was
+nothing left for a cache trick to find.</p>
+<p><strong><code>INTER_AREA</code>. I said 15-30% faster. It did nothing.</strong> This was the follow-up
+that tiling was supposed to enable. It wasn't faster, and the branch is still
+sitting there unopened.</p>
+<p><strong>Unified memory. A real win, on half the hardware.</strong> <code>cudaMallocManaged</code> gives
+you one pointer that works on both sides. On a Jetson, where CPU and GPU share
+the same RAM, that should remove the copies completely. It does. On a discrete
+card it loses badly:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th style="text-align: right;">Jetson explicit</th>
+<th style="text-align: right;">Jetson unified</th>
+<th style="text-align: right;"></th>
+<th style="text-align: right;">GTX 1650 explicit</th>
+<th style="text-align: right;">GTX 1650 unified</th>
+<th style="text-align: right;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VGA 640x480</td>
+<td style="text-align: right;">2.509 ms</td>
+<td style="text-align: right;">1.813 ms</td>
+<td style="text-align: right;"><strong>1.38x</strong></td>
+<td style="text-align: right;">2.329 ms</td>
+<td style="text-align: right;">4.053 ms</td>
+<td style="text-align: right;">0.57x</td>
+</tr>
+<tr>
+<td>FHD 1920x1080</td>
+<td style="text-align: right;">12.639 ms</td>
+<td style="text-align: right;">7.410 ms</td>
+<td style="text-align: right;"><strong>1.71x</strong></td>
+<td style="text-align: right;">17.199 ms</td>
+<td style="text-align: right;">26.041 ms</td>
+<td style="text-align: right;">0.66x</td>
+</tr>
+<tr>
+<td>4K 3840x2160</td>
+<td style="text-align: right;">47.318 ms</td>
+<td style="text-align: right;">27.517 ms</td>
+<td style="text-align: right;"><strong>1.72x</strong></td>
+<td style="text-align: right;">67.520 ms</td>
+<td style="text-align: right;">102.180 ms</td>
+<td style="text-align: right;">0.66x</td>
+</tr>
+</tbody>
+</table></div>
+<p>Output is bit-identical on both. On the Jetson it removes a real copy. On the
+discrete card the driver pages memory over PCIe on demand and ends up paying more
+than the copies it removed.</p>
+<p>There's a second trap in the allocation. <code>cuMemAllocManaged</code> is about 3000x more
+expensive than a normal device alloc, 42 ms against 0.013 ms for a 4K buffer. So
+you allocate once and reuse, or you lose the whole benefit. The benchmark reports
+whether the GPU is integrated, so a run tells you which case you're in.</p>
+<h2 id="sec-the-bug-that-wasn-t">The bug that wasn't</h2>
+<p>Chasing exactness turned up my favourite non-bug. Bilinear warp-affine was off
+from OpenCV by up to 0.82 at rotated angles, right after a byte-exactness rewrite
+landed. It looked bad.</p>
+<p><img alt="CPU/GPU parity and the OpenCV border seam" src="../images/gsoc2026-gpu/parity.png" title="CPU/GPU parity and the OpenCV border seam"></p>
+<p>It wasn't a regression and it wasn't new. The middle panel is what <code>--fmad=false</code>
+bought: same call on CPU and GPU, and not one of 262,144 pixels differs. The
+right panel is where the 0.82 lives. Our kernel clamps the <code>+1</code> tap at the image
+edge because that's what the CPU code does, and OpenCV zero-fills instead. They
+disagree on one pixel of border, only where the mapped coordinate lands on an
+edge. At 45 degrees that edge is the diamond you can see, which is why identity
+transforms matched to 8e-9 and rotations didn't.</p>
+<p>The fix went into the test, not the kernel.</p>
+<p>That test suite only existed because my mentor asked for it early on: <em>"make sure
+all the algorithms match output with the reference libraries. I found in some
+cases that the algorithms get faster but the results are not exactly the same."</em>
+Best advice I got all summer.</p>
+<h2 id="sec-what-shipped">What shipped</h2>
+<p>Resize with four interpolations plus byte-exact u8 paths, warp-affine and
+warp-perspective with the same four, remap in f32 and u8, six colour conversions,
+the device-aware tensor storage under all of it, correctness checks against
+OpenCV CUDA and NVIDIA VPI, and a benchmark suite that splits upload, kernel and
+download at 1080p and 4K on desktop and Jetson.</p>
+<p>Every pull request, in order:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>PR</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/925" target="_blank" rel="noopener">#925</a></td>
+<td>GPU backend scaffold: feature flags, the <code>Backend</code> trait, a first allocator</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/927" target="_blank" rel="noopener">#927</a></td>
+<td>CubeCL backend implementation plus a GPU allocator smoke test</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/938" target="_blank" rel="noopener">#938</a></td>
+<td>Domain-aware tensor storage, and a home for experimental GPU imgproc</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/943" target="_blank" rel="noopener">#943</a></td>
+<td><code>gray_from_rgb_f32</code> with an AVX2+FMA path, on the CPU side</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/946" target="_blank" rel="noopener">#946</a></td>
+<td>First GPU resize kernels, nearest and bilinear, on CubeCL</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/958" target="_blank" rel="noopener">#958</a></td>
+<td>Warp-affine via NVRTC. The switch to native CUDA starts here</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/967" target="_blank" rel="noopener">#967</a></td>
+<td>Benchmark results for the NVRTC resize and warp-affine kernels</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/971" target="_blank" rel="noopener">#971</a></td>
+<td>CPU warp-affine: incremental coordinates, valid-range skip, 16-row Rayon chunks</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/974" target="_blank" rel="noopener">#974</a></td>
+<td>Bicubic kernels for resize and warp-affine, Keys cubic with <code>a = -0.5</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/979" target="_blank" rel="noopener">#979</a></td>
+<td>Texture-object warp-affine kernels, later removed (see above)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/992" target="_blank" rel="noopener">#992</a></td>
+<td><code>block_dim</code> override on the bicubic launchers, which had hardcoded it</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/993" target="_blank" rel="noopener">#993</a></td>
+<td>Auto-clamp block dims for small images so thumbnails don't collapse occupancy</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/994" target="_blank" rel="noopener">#994</a></td>
+<td>Lanczos-3, separable two-pass for resize and full 6x6 for warp</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/998" target="_blank" rel="noopener">#998</a></td>
+<td>The remap primitive, with the benchmark behind the fused-vs-generic decision</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/999" target="_blank" rel="noopener">#999</a></td>
+<td>Warp-perspective, bilinear, nearest and bicubic</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1032" target="_blank" rel="noopener">#1032</a></td>
+<td>Pixel-level correctness checks against OpenCV for resize and warp-affine</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1034" target="_blank" rel="noopener">#1034</a></td>
+<td><code>cudaMallocManaged</code> support: the unified allocator and its Jetson numbers</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1035" target="_blank" rel="noopener">#1035</a></td>
+<td>The benchmark suite with the H2D / kernel / D2H breakdown</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1066" target="_blank" rel="noopener">#1066</a></td>
+<td>Post-merge review fixes on remap</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1068" target="_blank" rel="noopener">#1068</a></td>
+<td>u8 remap with fixed-point quantisation, byte-exact on CPU and CUDA</td>
+</tr>
+</tbody>
+</table></div>
+<p>These four merged on 2026-08-24, just before I wrote this up:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>PR</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1115" target="_blank" rel="noopener">#1115</a></td>
+<td>Write-combined pinned allocator, plus benchmarks for remap, colour and unified memory</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1116" target="_blank" rel="noopener">#1116</a></td>
+<td>Laplacian and integral filters with GPU support</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1121" target="_blank" rel="noopener">#1121</a></td>
+<td>Two optimizations to the existing CUDA SIFT kernels: register-tiling the vertical blur, and warp-aggregating the descriptor histogram atomics so lanes hitting the same bin combine before the atomic</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1122" target="_blank" rel="noopener">#1122</a></td>
+<td>Element-wise and reduction tensor ops dispatched on <code>MemoryDomain</code>, with in-place variants</td>
+</tr>
+</tbody>
+</table></div>
+<p>Six were closed rather than merged. Most were superseded by a later PR, like #945 by #946 and #954 by #958, or were small CI fixes that got folded elsewhere.
+Two of them show up in this post.
+<a href="https://github.com/kornia/kornia-rs/pull/1017" target="_blank" rel="noopener">#1017</a> was the shared-memory
+tiling attempt, closed once it benchmarked slower.
+<a href="https://github.com/kornia/kornia-rs/pull/1036" target="_blank" rel="noopener">#1036</a> was the first version of
+the tensor ops, which a stale bot closed before anyone reviewed it. It came back
+as #1122 at a third of the size, once the parts that had been superseded upstream
+were stripped out.</p>
+<h2 id="sec-appendix-the-full-sweep">Appendix: the full sweep</h2>
+<p>Everything above is a handful of rows chosen to make a point. This is the whole
+<code>bench_cuda_imgproc</code> sweep, all 58 operations, on both cards, so the selection
+can be checked against the rest.</p>
+<pre><code class="language-sh">git clone -b bench/all-gpu-work https://github.com/Incharajayaram/kornia-rs
+cd kornia-rs &amp;&amp; cargo bench --bench bench_cuda_imgproc --features cuda
+</code></pre>
+<p>Commit <code>b887ffd</code> on both machines, 30 warmup and 100 timed iterations, CUDA
+events, rotating source buffers. All times in milliseconds.</p>
+<p>A measurement note that cost me several hours. Kernel times are hardware
+determined and reproduce exactly: across five runs on the GTX 1650 at different
+system loads, governors and memory states, the kernel column never moved by more
+than a rounding digit. Host-side numbers are a different story. A browser left
+open in the background doubled the CPU baseline <strong>and</strong> the H2D time, because
+pageable transfers are CPU-bound memcpy and the machine has only 7 GB of RAM. The
+1650 figures below come from a run with the desktop otherwise idle, which
+reproduces an earlier clean run to within 2%. The 3090 host is a virtualised
+Haswell vCPU, so its CPU baseline is weak and its CPU-relative ratios are
+optimistic. Compare kernel columns freely; treat host columns as belonging to the
+machine and the moment they were taken on.</p>
+<p><strong>The gain from a bigger GPU is not a single number.</strong> Median 4.9x, ranging from
+11.6x on <code>warp_affine u8</code> down to 1.0x on <code>integral</code> at 1080p. Point-sampling
+kernels that are memory-bound scale with the card. A prefix sum does not, because
+the dependency chain is serial no matter how many SMs you have. Lanczos sits near
+the bottom too (1.4x) for the same reason: it is compute-bound on a fixed tap
+count rather than starved for bandwidth.</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Interp</th>
+<th>Resolution</th>
+<th style="text-align: right;">1650 CPU</th>
+<th style="text-align: right;">1650 kernel</th>
+<th style="text-align: right;">1650 trip</th>
+<th style="text-align: right;">3090 CPU</th>
+<th style="text-align: right;">3090 kernel</th>
+<th style="text-align: right;">3090 trip</th>
+<th style="text-align: right;">3090/1650 kernel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resize (f32)</td>
+<td>bilinear</td>
+<td>1920×1080→960×540</td>
+<td style="text-align: right;">5.37</td>
+<td style="text-align: right;">0.18</td>
+<td style="text-align: right;">0.5x</td>
+<td style="text-align: right;">6.95</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">1.8x</td>
+<td style="text-align: right;">4.5x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>bilinear</td>
+<td>3840×2160→1920×1080</td>
+<td style="text-align: right;">22.03</td>
+<td style="text-align: right;">0.71</td>
+<td style="text-align: right;">0.5x</td>
+<td style="text-align: right;">20.66</td>
+<td style="text-align: right;">0.15</td>
+<td style="text-align: right;">1.5x</td>
+<td style="text-align: right;">4.7x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>nearest</td>
+<td>1920×1080→960×540</td>
+<td style="text-align: right;">2.51</td>
+<td style="text-align: right;">0.11</td>
+<td style="text-align: right;">0.2x</td>
+<td style="text-align: right;">2.85</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">0.8x</td>
+<td style="text-align: right;">3.7x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>nearest</td>
+<td>3840×2160→1920×1080</td>
+<td style="text-align: right;">13.44</td>
+<td style="text-align: right;">0.43</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">8.54</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>bicubic</td>
+<td>1920×1080→960×540</td>
+<td style="text-align: right;">25.44</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">2.2x</td>
+<td style="text-align: right;">29.24</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">8.4x</td>
+<td style="text-align: right;">4.8x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>bicubic</td>
+<td>3840×2160→1920×1080</td>
+<td style="text-align: right;">95.17</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">2.0x</td>
+<td style="text-align: right;">87.69</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">6.9x</td>
+<td style="text-align: right;">5.8x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>lanczos</td>
+<td>1920×1080→960×540</td>
+<td style="text-align: right;">5.32</td>
+<td style="text-align: right;">0.38</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">5.25</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">1.3x</td>
+<td style="text-align: right;">1.3x</td>
+</tr>
+<tr>
+<td>resize (f32)</td>
+<td>lanczos</td>
+<td>3840×2160→1920×1080</td>
+<td style="text-align: right;">22.29</td>
+<td style="text-align: right;">1.48</td>
+<td style="text-align: right;">0.5x</td>
+<td style="text-align: right;">18.67</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">1.3x</td>
+<td style="text-align: right;">1.7x</td>
+</tr>
+<tr>
+<td>resize (u8)</td>
+<td>bilinear</td>
+<td>1920×1080→960×540</td>
+<td style="text-align: right;">5.18</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">1.8x</td>
+<td style="text-align: right;">5.27</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">6.7x</td>
+<td style="text-align: right;">3.5x</td>
+</tr>
+<tr>
+<td>resize (u8)</td>
+<td>bilinear</td>
+<td>3840×2160→1920×1080</td>
+<td style="text-align: right;">22.21</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">1.9x</td>
+<td style="text-align: right;">18.43</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">5.7x</td>
+<td style="text-align: right;">4.8x</td>
+</tr>
+<tr>
+<td>resize (u8)</td>
+<td>nearest</td>
+<td>1920×1080→960×540</td>
+<td style="text-align: right;">2.55</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.9x</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">0.01</td>
+<td style="text-align: right;">2.7x</td>
+<td style="text-align: right;">4.0x</td>
+</tr>
+<tr>
+<td>resize (u8)</td>
+<td>nearest</td>
+<td>3840×2160→1920×1080</td>
+<td style="text-align: right;">13.37</td>
+<td style="text-align: right;">0.12</td>
+<td style="text-align: right;">1.1x</td>
+<td style="text-align: right;">6.03</td>
+<td style="text-align: right;">0.03</td>
+<td style="text-align: right;">1.8x</td>
+<td style="text-align: right;">4.0x</td>
+</tr>
+<tr>
+<td>warp_affine (30° rot, f32)</td>
+<td>bilinear</td>
+<td>1920×1080</td>
+<td style="text-align: right;">9.93</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.5x</td>
+<td style="text-align: right;">4.45</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">0.9x</td>
+<td style="text-align: right;">8.5x</td>
+</tr>
+<tr>
+<td>warp_affine (30° rot, f32)</td>
+<td>bilinear</td>
+<td>3840×2160</td>
+<td style="text-align: right;">43.73</td>
+<td style="text-align: right;">2.11</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">19.61</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">0.8x</td>
+<td style="text-align: right;">8.4x</td>
+</tr>
+<tr>
+<td>warp_affine (30° rot, u8)</td>
+<td>bilinear</td>
+<td>1920×1080</td>
+<td style="text-align: right;">2.88</td>
+<td style="text-align: right;">0.55</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">2.28</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">1.7x</td>
+<td style="text-align: right;">11.0x</td>
+</tr>
+<tr>
+<td>warp_affine (30° rot, u8)</td>
+<td>bilinear</td>
+<td>3840×2160</td>
+<td style="text-align: right;">14.38</td>
+<td style="text-align: right;">2.21</td>
+<td style="text-align: right;">0.7x</td>
+<td style="text-align: right;">9.56</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">1.8x</td>
+<td style="text-align: right;">11.6x</td>
+</tr>
+<tr>
+<td>warp_perspective (30° rot, f32)</td>
+<td>bilinear</td>
+<td>1920×1080</td>
+<td style="text-align: right;">19.37</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">13.78</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">2.9x</td>
+<td style="text-align: right;">7.1x</td>
+</tr>
+<tr>
+<td>warp_perspective (30° rot, f32)</td>
+<td>bilinear</td>
+<td>3840×2160</td>
+<td style="text-align: right;">83.79</td>
+<td style="text-align: right;">2.04</td>
+<td style="text-align: right;">1.1x</td>
+<td style="text-align: right;">50.39</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">2.1x</td>
+<td style="text-align: right;">7.8x</td>
+</tr>
+<tr>
+<td>warp_perspective (30° rot, u8)</td>
+<td>bilinear</td>
+<td>1920×1080</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">1.82</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">1.5x</td>
+<td style="text-align: right;">8.6x</td>
+</tr>
+<tr>
+<td>warp_perspective (30° rot, u8)</td>
+<td>bilinear</td>
+<td>3840×2160</td>
+<td style="text-align: right;">15.46</td>
+<td style="text-align: right;">2.43</td>
+<td style="text-align: right;">0.8x</td>
+<td style="text-align: right;">8.03</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">1.7x</td>
+<td style="text-align: right;">9.7x</td>
+</tr>
+<tr>
+<td>remap (f32)</td>
+<td>bilinear</td>
+<td>1920×1080</td>
+<td style="text-align: right;">18.86</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">12.88</td>
+<td style="text-align: right;">0.09</td>
+<td style="text-align: right;">2.8x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+<tr>
+<td>remap (f32)</td>
+<td>bilinear</td>
+<td>3840×2160</td>
+<td style="text-align: right;">75.46</td>
+<td style="text-align: right;">1.57</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">50.15</td>
+<td style="text-align: right;">0.32</td>
+<td style="text-align: right;">2.1x</td>
+<td style="text-align: right;">4.9x</td>
+</tr>
+<tr>
+<td>gaussian_blur (5x5, f32)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">26.93</td>
+<td style="text-align: right;">0.59</td>
+<td style="text-align: right;">1.4x</td>
+<td style="text-align: right;">42.09</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">9.2x</td>
+<td style="text-align: right;">4.5x</td>
+</tr>
+<tr>
+<td>gaussian_blur (3x3, u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">0.63</td>
+<td style="text-align: right;">0.26</td>
+<td style="text-align: right;">0.1x</td>
+<td style="text-align: right;">0.44</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">6.5x</td>
+</tr>
+<tr>
+<td>box_blur (3x3, u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">7.45</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">1.6x</td>
+<td style="text-align: right;">6.28</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">5.4x</td>
+<td style="text-align: right;">6.8x</td>
+</tr>
+<tr>
+<td>sobel (3x3, f32)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">55.96</td>
+<td style="text-align: right;">1.60</td>
+<td style="text-align: right;">2.9x</td>
+<td style="text-align: right;">106.46</td>
+<td style="text-align: right;">0.34</td>
+<td style="text-align: right;">22.3x</td>
+<td style="text-align: right;">4.7x</td>
+</tr>
+<tr>
+<td>laplacian (3x3, u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">1.69</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.7x</td>
+<td style="text-align: right;">1.59</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">2.3x</td>
+<td style="text-align: right;">5.0x</td>
+</tr>
+<tr>
+<td>integral (u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">1.47</td>
+<td style="text-align: right;">1.24</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">3.08</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">1.1x</td>
+<td style="text-align: right;">1.0x</td>
+</tr>
+<tr>
+<td>gaussian_blur (5x5, f32)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">131.38</td>
+<td style="text-align: right;">2.46</td>
+<td style="text-align: right;">1.8x</td>
+<td style="text-align: right;">230.99</td>
+<td style="text-align: right;">0.48</td>
+<td style="text-align: right;">9.8x</td>
+<td style="text-align: right;">5.1x</td>
+</tr>
+<tr>
+<td>gaussian_blur (3x3, u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">5.49</td>
+<td style="text-align: right;">1.01</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">1.64</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">7.2x</td>
+</tr>
+<tr>
+<td>box_blur (3x3, u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">30.04</td>
+<td style="text-align: right;">1.06</td>
+<td style="text-align: right;">1.6x</td>
+<td style="text-align: right;">23.31</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">4.9x</td>
+<td style="text-align: right;">7.6x</td>
+</tr>
+<tr>
+<td>sobel (3x3, f32)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">277.13</td>
+<td style="text-align: right;">6.42</td>
+<td style="text-align: right;">3.5x</td>
+<td style="text-align: right;">413.50</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">17.3x</td>
+<td style="text-align: right;">4.9x</td>
+</tr>
+<tr>
+<td>laplacian (3x3, u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">6.76</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.7x</td>
+<td style="text-align: right;">6.59</td>
+<td style="text-align: right;">0.06</td>
+<td style="text-align: right;">3.0x</td>
+<td style="text-align: right;">6.5x</td>
+</tr>
+<tr>
+<td>integral (u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">10.79</td>
+<td style="text-align: right;">3.57</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">9.88</td>
+<td style="text-align: right;">2.41</td>
+<td style="text-align: right;">1.3x</td>
+<td style="text-align: right;">1.5x</td>
+</tr>
+<tr>
+<td>erode (3x3, u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">48.56</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">10.2x</td>
+<td style="text-align: right;">45.38</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">38.6x</td>
+<td style="text-align: right;">5.8x</td>
+</tr>
+<tr>
+<td>dilate (3x3, u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">47.55</td>
+<td style="text-align: right;">0.29</td>
+<td style="text-align: right;">9.9x</td>
+<td style="text-align: right;">32.89</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">27.8x</td>
+<td style="text-align: right;">7.2x</td>
+</tr>
+<tr>
+<td>erode (3x3, u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">199.04</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">10.4x</td>
+<td style="text-align: right;">138.34</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">29.3x</td>
+<td style="text-align: right;">7.2x</td>
+</tr>
+<tr>
+<td>dilate (3x3, u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">205.33</td>
+<td style="text-align: right;">0.93</td>
+<td style="text-align: right;">10.7x</td>
+<td style="text-align: right;">127.20</td>
+<td style="text-align: right;">0.13</td>
+<td style="text-align: right;">27.3x</td>
+<td style="text-align: right;">7.2x</td>
+</tr>
+<tr>
+<td>gray_from_rgb (f32)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">2.60</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.2x</td>
+<td style="text-align: right;">0.81</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">3.8x</td>
+</tr>
+<tr>
+<td>gray_from_rgb (f32)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">11.68</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.2x</td>
+<td style="text-align: right;">3.95</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">4.7x</td>
+</tr>
+<tr>
+<td>remap (u8)</td>
+<td>bilinear</td>
+<td>1920×1080</td>
+<td style="text-align: right;">4.76</td>
+<td style="text-align: right;">0.23</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">2.93</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">2.4x</td>
+<td style="text-align: right;">5.8x</td>
+</tr>
+<tr>
+<td>remap (u8)</td>
+<td>nearest</td>
+<td>1920×1080</td>
+<td style="text-align: right;">4.76</td>
+<td style="text-align: right;">0.21</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">2.93</td>
+<td style="text-align: right;">0.04</td>
+<td style="text-align: right;">2.3x</td>
+<td style="text-align: right;">5.2x</td>
+</tr>
+<tr>
+<td>remap (u8)</td>
+<td>bilinear</td>
+<td>3840×2160</td>
+<td style="text-align: right;">18.46</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">10.97</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.4x</td>
+<td style="text-align: right;">6.4x</td>
+</tr>
+<tr>
+<td>remap (u8)</td>
+<td>nearest</td>
+<td>3840×2160</td>
+<td style="text-align: right;">18.46</td>
+<td style="text-align: right;">0.82</td>
+<td style="text-align: right;">1.0x</td>
+<td style="text-align: right;">10.97</td>
+<td style="text-align: right;">0.14</td>
+<td style="text-align: right;">2.4x</td>
+<td style="text-align: right;">5.9x</td>
+</tr>
+<tr>
+<td>gray_from_rgb (u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">0.16</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.1x</td>
+<td style="text-align: right;">0.50</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">2.5x</td>
+</tr>
+<tr>
+<td>gray_from_rgb (u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">2.57</td>
+<td style="text-align: right;">0.19</td>
+<td style="text-align: right;">0.2x</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">3.8x</td>
+</tr>
+<tr>
+<td>rgb_from_gray (u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.10</td>
+<td style="text-align: right;">0.1x</td>
+<td style="text-align: right;">0.56</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">5.0x</td>
+</tr>
+<tr>
+<td>rgb_from_gray (u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">4.64</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">0.05</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">7.2x</td>
+</tr>
+<tr>
+<td>hsv_from_rgb (f32)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">5.84</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">2.29</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.5x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+<tr>
+<td>hsv_from_rgb (f32)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">24.96</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">8.50</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">4.8x</td>
+</tr>
+<tr>
+<td>hls_from_rgb (f32)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">5.99</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">2.87</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+<tr>
+<td>hls_from_rgb (f32)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">24.95</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">9.37</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">4.8x</td>
+</tr>
+<tr>
+<td>ycc_from_rgb (u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">1.20</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">1.1x</td>
+<td style="text-align: right;">4.0x</td>
+</tr>
+<tr>
+<td>ycc_from_rgb (u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">5.80</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">4.28</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.9x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+<tr>
+<td>ycc_from_rgb (f32)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">6.02</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">1.83</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+<tr>
+<td>ycc_from_rgb (f32)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">25.27</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">8.01</td>
+<td style="text-align: right;">0.24</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">4.8x</td>
+</tr>
+<tr>
+<td>bgr_from_rgb (u8)</td>
+<td></td>
+<td>1920×1080</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">0.08</td>
+<td style="text-align: right;">0.2x</td>
+<td style="text-align: right;">0.75</td>
+<td style="text-align: right;">0.02</td>
+<td style="text-align: right;">0.6x</td>
+<td style="text-align: right;">4.0x</td>
+</tr>
+<tr>
+<td>bgr_from_rgb (u8)</td>
+<td></td>
+<td>3840×2160</td>
+<td style="text-align: right;">6.03</td>
+<td style="text-align: right;">0.30</td>
+<td style="text-align: right;">0.3x</td>
+<td style="text-align: right;">2.08</td>
+<td style="text-align: right;">0.07</td>
+<td style="text-align: right;">0.4x</td>
+<td style="text-align: right;">4.3x</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sec-the-other-three-benchmarks-on-the-same-machine">The other three benchmarks on the same machine</h3>
+<p><strong>Unified memory, end-to-end <code>resize()</code> per frame.</strong> Explicit copies against
+managed memory against write-combined pinned memory:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>Size</th>
+<th style="text-align: right;">Explicit</th>
+<th style="text-align: right;">Unified</th>
+<th style="text-align: right;">Pinned WC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VGA 640x480</td>
+<td style="text-align: right;">2.496 ms</td>
+<td style="text-align: right;">5.352 ms</td>
+<td style="text-align: right;">1.897 ms</td>
+</tr>
+<tr>
+<td>HD 1280x720</td>
+<td style="text-align: right;">5.443 ms</td>
+<td style="text-align: right;">8.879 ms</td>
+<td style="text-align: right;">3.263 ms</td>
+</tr>
+<tr>
+<td>FHD 1920x1080</td>
+<td style="text-align: right;">9.828 ms</td>
+<td style="text-align: right;">15.940 ms</td>
+<td style="text-align: right;">5.612 ms</td>
+</tr>
+<tr>
+<td>4K 3840x2160</td>
+<td style="text-align: right;">26.525 ms</td>
+<td style="text-align: right;">37.449 ms</td>
+<td style="text-align: right;">18.312 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unified memory loses on this discrete card exactly as it does on the GTX 1650,
+which is the result the Jetson comparison predicts. The column worth noticing is
+the third one: <strong>write-combined pinned memory beats both</strong>, by 1.3x to 1.8x,
+because the CPU writes stream out without polluting cache and the transfer is
+then a straight DMA. It is the option I would reach for first on a discrete card,
+and it is not the one I spent the most time on.</p>
+<p><strong>SIFT <code>detect_and_compute</code>,</strong> unified against explicit: 0.35x at VGA, 0.42x at
+HD, 0.45x at FHD. Same direction, larger penalty, because SIFT allocates more
+managed buffers.</p>
+<p><strong>Tensor ops.</strong> The elementwise round trips lose as expected (0.1x to 0.3x), but
+<code>reduce</code> wins: 3.7x at 1M elements, 3.6x at 10M, 3.4x at 100M. A reduction
+uploads a buffer and returns a scalar, so it pays H2D once and no D2H at all,
+which is the one shape where the transfer arithmetic works out on any card.</p>
+<p>The summation-accuracy probe returned bit-identical numbers on the 3090 and the
+GTX 1650: CPU 48614172786688, GPU 49982858067968, against a true value of
+50000000004999.8. Two different architectures, same two answers, which is what
+you would hope for from a reduction that behaves the same way twice, and a bug that does too.</p>
+<h2 id="sec-what-s-next-and-what-you-could-pick-up">What's next, and what you could pick up</h2>
+<p>The backend works and it is fast, but it is a first pass. Below is what I would
+do next, split into things that are ready to start now and things that are more
+of a project. Several of the first group are ones I hit, measured, and then ran
+out of summer on.</p>
+<h3 id="sec-ready-to-pick-up">Ready to pick up</h3>
+<p><strong>Finish INTER_AREA, and work out why it did nothing.</strong> Area averaging for
+integer downscale ratios should be cheaper than bilinear: you average four
+pixels instead of computing interpolation weights. Mine measured no better and I
+never found out why. The branch is still sitting unopened. Someone should
+profile it rather than trusting my read.</p>
+<p><strong>Shared memory tiling, but on the right kernels.</strong> I tried it on bilinear
+resize and it was up to 7x slower, because bilinear reads four source pixels per
+output pixel no matter the scale and there is nothing to reuse. That reasoning
+does not apply to INTER_AREA, gaussian blur or box blur, which do consume every
+pixel in the tile they load. Do not read my result as tiling being a dead end. I
+tested it on the one kernel where it could not help.</p>
+<p><strong>Fix <code>reduce</code> on the CPU.</strong> This is a real bug. Summing 10 million floats that
+interleave 1e7 and 1e-3, the CPU returns 48614172786688 and the GPU returns
+49982858067968, against a true value of about 50000000004999. The GPU is right
+and the <strong>CPU</strong> is off by 2.8 percent, because it accumulates sequentially in
+f32. Pairwise or Kahan summation on the host fixes it. The existing parity tests
+use gentle input and a tolerance, so they pass and never see this.</p>
+<p><strong>A parallel CPU path for the tensor ops.</strong> <code>kornia-tensor</code> already depends on
+<code>rayon</code> and <code>ops.rs</code> does not use it. The elementwise and reduction ops are
+plain scalar loops, which also means every GPU-versus-CPU ratio I published for
+those ops is against a single-threaded baseline.</p>
+<p><strong>An ORB benchmark.</strong> ORB lives in <code>crates/kornia-imgproc/src/features/orb</code> and
+has no benchmark at all, while SIFT has two. Follow the shape of
+<code>bench_cuda_sift</code> and compare against <code>cv2.ORB_create()</code>.</p>
+<h3 id="sec-bigger-projects">Bigger projects</h3>
+<p><strong>Overlap the transfers instead of paying for them.</strong> This is the one I would
+pick. The central result of this post is that on a discrete card the round trip
+costs more than the kernel saves, and right now every call uploads, computes and
+downloads in sequence on one stream. A pipeline that double buffers, uploading
+frame N+1 while frame N is still computing, hides most of that cost. The stream
+and event plumbing already exists in <code>cuda/dispatch.rs</code> for cross stream
+fencing, so the machinery is there. Nobody has built the async pipeline on top
+of it. If it works it changes the conclusion of the benchmark rather than just
+improving a number in it.</p>
+<p><strong>A fusion pass.</strong> Every operation today is its own launch, reading the image
+from DRAM and writing it back. A real pipeline does resize then normalise then
+colour convert, which is three round trips through memory for work that could be
+one. There is already a hand written fused resize plus normalise in
+<code>resize/fused.rs</code>, and it is meaningfully faster than the two passes. The
+interesting project is generalising that: some way to describe a chain of
+element wise and sampling operations and generate one kernel for it, instead of
+hand writing every useful combination.</p>
+<p><strong>CUDA graphs.</strong> Several of these kernels run in well under a millisecond, which
+means launch overhead is a real fraction of the cost in a per frame loop. CUDA
+graphs let you capture a sequence of launches once and replay it, paying the
+setup cost a single time. It fits this codebase unusually well because the
+kernel cache already assumes the same operations run over and over.</p>
+<p><strong>A second vendor backend, and the hard question under it.</strong> Everything here is
+CUDA. AMD through HIP, or something portable through Vulkan or wgpu, would open
+the library up. But this is exactly where my summer started and I would want
+whoever tries it to know why I moved off CubeCL: a portable layer could not
+expose <code>__ldg</code> or the L1 configuration, and those two things were worth six
+times the throughput. <code>MemoryDomain</code> already generalises past CUDA, so the
+storage side is ready. The real design question is how to add a second vendor
+without giving back the vendor specific performance, and I do not think anyone
+has a clean answer to that.</p>
+<p><strong>Zero copy interop with PyTorch.</strong> <code>kornia-tensor</code> already has DLPack support
+and <code>from_foreign_cudaslice</code> for wrapping memory it does not own. Finishing that
+into a proper round trip, so a torch tensor and a kornia image can share the same
+device buffer with no copy at all, is worth more than any kernel optimisation on
+this list, because it deletes the transfer rather than speeding it up. The most
+common real pipeline is preprocess in kornia then infer in torch, and today that
+crosses PCIe twice for no reason.</p>
+<p><strong>fp16 and tensor cores.</strong> Everything is f32 or u8. Half precision would roughly
+halve the bandwidth for the memory bound kernels, which is most of them, and
+plenty of downstream models want fp16 input anyway. The colour conversion kernel
+is already at 89 percent of what the card can do in f32, so the only way past
+that is to move fewer bytes.</p>
+<p><strong>More kernels.</strong> Optical flow is CPU only today, in
+<code>optical_flow_pyr_lk.rs</code>, and pyramidal Lucas-Kanade parallelises well. Stereo
+disparity, template matching and Hough transforms are all missing and all have
+obvious GPU shapes.</p>
+<p>If you do pick something up, lean on the benchmark suite. Run it before you
+start so you have a baseline on your own machine, and run it again after. Two of
+the three optimizations I was most confident about turned out to be slower, and
+the only reason I know that is that I measured them.</p>
+<h2 id="sec-thanks">Thanks</h2>
+<p>To Edgar Riba and Christie Purackal for review consistently more careful than the code deserved, for
+the Jetson access that made half these numbers possible, and to the friend who
+ran the whole suite on an RTX 3090 and accidentally overturned one of my
+conclusions. And to the kornia community. Everything
+is in <a href="https://github.com/kornia/kornia-rs" target="_blank" rel="noopener">kornia/kornia-rs</a> behind the <code>cuda</code>
+feature flag.</p>
+<hr>
+<p><em>Inchara J. GSoC 2026 contributor, kornia.
+<a href="https://github.com/Incharajayaram" target="_blank" rel="noopener">GitHub</a> ·
+<a href="https://linkedin.com/in/inchara-j-752050251" target="_blank" rel="noopener">LinkedIn</a></em></p>
+                        </article>
+                <nav class="blog-pager" aria-label="Post navigation">
+                    <a class="blog-pager__link blog-pager__link--next" href="../image-registration/">
+                        <span class="blog-pager__label">Older &rarr;</span>
+                        <span class="blog-pager__title">Image Registration with Kornia and PyTorch in the GPU</span>
+                    </a>
+                </nav>
+                    </div>
+                </section>
+            </div>
+            <aside class="site-rail" aria-label="Sponsors">
+                <div class="site-sponsors">
+                    <p class="site-sponsors__title">Sponsors</p>
+                    <p>Your logo can be here &mdash; we welcome sponsors who help keep Kornia free and maintained.</p>
+                    <p>You may <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">directly sponsor</a> or contact us through <a href="mailto:sponsor@kornia.org">sponsor@kornia.org</a>.</p>
+                    <p><a class="site-sponsors__more" href="../../sponsor/">What sponsorship funds &rarr;</a></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Kornia</h4>
+                <p>Computer vision for robotics &amp; spatial AI</p>
+            </div>
+            <div class="footer-section">
+                <h4>Projects</h4>
+                <a href="https://github.com/kornia/kornia">Kornia</a>
+                <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
+                <a href="../../slam/">kornia-slam</a>
+                <a href="https://github.com/kornia/vision-rt">vision-rt</a>
+                <a href="https://github.com/kornia/sensor-rt">sensor-rt</a>
+                <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <a href="https://www.kornia.org/tutorials/">Tutorials</a>
+                <a href="../../playground/">Experiment</a>
+                <a href="../../robot/">Robot simulator</a>
+                <a href="../../blog/">Blog</a>
+                <a href="../../news/">News &amp; updates</a>
+                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../playground/CREDITS.md">Credits</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contribute</h4>
+                <a href="../../community/#contribute">Start contributing</a>
+                <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
+                <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+                <a href="../../sponsor/">Sponsor</a>
+            </div>
+            <div class="footer-section">
+                <h4>Community</h4>
+                <a href="https://discord.gg/HfnywwpBnD">Discord</a>
+                <a href="https://x.com/kornia_foss">X</a>
+                <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <span id="email-contact"></span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 kornia.org</p>
+        </div>
+    </footer>
+
+    <script src="../../site.js?v=20260905"></script>
+    <script src="../../script.js?v=20260903"></script>
+    <script src="../blog.js?v=20261228"></script>
+    <script src="../../dashboard/firebase-config.js?v=20260950"></script>
+    <script type="module" src="../../auth.js?v=20260976"></script>
+</body>
+</html>

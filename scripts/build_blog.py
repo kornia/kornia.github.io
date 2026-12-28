@@ -68,6 +68,7 @@ class Post:
     author: str
     body_md: str
     body_html: str
+    toc_html: str
     reading_minutes: int
     source_path: Path
 
@@ -120,13 +121,15 @@ def slugify_heading(value: str, separator: str) -> str:
     return f"sec-{slug or 'heading'}"
 
 
-def render_markdown(md_text: str) -> str:
+def render_markdown(md_text: str, include_toc: bool = False) -> tuple[str, str]:
     md = markdown.Markdown(
         output_format="html",
         extensions=["fenced_code", "tables", "sane_lists", "attr_list", "toc"],
-        extension_configs={"toc": {"slugify": slugify_heading}},
+        extension_configs={"toc": {"slugify": slugify_heading, "toc_depth": "2-3"}},
     )
     rendered = md.convert(md_text)
+    # Wrap tables for horizontal scrolling on narrow viewports.
+    rendered = re.sub(r"<table>(.*?)</table>", r'<div class="blog-table-wrap"><table>\1</table></div>', rendered, flags=re.S)
     # Add target="_blank" rel="noopener" to external links if not already set.
     def _external_link(match: re.Match[str]) -> str:
         tag = match.group(0)
@@ -135,7 +138,10 @@ def render_markdown(md_text: str) -> str:
         return tag[:-1] + ' target="_blank" rel="noopener">'
 
     rendered = re.sub(r'<a\s+href="https?://[^"]+"[^>]*>', _external_link, rendered)
-    return rendered
+    toc_html = ""
+    if include_toc and getattr(md, "toc_tokens", None):
+        toc_html = md.toc
+    return rendered, toc_html
 
 
 def estimate_reading_minutes(text: str) -> int:
@@ -166,8 +172,13 @@ def load_posts() -> list[Post]:
             image = image.removeprefix("images/").removeprefix("../images/")
             if not (IMAGES_DIR / image).exists():
                 raise FileNotFoundError(f"{path}: image not found at blog/images/{image}")
-        author = str(meta.get("author") or "The Kornia team").strip()
-        body_html = render_markdown(body)
+        raw_author = meta.get("author")
+        if isinstance(raw_author, list):
+            author = ", ".join(a.strip() for a in raw_author if a.strip()) or "The Kornia team"
+        else:
+            author = str(raw_author or "The Kornia team").strip()
+        include_toc = str(meta.get("toc") or "").strip().lower() in ("true", "yes", "1")
+        body_html, toc_html = render_markdown(body, include_toc=include_toc)
         posts.append(
             Post(
                 slug=slug,
@@ -179,6 +190,7 @@ def load_posts() -> list[Post]:
                 author=author,
                 body_md=body,
                 body_html=body_html,
+                toc_html=toc_html,
                 reading_minutes=estimate_reading_minutes(body),
                 source_path=path,
             )
@@ -393,6 +405,15 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
         else ""
     )
 
+    toc_block = (
+        f'''                        <nav class="blog-toc" aria-label="Table of contents">
+                            <p class="blog-toc__title">Contents</p>
+{post.toc_html}
+                        </nav>\n'''
+        if post.toc_html
+        else ""
+    )
+
     main_html = f'''    <main class="subpage blog-post-page">
         <section class="page-head blog-post-head">
             <div class="page-head-inner">
@@ -412,7 +433,7 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
             <div class="rail-main">
                 <section class="blog-body">
                     <div class="blog-inner">
-                        <article class="blog-article">
+{toc_block}                        <article class="blog-article">
 {post.body_html}
                         </article>{pager_html}
                     </div>
@@ -423,13 +444,14 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
     </main>'''
 
     extra_head = f'    <meta property="article:published_time" content="{post.date_iso}">\n'
+    author_type = "Organization" if "kornia" in post.author.lower() else "Person"
     json_ld = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": post.title,
         "description": post.description,
         "datePublished": post.date_iso,
-        "author": {"@type": "Organization", "name": post.author},
+        "author": {"@type": author_type, "name": post.author},
         "publisher": {"@type": "Organization", "name": "Kornia", "url": f"{SITE}/"},
         "image": post.og_image,
         "mainEntityOfPage": {"@type": "WebPage", "@id": post.url},
