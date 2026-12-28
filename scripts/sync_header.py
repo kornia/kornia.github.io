@@ -36,8 +36,6 @@ def docs_items(prefix: str) -> list[tuple[str, str, str, str]]:
         ("kornia-rs", "https://docs.rs/kornia-imgproc", '<i class="fab fa-rust" aria-hidden="true"></i>', "Crate docs on docs.rs"),
         ("Bubbaloop", "https://www.kornia.org/bubbaloop/", '<span aria-hidden="true">&#129412;</span>', "Install and run an agent"),
         ("Tutorials", "https://www.kornia.org/tutorials/", '<i class="fas fa-graduation-cap" aria-hidden="true"></i>', "Runnable notebooks"),
-        ("Blog", prefix + "blog/", '<i class="fas fa-pen-nib" aria-hidden="true"></i>', "Engineering reports and stories"),
-        ("News", prefix + "news/", '<i class="fas fa-bolt" aria-hidden="true"></i>', "Releases and milestones"),
     ]
 
 
@@ -114,6 +112,8 @@ def header(prefix: str) -> str:
                 </div>
 {dropdown("Projects", prefix + "projects/", [(n, u if u.startswith("http") else prefix + u, i, d) for n, u, i, d in PROJECTS], ("All projects, with install commands", prefix + "projects/"))}
 {dropdown("Docs", "#", docs_items(prefix), None)}
+                <a href="{prefix}blog/" data-section="blog">Blog</a>
+                <a href="{prefix}news/" data-section="news">News</a>
 {dropdown("Support", prefix + "sponsor/", support_items(prefix), None)}
                 <button type="button" class="nav-icon nav-theme" aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
                 <a href="https://github.com/kornia" target="_blank" rel="noopener" class="nav-icon" aria-label="Kornia on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
