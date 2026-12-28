@@ -6,7 +6,16 @@
 <description>Engineering notes, release write-ups and community stories from the Kornia ecosystem</description>
 <language>en</language>
 <atom:link href="https://www.kornia.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 09 Sep 2021 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sat, 22 Aug 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>GSoC 2026: GPU acceleration for kornia-rs</title>
+<link>https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/</guid>
+<pubDate>Sat, 22 Aug 2026 00:00:00 +0000</pubDate>
+<category>gsoc</category>
+<category>announcement</category>
+<description>A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.</description>
+</item>
 <item>
 <title>Image Registration with Kornia and PyTorch in the GPU</title>
 <link>https://www.kornia.org/blog/image-registration/</link>
