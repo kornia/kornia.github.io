@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Kornia Blog</title>
+<link>https://www.kornia.org/blog/</link>
+<description>Engineering notes, release write-ups and community stories from the Kornia ecosystem</description>
+<language>en</language>
+<atom:link href="https://www.kornia.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Thu, 09 Sep 2021 00:00:00 +0000</lastBuildDate>
+<item>
+<title>Image Registration with Kornia and PyTorch in the GPU</title>
+<link>https://www.kornia.org/blog/image-registration/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/image-registration/</guid>
+<pubDate>Thu, 09 Sep 2021 00:00:00 +0000</pubDate>
+<category>announcement</category>
+<description>Learn how to align automatically with Kornia Image Registration API.</description>
+</item>
+<item>
+<title>Kornia 0.5.5 release</title>
+<link>https://www.kornia.org/blog/kornia-release-055/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-055/</guid>
+<pubDate>Sun, 27 Jun 2021 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>Kornia - Open Source Differentiable Computer Vision Library for PyTorch.</description>
+</item>
+<item>
+<title>Roadmap Kornia v0.6.0!</title>
+<link>https://www.kornia.org/blog/kornia-roadmap-v060/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-roadmap-v060/</guid>
+<pubDate>Tue, 06 Apr 2021 00:00:00 +0000</pubDate>
+<category>community</category>
+<category>announcement</category>
+<description>Roadmap Kornia v0.6.0 announcement.</description>
+</item>
+<item>
+<title>Kornia v0.5.0 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v050/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v050/</guid>
+<pubDate>Wed, 17 Mar 2021 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>Morphological operators, Deep descriptors, Video Augmentations and more.</description>
+</item>
+<item>
+<title>Kornia v0.4.1 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v041/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v041/</guid>
+<pubDate>Tue, 20 Oct 2020 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>Improve 3D augmentations and 3D transforms low level API.</description>
+</item>
+<item>
+<title>Hello World!</title>
+<link>https://www.kornia.org/blog/hello-world/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/hello-world/</guid>
+<pubDate>Fri, 02 Oct 2020 00:00:00 +0000</pubDate>
+<category>community</category>
+<category>announcement</category>
+<description>A long time ago in a galaxy far, far away...</description>
+</item>
+<item>
+<title>Kornia v0.4.0 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v040/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v040/</guid>
+<pubDate>Fri, 07 Aug 2020 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>3D augmentations, volumetric data, local features matching, homographies and epipolar geometry.</description>
+</item>
+<item>
+<title>Kornia 0.3.0 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v030/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v030/</guid>
+<pubDate>Mon, 27 Apr 2020 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>PyTorch 1.5 support, accelerated Data Augmentation, stable GPU testing and easy ecosystem integration.</description>
+</item>
+<item>
+<title>Kornia 0.2.1 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v021/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v021/</guid>
+<pubDate>Tue, 21 Apr 2020 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>Data augmentation framework, deep descriptors and more.</description>
+</item>
+<item>
+<title>Kornia 0.2.0 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v020/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v020/</guid>
+<pubDate>Mon, 27 Jan 2020 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>Data augmentation API, color conversion improvements, GPU tests and more.</description>
+</item>
+<item>
+<title>Kornia BCN Hackathon 2019</title>
+<link>https://www.kornia.org/blog/kornia-hackathon-2019/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-hackathon-2019/</guid>
+<pubDate>Sat, 14 Dec 2019 00:00:00 +0000</pubDate>
+<category>community</category>
+<description>First hackathon BCN Winter 2019.</description>
+</item>
+<item>
+<title>Kornia 0.1.4 release</title>
+<link>https://www.kornia.org/blog/kornia-release-v014/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/kornia-release-v014/</guid>
+<pubDate>Sun, 27 Oct 2019 00:00:00 +0000</pubDate>
+<category>release</category>
+<description>Kornia - Open Source Differentiable Computer Vision Library for PyTorch.</description>
+</item>
+</channel>
+</rss>

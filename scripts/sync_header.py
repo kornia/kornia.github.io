@@ -36,6 +36,7 @@ def docs_items(prefix: str) -> list[tuple[str, str, str, str]]:
         ("kornia-rs", "https://docs.rs/kornia-imgproc", '<i class="fab fa-rust" aria-hidden="true"></i>', "Crate docs on docs.rs"),
         ("Bubbaloop", "https://www.kornia.org/bubbaloop/", '<span aria-hidden="true">&#129412;</span>', "Install and run an agent"),
         ("Tutorials", "https://www.kornia.org/tutorials/", '<i class="fas fa-graduation-cap" aria-hidden="true"></i>', "Runnable notebooks"),
+        ("Blog", prefix + "blog/", '<i class="fas fa-pen-nib" aria-hidden="true"></i>', "Engineering notes and release stories"),
     ]
 
 
@@ -144,6 +145,7 @@ def footer(prefix: str) -> str:
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="{prefix}playground/">Experiment</a>
                 <a href="{prefix}robot/">Robot simulator</a>
+                <a href="{prefix}blog/">Blog</a>
                 <a href="{prefix}news/">News &amp; updates</a>
                 <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
                 <a href="{prefix}playground/CREDITS.md">Credits</a>
@@ -175,6 +177,7 @@ def footer(prefix: str) -> str:
 def main() -> None:
     pages = [p for p in ROOT.glob("*.html") if p.name not in ("404.html",)]
     pages += [Path(p) for p in glob.glob(str(ROOT / "*/index.html"))]
+    pages += [Path(p) for p in glob.glob(str(ROOT / "blog/*/index.html"))]
     pages += [Path(p) for p in glob.glob(str(ROOT / "playground/*/index.html"))]
     pages += [Path(p) for p in glob.glob(str(ROOT / "playground/*/*/index.html"))]
     # the page template lives in the private kornia-backend checkout (KORNIA_BACKEND, or a sibling directory)

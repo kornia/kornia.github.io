@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kornia 0.2.1 release - Kornia Blog</title>
+    <meta name="description" content="Data augmentation framework, deep descriptors and more.">
+    <link rel="canonical" href="https://www.kornia.org/blog/kornia-release-v021/">
+    <link rel="alternate" type="application/rss+xml" title="Kornia blog" href="https://www.kornia.org/blog/feed.xml">
+    <meta name="theme-color" content="#1a1a2e">
+    <link rel="icon" href="../../assets/kornia-logo-mini.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../../assets/kornia-logo.png">
+
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Kornia">
+    <meta property="og:url" content="https://www.kornia.org/blog/kornia-release-v021/">
+    <meta property="og:title" content="Kornia 0.2.1 release - Kornia Blog">
+    <meta property="og:description" content="Data augmentation framework, deep descriptors and more.">
+    <meta property="og:image" content="https://www.kornia.org/blog/images/kornia_logo.png">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@kornia_foss">
+    <meta name="twitter:title" content="Kornia 0.2.1 release - Kornia Blog">
+    <meta name="twitter:description" content="Data augmentation framework, deep descriptors and more.">
+    <meta name="twitter:image" content="https://www.kornia.org/blog/images/kornia_logo.png">
+    <meta property="article:published_time" content="2020-04-21">
+
+    <link rel="stylesheet" href="../../styles.css?v=20260992">
+    <link rel="stylesheet" href="../blog.css?v=20261228">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+          integrity="sha384-blOohCVdhjmtROpu8+CfTnUWham9nkX7P7OZQMst+RUnhtoY/9qemFAkIKOYxDI3"
+          crossorigin="anonymous">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Kornia 0.2.1 release",
+  "description": "Data augmentation framework, deep descriptors and more.",
+  "datePublished": "2020-04-21",
+  "author": {
+    "@type": "Organization",
+    "name": "The Kornia team"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Kornia",
+    "url": "https://www.kornia.org/"
+  },
+  "image": "https://www.kornia.org/blog/images/kornia_logo.png",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.kornia.org/blog/kornia-release-v021/"
+  }
+}
+    </script>
+    <script src="../../theme.js?v=20260990"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <a href="../../">kornia.org</a>
+            </div>
+
+            <button type="button"
+                    class="nav-toggle"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="primary-nav-links">
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <div class="nav-links" id="primary-nav-links">
+                <div class="nav-dropdown nav-mega">
+                    <a href="../../playground/" class="nav-experiment" data-section="playground" role="button" aria-haspopup="menu" aria-expanded="false"><i class="fas fa-flask" aria-hidden="true"></i> Experiment <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content nav-mega-content">
+                        <a class="nav-card" href="../../playground/">
+                            <span class="nav-card-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Vision operators</span>
+                            <span class="nav-card-desc">Every kornia image operator running live in your browser, with the code in Python and Rust and an ONNX download.</span>
+                        </a>
+                        <a class="nav-card" href="../../playground/models/object-detection-rtdetr/">
+                            <span class="nav-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Models</span>
+                            <span class="nav-card-desc">Detection, faces, depth, features, classification and edges, in your browser or on kornia's server.</span>
+                        </a>
+                        <a class="nav-card" href="../../playground/pipelines/">
+                            <span class="nav-card-icon"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Pipelines</span>
+                            <span class="nav-card-desc">Chain operators and a model, run the chain on images or clips, export it as one ONNX graph.</span>
+                        </a>
+                        <a class="nav-card" href="../../robot/" data-section="robot">
+                            <span class="nav-card-icon"><i class="fas fa-robot" aria-hidden="true"></i></span>
+                            <span class="nav-card-title">Robot simulator</span>
+                            <span class="nav-card-desc">Simulated robots in MuJoCo, a car, an arm and a humanoid, with kornia operators on their cameras and the true depth beside them.</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <a href="../../projects/" role="button" aria-haspopup="menu" aria-expanded="false">Projects <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content">
+                        <a href="https://github.com/kornia/kornia" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia</span><span class="nav-dd-desc">Differentiable vision for PyTorch</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/kornia-rs" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-rust" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia-rs</span><span class="nav-dd-desc">Image and 3D kernels in Rust</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/bubbaloop" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><span aria-hidden="true">&#129412;</span></span>
+                            <span><span class="nav-dd-name">Bubbaloop</span><span class="nav-dd-desc">Vision agent runtime for Jetson and Pi</span></span>
+                        </a>
+                        <a href="../../slam/">
+                            <span class="nav-dd-icon"><i class="fas fa-map-location-dot" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia-slam</span><span class="nav-dd-desc">Real-time pose and mapping</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/vision-rt" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">vision-rt</span><span class="nav-dd-desc">TensorRT inference on Jetson Orin</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/sensor-rt" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-camera" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">sensor-rt</span><span class="nav-dd-desc">Camera, stereo and IMU drivers</span></span>
+                        </a>
+                        <a class="nav-dd-all" href="../../projects/">All projects, with install commands &rarr;</a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content">
+                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
+                        </a>
+                        <a href="https://docs.rs/kornia-imgproc" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-rust" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">kornia-rs</span><span class="nav-dd-desc">Crate docs on docs.rs</span></span>
+                        </a>
+                        <a href="https://www.kornia.org/bubbaloop/" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><span aria-hidden="true">&#129412;</span></span>
+                            <span><span class="nav-dd-name">Bubbaloop</span><span class="nav-dd-desc">Install and run an agent</span></span>
+                        </a>
+                        <a href="https://www.kornia.org/tutorials/" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-graduation-cap" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Tutorials</span><span class="nav-dd-desc">Runnable notebooks</span></span>
+                        </a>
+                        <a href="../../blog/">
+                            <span class="nav-dd-icon"><i class="fas fa-pen-nib" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Blog</span><span class="nav-dd-desc">Engineering notes and release stories</span></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="nav-dropdown">
+                    <a href="../../sponsor/" role="button" aria-haspopup="menu" aria-expanded="false">Support <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
+                    <div class="nav-dropdown-content">
+                        <a href="../../sponsor/">
+                            <span class="nav-dd-icon"><i class="fas fa-heart" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Sponsor Kornia</span><span class="nav-dd-desc">What funding buys, and the tiers</span></span>
+                        </a>
+                        <a href="../../community/">
+                            <span class="nav-dd-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Community</span><span class="nav-dd-desc">Get help, contribute, programmes</span></span>
+                        </a>
+                        <a href="https://discord.gg/HfnywwpBnD" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fab fa-discord" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Discord</span><span class="nav-dd-desc">Quick questions, same-day answers</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/kornia/discussions" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">GitHub Discussions</span><span class="nav-dd-desc">Design questions and proposals</span></span>
+                        </a>
+                        <a href="https://github.com/kornia/kornia/issues/new/choose" target="_blank" rel="noopener">
+                            <span class="nav-dd-icon"><i class="fas fa-bug" aria-hidden="true"></i></span>
+                            <span><span class="nav-dd-name">Report a bug</span><span class="nav-dd-desc">Issue templates</span></span>
+                        </a>
+                    </div>
+                </div>
+                <button type="button" class="nav-icon nav-theme" aria-label="Switch theme"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                <a href="https://github.com/kornia" target="_blank" rel="noopener" class="nav-icon" aria-label="Kornia on GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <div class="nav-auth" id="nav-auth"><a class="btn nav-signin-btn" href="../../dashboard/"><i class="fas fa-user" aria-hidden="true"></i> Sign in</a></div>
+                <script>/* paint the remembered signed-in state at parse time; auth.js confirms it once Firebase answers */(function(){try{var s=JSON.parse(localStorage.getItem("kornia-auth-state")||"null");if(!s)return;var c=document.getElementById("nav-auth");c.innerHTML='<a class="nav-avatar" href="../../dashboard/" title="'+(s.displayName||s.email||"").replace(/"/g,"")+'"><img alt="" width="28" height="28" referrerpolicy="no-referrer" src="'+(s.photoURL||"../../assets/kornia-logo-mini.svg").replace(/"/g,"")+'"></a>';}catch(e){}})();</script>
+            </div>
+        </nav>
+    </header>
+
+    <main class="subpage blog-post-page">
+        <section class="page-head blog-post-head">
+            <div class="page-head-inner">
+                <a class="blog-back" href="../">&larr; All blog posts</a>
+                <div class="blog-meta">
+                    <time datetime="2020-04-21">21 Apr 2020</time>
+                    <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
+                    <span>3 min read</span>
+                    <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
+                    <span>The Kornia team</span>
+                    <span class="blog-chip">release</span>
+                </div>
+                <h1>Kornia 0.2.1 release</h1>
+                <p class="blog-post-lead">Data augmentation framework, deep descriptors and more.</p>
+            </div>
+        </section>
+        <div class="rail-layout">
+            <div class="rail-main">
+                <section class="blog-body">
+                    <div class="blog-inner">
+                        <article class="blog-article">
+<p>In this release we support compatibility between <code>kornia.augmentation</code> and <code>torchvision.transforms</code>.</p>
+<p>We now support all the same existing operations with <code>torch.Tensor</code> in the GPU with extra features such as returning for each operator the transformation matrix generated to produce such transformation.</p>
+<pre><code class="language-python">import kornia as K
+import torchvision as T
+
+# kornia
+
+transform_fcn = torch.nn.Sequential(
+  K.augmentation.RandomAffine(
+    [-45., 45.], [0., 0.5], [0.5, 1.5], [0., 0.5], return_transform=True),
+  K.color.Normalize(0.1307, 0.3081),
+)
+
+# torchvision
+
+transform_fcn = T.transforms.Compose([
+  T.transforms.RandomAffine(
+    [-45., 45.], [0., 0.5], [0.5, 1.5], [0., 0.5]),
+  T.transforms.ToTensor(),
+  T.transforms.Normalize((0.1307,), (0.3081,)),
+])
+</code></pre>
+<p>Check the online documentation with the updated API <a href="https://kornia.readthedocs.io/en/latest/augmentation.html" target="_blank" rel="noopener">[DOCS]</a></p>
+<p>Check this Google Colab to see how to reproduce same results <a href="https://colab.research.google.com/drive/1T20UNAG4SdlE2n2wstuhiewve5Q81VpS#revisionId=0B4unZG1uMc-WdzZqaStjVzZ1U0hHOHphQkgvcGFCZ1RlUzJvPQ" target="_blank" rel="noopener">[Colab]</a></p>
+<h2 id="sec-kornia-augmentation-as-a-framework"><code>kornia.augmentation</code> as a framework</h2>
+<p>In addition, we have re-designed <code>kornia.augmentation</code> such in a way that users can easily contribute with more operators, or just use it as a framework to create their custom operators.</p>
+<p>Each of the <code>kornia.augmentation</code> modules inherit from <a href="https://github.com/kornia/kornia/blob/master/kornia/augmentation/augmentation.py#L23" target="_blank" rel="noopener"><code>AugmentationBase</code></a> and one can easily define a new operator by creating a subclass and overriding a couple of methods.</p>
+<p>Let's take a look at a custom <code>MyRandomRotation</code>. The class inherits from <code>AugmentationBase</code> making it a <code>nn.Module</code> so that it can be stacked in a <code>nn.Sequential</code> to compute chained transformations.</p>
+<p>To implement a new functionality two things are needed: override <strong>get_params</strong> and <strong>apply</strong>.</p>
+<p>The <code>get_params</code> receives the shape of the input tensor and returns a dictionary with the parameters to use in the <code>apply</code> function.</p>
+<p>The <code>apply</code> function receives as input a tensor and the dictionary defined in <code>get_params</code> and returns a tuple with the transformed input and the transformation applied to it.</p>
+<pre><code class="language-python">class MyRandomRotation(AugmentationBase):
+    def __init__(self, angle: float, return_transform: bool = True) -&gt; None:
+      super(MyRandomRotation, self).__init__(self.apply, return_transform)
+      self.angle = angle
+
+    def get_params(self, batch_shape: torch.Size) -&gt; Dict[str, torch.Tensor]:
+      angles_rad: torch.Tensor = torch.rand(batch_shape) * K.pi
+      angles_deg = kornia.rad2deg(angles_rad) * self.angle
+      return dict(angles=angles_deg)
+
+    def apply(self, input: torch.Tensor, params: Dict[str, torch.Tensor]):
+      # compute transformation
+      angles: torch.Tensor = params['angles'].type_as(input)
+      center = torch.tensor([[W / 2, H / 2]]).type_as(input)
+      transform = K.get_rotation_matrix2d(
+        center, angles, torch.ones_like(angles))
+
+      # apply transformation
+      output = K.warp_affine(input, transform, (H, W))
+
+      return (output, transform)
+
+# how to use it
+
+# load an image and cast to tensor
+img1: torch.Tensor = imread(...)  # BxDxHxW
+
+# instantiate and apply the transform
+aug = MyRandomRotation(45., return_transformation=True)
+
+img2, transform = aug(img1)  # BxDxHxW - Bx3x3
+</code></pre>
+<hr>
+<p>Please, do not hesitate to check the <a href="https://github.com/kornia/kornia/releases/tag/v0.2.1" target="_blank" rel="noopener">release notes</a> on GitHub to learn about the new library features and get more details.</p>
+<p>Have a happy coding day 😎</p>
+<p><strong>The Kornia team</strong></p>
+                        </article>
+                <nav class="blog-pager" aria-label="Post navigation">
+                    <a class="blog-pager__link" href="../kornia-release-v030/">
+                        <span class="blog-pager__label">&larr; Newer</span>
+                        <span class="blog-pager__title">Kornia 0.3.0 release</span>
+                    </a>
+                    <a class="blog-pager__link blog-pager__link--next" href="../kornia-release-v020/">
+                        <span class="blog-pager__label">Older &rarr;</span>
+                        <span class="blog-pager__title">Kornia 0.2.0 release</span>
+                    </a>
+                </nav>
+                    </div>
+                </section>
+            </div>
+            <aside class="site-rail" aria-label="Sponsors">
+                <div class="site-sponsors">
+                    <p class="site-sponsors__title">Sponsors</p>
+                    <p>Your logo can be here &mdash; we welcome sponsors who help keep Kornia free and maintained.</p>
+                    <p>You may <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">directly sponsor</a> or contact us through <a href="mailto:sponsor@kornia.org">sponsor@kornia.org</a>.</p>
+                    <p><a class="site-sponsors__more" href="../../sponsor/">What sponsorship funds &rarr;</a></p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Kornia</h4>
+                <p>Computer vision for robotics &amp; spatial AI</p>
+            </div>
+            <div class="footer-section">
+                <h4>Projects</h4>
+                <a href="https://github.com/kornia/kornia">Kornia</a>
+                <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
+                <a href="../../slam/">kornia-slam</a>
+                <a href="https://github.com/kornia/vision-rt">vision-rt</a>
+                <a href="https://github.com/kornia/sensor-rt">sensor-rt</a>
+                <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <a href="https://www.kornia.org/tutorials/">Tutorials</a>
+                <a href="../../playground/">Experiment</a>
+                <a href="../../robot/">Robot simulator</a>
+                <a href="../../blog/">Blog</a>
+                <a href="../../news/">News &amp; updates</a>
+                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../playground/CREDITS.md">Credits</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contribute</h4>
+                <a href="../../community/#contribute">Start contributing</a>
+                <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
+                <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+                <a href="../../sponsor/">Sponsor</a>
+            </div>
+            <div class="footer-section">
+                <h4>Community</h4>
+                <a href="https://discord.gg/HfnywwpBnD">Discord</a>
+                <a href="https://x.com/kornia_foss">X</a>
+                <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <span id="email-contact"></span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 kornia.org</p>
+        </div>
+    </footer>
+
+    <script src="../../site.js?v=20260905"></script>
+    <script src="../../script.js?v=20260903"></script>
+    <script src="../blog.js?v=20261228"></script>
+    <script src="../../dashboard/firebase-config.js?v=20260950"></script>
+    <script type="module" src="../../auth.js?v=20260976"></script>
+</body>
+</html>
