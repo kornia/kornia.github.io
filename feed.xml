@@ -6,7 +6,63 @@
 <description>Releases, talks and milestones across the Kornia ecosystem</description>
 <language>en</language>
 <atom:link href="https://www.kornia.org/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 22 Jul 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>Kornia v0.10.0 — CLIDD, EfficientLoFTR, mask warps and explicit box keys</title>
+<link>https://github.com/kornia/kornia/releases/tag/v0.10.0</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-12-27/Kornia v0.10.0 — CLIDD, EfficientLoFTR, mask warps and explicit box keys</guid>
+<pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+<category>kornia</category>
+<description>Adds two pretrained image matchers — &lt;code&gt;CLIDD&lt;/code&gt; (nine compact variants, 76.8% IMC21 mAA in 1.88 ms/pair) and &lt;code&gt;EfficientLoFTR&lt;/code&gt; (83.6% mAA in 37.0 ms/pair in FP16, 30% faster than LoFTR) — alongside aligned 2D/3D mask warping (&lt;code&gt;RandomGridDistortion&lt;/code&gt;, &lt;code&gt;RandomFisheye&lt;/code&gt; and &lt;code&gt;RandomAffine3D&lt;/code&gt; in &lt;code&gt;AugmentationSequential&lt;/code&gt;) and explicit bounding-box coordinate keys (&lt;code&gt;bbox_xyxy_edge&lt;/code&gt; and &lt;code&gt;bbox_xyxy_index&lt;/code&gt;). Also brings major speed and memory gains (batched CUDA plane fitting up to 621x faster, binary PLY reads 52x faster, instance-mask augmentation up to 80% less GPU memory) and makes NumPy optional (install &lt;code&gt;kornia[io]&lt;/code&gt; for I/O and NumPy helpers).</description>
+</item>
+<item>
+<title>kornia-rs v0.2.1 — security fix for JPEG decoding</title>
+<link>https://github.com/kornia/kornia-rs/releases/tag/v0.2.1</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-12-24/kornia-rs v0.2.1 — security fix for JPEG decoding</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+<category>kornia-rs</category>
+<description>A security patch (GHSA-p497-67ww-qh66) for &lt;code&gt;kornia-io&lt;/code&gt; and the free-threaded Python &lt;code&gt;ImageDecoder&lt;/code&gt; (3.13t/3.14t) fixing out-of-bounds writes and stale image dimensions when sharing a decoder across threads or decoding truncated JPEGs. Every call now uses its own handle, enabling concurrent decoding from shared decoders with no API changes.</description>
+</item>
+<item>
+<title>Kornia v0.9.2 — kornia.feature speed-ups and float16 fixes</title>
+<link>https://github.com/kornia/kornia/releases/tag/v0.9.2</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-11-16/Kornia v0.9.2 — kornia.feature speed-ups and float16 fixes</guid>
+<pubDate>Mon, 16 Nov 2026 00:00:00 +0000</pubDate>
+<category>kornia</category>
+<description>A focused patch release reducing host-device synchronizations and kernel launches across &lt;code&gt;kornia.feature&lt;/code&gt;: &lt;code&gt;LightGlue&lt;/code&gt; matching is 2–13% faster with ALIKED, DISK and XFeat features, XFeat* matching ~10% faster, and &lt;code&gt;ALIKED&lt;/code&gt; 8–11% faster on CUDA (~5% on CPU). Also fixes &lt;code&gt;LoFTR&lt;/code&gt; float16 attention overflow, 3D half-precision crops, &lt;code&gt;rotate3d&lt;/code&gt; and &lt;code&gt;raw_to_rgb&lt;/code&gt; under autocast, and &lt;code&gt;So3&lt;/code&gt; second derivatives at zero rotation.</description>
+</item>
+<item>
+<title>Kornia v0.9.1 — 192 fixes, image-matching guide and faster features</title>
+<link>https://github.com/kornia/kornia/releases/tag/v0.9.1</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-11-13/Kornia v0.9.1 — 192 fixes, image-matching guide and faster features</guid>
+<pubDate>Fri, 13 Nov 2026 00:00:00 +0000</pubDate>
+<category>kornia</category>
+<description>Ships 192 bug fixes across augmentation, geometry, feature, filters, color, losses and models — including exact Euclidean &lt;code&gt;distance_transform&lt;/code&gt;, scipy-matching &lt;code&gt;get_tps_transform&lt;/code&gt; and balanced &lt;code&gt;apply_colormap&lt;/code&gt; — plus a new image-matching guide benchmarking local-feature pipelines on CUDA, x86 CPU and Apple M1. Speedups cover descriptor matchers (up to 7.7x on MPS, 1.2–1.9x on CUDA), batched &lt;code&gt;match_xfeat&lt;/code&gt; (1.6–3.8x on CUDA), ALIKED, &lt;code&gt;canny&lt;/code&gt;, &lt;code&gt;nms2d&lt;/code&gt; and channels-last patch networks.</description>
+</item>
+<item>
+<title>Kornia v0.9.0 — half-precision geometry, major speed-ups and agent docs</title>
+<link>https://github.com/kornia/kornia/releases/tag/v0.9.0</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-10-23/Kornia v0.9.0 — half-precision geometry, major speed-ups and agent docs</guid>
+<pubDate>Fri, 23 Oct 2026 00:00:00 +0000</pubDate>
+<category>kornia</category>
+<description>Follows a three-month correctness and performance audit across 995 merged PRs and 800+ resolved issues. Brings working float16/bfloat16 warps and geometry, published CPU and GPU flagship benchmarks, large speedups (16x faster Gaussian blur on Apple CPU, 2000x faster CLAHE on MPS, 4x faster morphology, 10x fewer host syncs in augmentations, faster RANSAC and SIFT), clearer rotation conventions, and machine-readable &lt;code&gt;llms.txt&lt;/code&gt; / &lt;code&gt;llms-full.txt&lt;/code&gt; reference docs. Requires Python 3.11+, PyTorch 2.5.1+ and &lt;code&gt;kornia_rs&lt;/code&gt; 0.2.0+.</description>
+</item>
+<item>
+<title>kornia-slam v0.1.0 — first public release and IROS 2026 paper</title>
+<link>https://github.com/kornia/kornia-slam/releases/tag/v0.1.0</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-09-27/kornia-slam v0.1.0 — first public release and IROS 2026 paper</guid>
+<pubDate>Sun, 27 Sep 2026 00:00:00 +0000</pubDate>
+<category>kornia-slam</category>
+<description>First public release of the Rust visual and visual-inertial SLAM stack built on kornia-rs 0.2: monocular, stereo and stereo-inertial tracking, local mapping with visual-inertial bundle adjustment, DBoW2 loop closing and pose-graph optimization, plus standalone IMU preintegration in &lt;code&gt;kornia-sensors&lt;/code&gt;. Ships prebuilt Linux x86_64/aarch64 CLI binaries with TUI, Rerun streaming, EuRoC/Hilti/MCAP/OAK-D support, Copper integration via &lt;code&gt;cu-kornia-vio&lt;/code&gt;, and the IROS 2026 Rust for Robotics workshop paper and poster.</description>
+</item>
+<item>
+<title>kornia-rs v0.2.0 — CUDA SIFT and stereo, kornia-calib and security hardening</title>
+<link>https://github.com/kornia/kornia-rs/releases/tag/v0.2.0</link>
+<guid isPermaLink="false">https://www.kornia.org/news/2026-09-26/kornia-rs v0.2.0 — CUDA SIFT and stereo, kornia-calib and security hardening</guid>
+<pubDate>Sat, 26 Sep 2026 00:00:00 +0000</pubDate>
+<category>kornia-rs</category>
+<description>Re-releases the 0.1.15 milestone (yanked for semver breaking changes) under 0.2: a workspace-wide security audit, byte-exact CPU/CUDA &lt;code&gt;StereoRectifier&lt;/code&gt;, bit-exact CUDA and NEON SIFT matching &lt;code&gt;cv::SIFT&lt;/code&gt;, the new &lt;code&gt;kornia-calib&lt;/code&gt; multi-camera calibration crate, Schur BA with intrinsics and SPRT RANSAC, CUDA &lt;code&gt;remap&lt;/code&gt;, unified/pinned CUDA allocators, 5.7x RVL/RVLD depth compression, and Windows ARM64 Python wheels. Simplifies &lt;code&gt;Image&lt;/code&gt; and &lt;code&gt;Tensor&lt;/code&gt; by removing the compile-time allocator type parameter.</description>
+</item>
 <item>
 <title>kornia-slam: visual-inertial bundle adjustment lands</title>
 <link>https://github.com/kornia/kornia-slam/pull/46</link>
