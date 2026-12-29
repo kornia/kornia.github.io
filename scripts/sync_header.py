@@ -175,6 +175,51 @@ def footer(prefix: str) -> str:
     </footer>'''
 
 
+def compact_header(prefix: str, section: str) -> str:
+    """Shared navigation for the public entry pages. Tools retain their account menus."""
+    home = prefix or "./"
+
+    def current(name: str) -> str:
+        return ' aria-current="page"' if name == section else ""
+
+    return f'''    <header>
+    <div>
+      <a class="brand" href="{home}" aria-label="Kornia home">
+        <svg viewBox="0 0 315.51 359.54" aria-hidden="true">
+          <path fill="currentColor" d="M315.51 89.88 157.76 0 0 89.88V269.66L157.76 359.54 315.51 269.66Z"/>
+          <path fill="#3980f5" d="M171.74 301.68V184.53L273.48 126V243.09Z"/>
+          <path fill="#30c730" d="M42 126V243.09L143.74 301.68V184.53Z"/>
+          <path fill="#f01616" d="M53.53 104.23 156.65 162.36 259.76 104.23 156.65 46.07Z"/>
+        </svg>Kornia
+      </a>
+      <nav aria-label="Main">
+        <a href="https://kornia.readthedocs.io/en/stable/">Docs</a><a href="https://kornia.readthedocs.io/en/stable/api.html">API</a>
+        <a href="{prefix}playground/">Playground</a>
+        <a href="{prefix}projects/"{current("projects")}>Projects</a><a href="{prefix}blog/"{current("blog")}>Blog</a><a href="{prefix}news/"{current("news")}>News</a>
+      </nav>
+      <div class="tools">
+        <a href="https://github.com/kornia">GitHub ↗</a>
+        <button class="icon nav-theme" type="button" aria-label="Switch theme"></button>
+      </div>
+    </div>
+    </header>'''
+
+
+def compact_footer(prefix: str) -> str:
+    return f'''    <footer>
+      <p id="sponsors">Kornia is an open-source nonprofit funded by its users. <a href="{prefix}sponsor/">Sponsor Kornia →</a></p>
+      <div class="footlinks">
+        <a href="https://www.kornia.org/tutorials/">Tutorials</a>
+        <a href="{prefix}playground/pipelines/">Pipeline builder</a>
+        <a href="{prefix}community/">Community</a>
+        <a href="{prefix}hub/">Hub</a>
+        <a href="{prefix}dashboard/">Dashboard</a>
+        <a href="{prefix}feed.xml">News RSS</a>
+        <a href="{prefix}blog/feed.xml">Blog RSS</a>
+      </div>
+    </footer>'''
+
+
 def main() -> None:
     pages = [p for p in ROOT.glob("*.html") if p.name not in ("404.html",)]
     pages += [Path(p) for p in glob.glob(str(ROOT / "*/index.html"))]
@@ -193,12 +238,17 @@ def main() -> None:
     n = 0
     for page in sorted(set(pages)):
         html = page.read_text()
-        m = re.search(r'href="((?:\.\./)*)styles\.css', html)
-        if not m or not pat.search(html):
+        match = re.search(r'href="((?:\.\./)*)(vision|styles)\.css', html)
+        if not match or not pat.search(html):
             continue
-        new = pat.sub(lambda _: header(m.group(1)), html, count=1)
-        if fpat.search(new):
-            new = fpat.sub(lambda _: footer(m.group(1)), new, count=1)
+        prefix, style = match.groups()
+        if style == "vision":
+            head = compact_header(prefix, page.relative_to(ROOT).parts[0])
+            foot = compact_footer(prefix)
+        else:
+            head, foot = header(prefix), footer(prefix)
+        new = pat.sub(lambda _: head, html, count=1)
+        new = fpat.sub(lambda _: foot, new, count=1)
         if new != html:
             page.write_text(new)
             n += 1

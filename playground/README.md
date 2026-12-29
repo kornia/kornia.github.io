@@ -117,14 +117,14 @@ list, a lambda that calls kornia on the image (live parameters arrive as `(1,)` 
 Python values), the call as a snippet template, optionally its module form and Rust call. Run the
 build for that operator and open its page.
 
-## Homepage demo
+## Homepage examples
 
-The homepage runs three things on the clips with `hero-demo.js`: YuNet face detection (the model from
-`models/`, decoded with the helpers `models.js` exports), an affine augmentation, and Sobel edges. Random
-augmentations draw their parameters inside the graph on every run, which would jitter a video, so
-`build/home.py` exports `warp_affine` with angle, translation, scale and shear as graph inputs; the page
-draws them once per pass of the clip from RandomAffine's default ranges and holds them until the clip
-wraps or the visitor presses Re-roll.
+The homepage links directly to the live operators. Its static examples and copyable code
+live in the root `index.html`. The tram comes from the Kornia 0.10.0 release. The church
+views are reduced versions of the WxBS 1.1 kn-church pair (Mishkin, Matas, Perdoch and
+Lenc, *WxBS: Wide Baseline Stereo Generalizations*, BMVC 2015). Geometry uses the same
+side view as Matching. Run the Geometry example with that file to regenerate
+`assets/rectified.png`. When adjusting the four corners, update the SVG overlay too.
 
 ## Sample clips
 

@@ -32,7 +32,7 @@
   }
   // always leave an explicit attribute on <html>: the stored choice, else the system preference right now
   function apply(theme) {
-    if (theme !== "dark" && theme !== "light") theme = "dark";   // the blueprint is the site's face; a stored choice of light still wins
+    if (theme !== "dark" && theme !== "light") theme = systemDark() ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", theme);
   }
   function effective() {

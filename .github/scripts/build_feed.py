@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write feed.xml (RSS 2.0) from news.json so the news section is subscribable.
+"""Build the News archive, homepage links and feed.xml (RSS 2.0) from news.json.
 
 news.json is the single source: its items carry a human date ("July 22, 2026"), a title, HTML
 content, tags and a link. The feed keeps the newest 30 items. The file is only rewritten when its
@@ -11,6 +11,8 @@ import os
 import sys
 from datetime import datetime, timezone
 from email.utils import format_datetime
+from html import escape as html_escape
+from pathlib import Path
 from xml.sax.saxutils import escape
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -29,6 +31,61 @@ def parse_date(text):
     return None
 
 
+def fill(path, key, rows):
+    """Replace only the delimited block, preserving hand-authored markup."""
+    page = Path(REPO_ROOT) / path
+    original = page.read_text(encoding="utf-8")
+    start, end = f"    <!-- {key} -->", f"    <!-- /{key} -->"
+    before, rest = original.split(start)
+    _, after = rest.split(end)
+    updated = before + start + "\n" + "\n".join(rows) + "\n" + end + after
+    if original != updated:
+        page.write_text(updated, encoding="utf-8")
+
+
+def render_news(items):
+    archive, latest = [], []
+    article = None
+    for when, item in items:
+        url = item.get("link", "")
+        if "/releases/" in url or "/blog/kornia-release-" in url:
+            kind = "Release"
+        elif "/blog/" in url:
+            kind = "Article"
+        else:
+            kind = "Update"
+        title = html_escape(item["title"])
+        stamp = f'<time datetime="{when.date().isoformat()}">{when.day} {when.strftime("%b %Y")}</time>'
+        # Keep blog links previewable locally. Other projects like /tutorials/ share this domain.
+        local = url.startswith(SITE + "blog/")
+        arrow = "→" if local else "↗"
+        href = html_escape(url.removeprefix(SITE) if local else url)
+        if url:
+            row = f'    <a class="item" href="{href}">{stamp}{title}<span>{kind} {arrow}</span></a>'
+            if kind == "Article" and article is None:
+                article = row
+            elif kind != "Article" and len(latest) < 2:
+                latest.append(row)
+            target = "../" + href if local else href
+            title = f'<a href="{target}">{title} {arrow}</a>'
+        # The same repository-authored inline HTML is also used in the feed.
+        body = f'<p>{item["content"]}</p>'
+        if item.get("summary"):
+            body = (
+                f'<p>{html_escape(item["summary"])}</p>'
+                f'<details><summary>Details</summary>{body}</details>'
+            )
+        tags = html_escape(" ".join(item["tags"]))
+        archive.append(f'''    <article data-kind="{kind.lower()}s" data-tags="{tags}">
+      {stamp}
+      <div><h2>{title}</h2>{body}</div>
+    </article>''')
+    if article:
+        latest.append(article)
+    fill("index.html", "latest", latest)
+    fill("news/index.html", "archive", archive)
+
+
 def main():
     with open(NEWS_PATH, encoding="utf-8") as handle:
         news = json.load(handle)
@@ -40,6 +97,7 @@ def main():
             continue
         items.append((when, item))
     items.sort(key=lambda pair: pair[0], reverse=True)
+    render_news(items)
     items = items[:MAX_ITEMS]
 
     out = [

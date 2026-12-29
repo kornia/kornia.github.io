@@ -67,6 +67,7 @@ class Post:
     image: str | None
     author: str
     archived: bool
+    quote: str
     body_md: str
     body_html: str
     toc_html: str
@@ -191,6 +192,7 @@ def load_posts() -> list[Post]:
                 image=image,
                 author=author,
                 archived=archived,
+                quote=str(meta.get("quote") or ""),
                 body_md=body,
                 body_html=body_html,
                 toc_html=toc_html,
@@ -227,6 +229,23 @@ def render_page(
     json_ld: dict,
 ) -> str:
     esc = html.escape
+    if og_type == "website":
+        styles = f'    <link rel="stylesheet" href="{prefix}vision.css?v=20261229">'
+        scripts = f'    <script src="{blog_prefix}blog.js?v={BLOG_VER}"></script>'
+        header = sync_header.compact_header(prefix, "blog")
+        footer = sync_header.compact_footer(prefix)
+        theme_version = "20261229"
+    else:
+        styles = f'''    <link rel="stylesheet" href="{prefix}styles.css?v={STYLES_VER}">
+    <link rel="stylesheet" href="{blog_prefix}blog.css?v={BLOG_VER}">'''
+        scripts = f'''    <script src="{prefix}site.js?v={SITE_JS_VER}"></script>
+    <script src="{prefix}script.js?v={SCRIPT_JS_VER}"></script>
+    <script src="{blog_prefix}blog.js?v={BLOG_VER}"></script>
+    <script src="{prefix}dashboard/firebase-config.js?v={FIREBASE_VER}"></script>
+    <script type="module" src="{prefix}auth.js?v={AUTH_JS_VER}"></script>'''
+        header = sync_header.header(prefix)
+        footer = sync_header.footer(prefix)
+        theme_version = THEME_VER
     ld_json = json.dumps(json_ld, ensure_ascii=False, indent=2)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -255,27 +274,22 @@ def render_page(
     <meta name="twitter:description" content="{esc(description)}">
     <meta name="twitter:image" content="{esc(og_image)}">
 {extra_head}
-    <link rel="stylesheet" href="{prefix}styles.css?v={STYLES_VER}">
-    <link rel="stylesheet" href="{blog_prefix}blog.css?v={BLOG_VER}">
+{styles}
     {GOOGLE_FONTS}
     {FA_CSS}
     <script type="application/ld+json">
 {ld_json}
     </script>
-    <script src="{prefix}theme.js?v={THEME_VER}"></script>
+    <script src="{prefix}theme.js?v={theme_version}"></script>
 </head>
 <body>
-{sync_header.header(prefix)}
+{header}
 
 {main_html}
 
-{sync_header.footer(prefix)}
+{footer}
 
-    <script src="{prefix}site.js?v={SITE_JS_VER}"></script>
-    <script src="{prefix}script.js?v={SCRIPT_JS_VER}"></script>
-    <script src="{blog_prefix}blog.js?v={BLOG_VER}"></script>
-    <script src="{prefix}dashboard/firebase-config.js?v={FIREBASE_VER}"></script>
-    <script type="module" src="{prefix}auth.js?v={AUTH_JS_VER}"></script>
+{scripts}
 </body>
 </html>
 '''
@@ -283,92 +297,30 @@ def render_page(
 
 def render_index(posts: list[Post], archived_count: int = 0) -> str:
     esc = html.escape
-    all_cats = sorted({c for p in posts for c in p.categories})
-
-    tag_buttons = [
-        '<button type="button" class="news-tag is-active" data-tag="all" aria-pressed="true">All</button>'
-    ]
-    for cat in all_cats:
-        tag_buttons.append(
-            f'<button type="button" class="news-tag" data-tag="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
-        )
-    tags_html = (
-        f'                        <div class="news-tags" id="blog-tags" role="group" aria-label="Filter by category">\n'
-        f'                            {"".join(tag_buttons)}\n'
-        f'                        </div>\n'
-        if len(posts) > 1
-        else ""
-    )
-    archive_note = (
-        '                        <p class="blog-archive-link">Looking for 2019&ndash;2021 release notes and early announcements? '
-        'They are indexed in <a href="../news/">News &rarr;</a></p>\n'
-        if archived_count
-        else ""
-    )
-
-    cards: list[str] = []
-    for p in posts:
-        cats_attr = ",".join(p.categories)
-        search_blob = f"{p.title} {p.description} {' '.join(p.categories)}"
-        chips = "".join(f'<span class="blog-chip">{esc(c)}</span>' for c in p.categories)
-        if p.image:
-            logo_cls = " blog-card__thumb--logo" if "logo" in p.image.lower() else ""
-            thumb_html = (
-                f'                            <a class="blog-card__thumb{logo_cls}" href="{esc(p.slug)}/" tabindex="-1" aria-hidden="true">\n'
-                f'                                <img src="images/{esc(p.image)}" alt="" loading="lazy">\n'
-                f'                            </a>\n'
-            )
-            card_cls = "blog-card"
-        else:
-            thumb_html = ""
-            card_cls = "blog-card blog-card--no-thumb"
-
-        cards.append(
-            f'''                    <li data-categories="{esc(cats_attr)}" data-search="{esc(search_blob)}">
-                        <article class="{card_cls}">
-{thumb_html}                            <div class="blog-card__body">
-                                <div class="blog-meta">
-                                    <time datetime="{p.date_iso}">{esc(p.date_human)}</time>
-                                    <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
-                                    <span>{p.reading_minutes} min read</span>
-                                    {chips}
-                                </div>
-                                <h2><a href="{esc(p.slug)}/">{esc(p.title)}</a></h2>
-                                <p class="blog-card__desc">{esc(p.description)}</p>
-                                <a class="blog-card__more" href="{esc(p.slug)}/">Read post &rarr;</a>
-                            </div>
-                        </article>
-                    </li>'''
-        )
-
-    blog_subtitle = "Engineering reports, experiments, research explanations and community stories from the Kornia ecosystem."
-    main_html = f'''    <main class="subpage blog-page">
-        <section class="page-head">
-            <div class="page-head-inner page-head-row">
-                <div>
-                    <h1>Blog</h1>
-                    <p>{blog_subtitle}</p>
-                </div>
-                <div class="news-tools">
-                    <label class="news-search"><i class="fas fa-search" aria-hidden="true"></i><input type="search" id="blog-search" placeholder="Search posts" autocomplete="off"></label>
-                    <a class="btn btn-secondary" href="feed.xml"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a>
-                </div>
-            </div>
-        </section>
-        <div class="rail-layout">
-            <div class="rail-main">
-                <section class="blog-body">
-                    <div class="blog-inner">
-{tags_html}                        <ol class="blog-list" id="blog-list">
+    blog_subtitle = "Engineering notes from the Kornia community."
+    cards = []
+    for post in posts:
+        quote = f"<blockquote>{esc(post.quote)}</blockquote>" if post.quote else ""
+        cards.append(f'''    <article data-categories="{esc(",".join(post.categories))}" data-search="{esc(post.title + " " + post.author + " " + post.description)}">
+      <small class="muted">{esc(post.author)} · <time datetime="{post.date_iso}">{esc(post.date_human)}</time> · {post.reading_minutes} min read</small>
+      <h2><a href="{esc(post.slug)}/">{esc(post.title)}</a></h2>
+{quote}
+      <p>{esc(post.description)}</p>
+      <a href="{esc(post.slug)}/">Read the full article →</a>
+    </article>''')
+    search = ""
+    if len(posts) > 1:
+        search = '<input class="search" type="search" id="blog-search" placeholder="Search posts" aria-label="Search posts">'
+    archive = '<a href="../news/">News and archive →</a>' if archived_count else ""
+    main_html = f'''<main id="blog" class="journal">
+  <div class="row"><h1>Blog</h1><a href="feed.xml">RSS ↗</a></div>
+{search}
+  <div id="blog-list">
 {chr(10).join(cards)}
-                        </ol>
-                        <p class="blog-empty" id="blog-empty" hidden>No posts match. Clear the search or pick another category.</p>
-{archive_note}                    </div>
-                </section>
-            </div>
-{sponsor_rail("../")}
-        </div>
-    </main>'''
+  </div>
+  <p id="blog-empty" hidden>No matching posts.</p>
+{archive}
+</main>'''
 
     json_ld = {
         "@context": "https://schema.org",

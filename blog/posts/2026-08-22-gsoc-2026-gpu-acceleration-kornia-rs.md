@@ -5,6 +5,7 @@ description: A CUDA backend for kornia-rs, and the three optimizations I was sur
 categories: [gsoc, announcement]
 image: gsoc2026-gpu/benchmarks.png
 author: Inchara J
+quote: “The kernels worked. They were also slow. Downscale ran at 8-12 GB/s on a card that can do 192 GB/s.”
 toc: true
 ---
 

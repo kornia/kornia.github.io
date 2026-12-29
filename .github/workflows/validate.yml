@@ -30,10 +30,10 @@ jobs:
 
       # Ensure generated RSS feeds stay in sync with news.json and blog posts
       # (protected master rejects bot pushes, so feeds must be committed in PRs).
-      - name: Check RSS feed is up to date
+      - name: Check News, homepage links and RSS feed are up to date
         run: |
           python3 .github/scripts/build_feed.py
-          git diff --exit-code -- feed.xml
+          git diff --exit-code -- index.html news/index.html feed.xml
 
   html:
     name: HTML conformance
