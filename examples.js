@@ -119,7 +119,7 @@
 
   // Color tokens without modifying the source copied from the page.
   function highlight(block) {
-    const pattern = /#[^\n]*|"[^"\n]*"|\b(?:import|as|for|in|def|return|with|True|False|use|fn|let|mut|dyn)\b|\b[A-Za-z_]\w*(?=\()/g;
+    const pattern = /#[^\n]*|"[^"\n]*"|\b(?:from|import|as|for|in|def|return|with|True|False|use|fn|let|mut|dyn)\b|\b[A-Za-z_]\w*(?=\()/g;
     const text = block.textContent;
     let start = 0;
     block.replaceChildren();

@@ -32,7 +32,7 @@
   }
   // always leave an explicit attribute on <html>: the stored choice, else the system preference right now
   function apply(theme) {
-    if (theme !== "dark" && theme !== "light") theme = document.documentElement.hasAttribute("data-system-theme") && !systemDark() ? "light" : "dark";
+    if (theme !== "dark" && theme !== "light") theme = systemDark() ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", theme);
   }
   function effective() {

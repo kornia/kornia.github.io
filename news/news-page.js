@@ -2,11 +2,11 @@
 (() => {
   const entries = Array.from(document.querySelectorAll('#news article'));
   const search = document.querySelector('#news-search');
-  const projects = document.querySelector('#news-tags');
+  const topics = document.querySelector('#news-tags');
   const links = document.querySelectorAll('.feedways a');
   const tags = new Set(entries.flatMap(entry => entry.dataset.tags.split(' ')));
   for (const tag of tags) {
-    if (tag && tag !== 'all') projects.add(new Option(tag, tag));
+    if (tag && tag !== 'all') topics.add(new Option(tag, tag));
   }
 
   function render() {
@@ -18,7 +18,7 @@
     }
     for (const entry of entries) {
       const match = (kind === '#all' || kind === '#' + entry.dataset.kind) &&
-        (!projects.value || entry.dataset.tags.split(' ').includes(projects.value)) &&
+        (!topics.value || entry.dataset.tags.split(' ').includes(topics.value)) &&
         (entry.textContent + ' ' + entry.dataset.tags).toLowerCase().includes(query);
       entry.hidden = !match;
     }
@@ -36,7 +36,7 @@
   window.addEventListener('hashchange', render);
   window.addEventListener('pageshow', render);
   search.addEventListener('input', render);
-  projects.addEventListener('change', render);
+  topics.addEventListener('change', render);
   document.querySelector('#archive-tools').hidden = false;
   render();
 })();

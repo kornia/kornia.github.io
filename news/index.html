@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-system-theme>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,8 +27,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
           integrity="sha384-blOohCVdhjmtROpu8+CfTnUWham9nkX7P7OZQMst+RUnhtoY/9qemFAkIKOYxDI3"
           crossorigin="anonymous">
-    <link rel="stylesheet" href="../vision.css">
-    <script src="../theme.js?v=20261228"></script>
+    <link rel="stylesheet" href="../vision.css?v=20261229">
+    <script src="../theme.js?v=20261229"></script>
 </head>
 <body>
     <header>
@@ -60,7 +60,7 @@
       <a href="#all">All</a><a id="releases" href="#releases">Releases</a><a id="articles" href="#articles">Articles</a>
     </div>
     <input class="search" type="search" id="news-search" placeholder="Search news" aria-label="Search news">
-    <select class="search" aria-label="Filter by project" id="news-tags"><option value="">All projects</option></select>
+    <select class="search" aria-label="Filter by topic" id="news-tags"><option value="">All topics</option></select>
   </div>
   <div id="all">
     <!-- archive -->
@@ -109,11 +109,11 @@
       <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.9.0rc1">Kornia 0.9.0rc1 — compile-first, deployable augmentations ↗</a></h2><p>The first 0.9.0 release candidate makes deterministic transforms and <code>AugmentationSequential</code> pipelines capture cleanly under <code>torch.export</code>, and takes roughly 20 ops graph-break-free under <code>torch.compile</code> with a PR-time dynamo CI job. Measured GPU speedups include equalize 18x, <code>elastic_transform2d</code> 40x, posterize 16x, and <code>RandomChannelShuffle</code> 12x; cusolver-free warps mean geometric ops now run on the Jetson wheel. Install with <code>pip install --pre kornia</code>.</p></div>
     </article>
     <article data-kind="updates" data-tags="sensor-rt">
-      <time datetime="2026-07-09">09 Jul 2026</time>
+      <time datetime="2026-07-09">9 Jul 2026</time>
       <div><h2><a href="https://github.com/kornia/sensor-rt">sensor-rt: sensor drivers for the Rust vision stack ↗</a></h2><p>A new open-source repository for real-time sensor drivers in Rust — async RTSP/NVMM GStreamer capture and OAK-D stereo plus IMU — emitting kornia images ready for inference. Apache-2.0, built for Jetson.</p></div>
     </article>
     <article data-kind="updates" data-tags="vision-rt">
-      <time datetime="2026-07-08">08 Jul 2026</time>
+      <time datetime="2026-07-08">8 Jul 2026</time>
       <div><h2><a href="https://github.com/kornia/vision-rt">vision-rt: real-time neural vision on Jetson Orin, from Rust ↗</a></h2><p>vision-rt is now open source, starting with the XFeat feature-matching chain: Rust plus TensorRT inference with GPU pre- and post-processing on NVIDIA Jetson Orin. Apache-2.0, with optional prebuilt engine distribution guarded by TensorRT and SM version.</p></div>
     </article>
     <article data-kind="updates" data-tags="kornia-slam">
@@ -137,19 +137,19 @@
       <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.14">Bubbaloop v0.0.14 — the agent can see your cameras ↗</a></h2><p>A new <code>grab_frame</code> tool lets the agent pull a JPEG from any camera node and hand it to a vision-capable model, with multi-camera fan-out. The dashboard gains a Chat tab over HTTP+SSE with tool-call traces, inline images and turn cancellation; v0.0.15 followed the same day to auto-install missing packages in the one-line installer.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia-rs">
-      <time datetime="2026-05-04">04 May 2026</time>
+      <time datetime="2026-05-04">4 May 2026</time>
       <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.1.11">kornia-rs v0.1.11 — 122 commits, PnP solvers and cross-architecture SIMD ↗</a></h2><p>The first release in six months bundles 122 commits across the Rust core, Python bindings and C++ surface. Highlights include the kornia-pnp crate (PnP solvers plus factor-graph optimisation), the shared kornia-algebra crate, AVX2 and NEON SIMD paths for ORB/FAST/imgproc, Suzuki-Abe contour finding, morphological operations, a linear-time euclidean distance transform, and a PIL-parity Python Image API with zero-copy numpy interop.</p></div>
     </article>
     <article data-kind="releases" data-tags="bubbaloop">
-      <time datetime="2026-03-08">08 Mar 2026</time>
+      <time datetime="2026-03-08">8 Mar 2026</time>
       <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.11">Bubbaloop v0.0.11 — Physical AI memory and missions ↗</a></h2><p>Agents get persistent, sensor-grounded awareness across conversations and reboots through a four-tier memory: live world state in SQLite written by sensors with no LLM in the path, short-term conversation, episodic NDJSON+FTS5, and semantic beliefs. Missions are markdown files dropped into an agent directory and picked up within five seconds, with DAG dependencies and per-mission safety constraints (workspace bounds, velocity caps, forbidden zones, force limits) checked before any actuator command.</p></div>
     </article>
     <article data-kind="releases" data-tags="bubbaloop">
-      <time datetime="2026-03-07">07 Mar 2026</time>
+      <time datetime="2026-03-07">7 Mar 2026</time>
       <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.10">Bubbaloop v0.0.10 — agent setup wizard and first-run onboarding ↗</a></h2><p>A guided setup wizard and first-run onboarding flow for configuring an agent on a fresh device.</p></div>
     </article>
     <article data-kind="releases" data-tags="bubbaloop">
-      <time datetime="2026-03-06">06 Mar 2026</time>
+      <time datetime="2026-03-06">6 Mar 2026</time>
       <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.9">Bubbaloop v0.0.9 — multi-agent runtime and local LLM support ↗</a></h2><p>A multi-agent Zenoh gateway with per-agent state, three-tier memory and adaptive heartbeat, plus opt-in local inference through Ollama alongside Claude. Also adds a telemetry watchdog over CPU, RAM and disk with automatic circuit breakers, three-tier RBAC across 30 MCP tools, and a documentation pass that corrected 31 claims against the actual Rust source.</p></div>
     </article>
     <article data-kind="releases" data-tags="bubbaloop">
@@ -165,19 +165,19 @@
       <div><h2><a href="https://github.com/kornia/bubbaloop/releases/tag/v0.0.1">Bubbaloop v0.0.1 — rebuilt as a single Rust binary ↗</a></h2><p>Bubbaloop was restarted from scratch in December 2025 and this first release of the new codebase merges the daemon into the CLI as one 7.4 MB binary with a ratatui terminal UI, a Zenoh-based node system, a dashboard and a Foxglove bridge. The previous serving-platform codebase remains available at kornia/bubbaloop_old.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia">
-      <time datetime="2025-11-08">08 Nov 2025</time>
+      <time datetime="2025-11-08">8 Nov 2025</time>
       <div><h2><a href="https://github.com/kornia/kornia/releases/tag/v0.8.2">Kornia v0.8.2 released ↗</a></h2><p>A maintenance release with Otsu thresholding for automatic segmentation, MPS resize support, connected-components and DeDoDe fixes, a memory reduction in <code>find_homography_dlt</code>, several profiled speedups from community contributors, and the end of support for torch below 2.0.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia-rs">
-      <time datetime="2025-11-08">08 Nov 2025</time>
+      <time datetime="2025-11-08">8 Nov 2025</time>
       <div><h2><a href="https://github.com/kornia/kornia-rs/releases/tag/v0.1.10">kornia-rs v0.1.10 — Lie groups, AprilTag and camera capture crates ↗</a></h2><p>This release introduces several new crates: kornia-lie (SO2/SE2/SO3/SE3 on glam-rs), kornia-apriltag, kornia-nn with SIMD linear layers, kornia-vlm, and a v4l2 crate for camera capture. Also adds zero-copy images from GStreamer, Arrow support for the image type, a video reader, adaptive thresholding, and custom allocators for <code>Image</code>.</p></div>
     </article>
     <article data-kind="updates" data-tags="kornia-rs community">
-      <time datetime="2025-07-01">01 Jul 2025</time>
+      <time datetime="2025-07-01">1 Jul 2025</time>
       <div><h2><a href="https://github.com/kornia/dora-nodes-hub">dora-nodes-hub: Kornia-maintained nodes for dora-rs ↗</a></h2><p>A new repository collecting dora-rs nodes maintained by Kornia, making the library usable directly inside dora robotics dataflows.</p></div>
     </article>
     <article data-kind="articles" data-tags="kornia">
-      <time datetime="2021-09-09">09 Sep 2021</time>
+      <time datetime="2021-09-09">9 Sep 2021</time>
       <div><h2><a href="../blog/image-registration/">Image Registration with Kornia and PyTorch on GPU →</a></h2><p>Introduces the <code>ImageRegistrator</code> high-level API for aligning images on the GPU by direct gradient optimization with PyTorch autograd.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia">
@@ -185,7 +185,7 @@
       <div><h2><a href="../blog/kornia-release-055/">Kornia v0.5.5 released →</a></h2><p>Adds PyTorch 1.9.0 support, a stereo camera interface, <code>random_apply</code> for augmentation containers, visual documentation examples and bug fixes.</p></div>
     </article>
     <article data-kind="articles" data-tags="kornia community">
-      <time datetime="2021-04-06">06 Apr 2021</time>
+      <time datetime="2021-04-06">6 Apr 2021</time>
       <div><h2><a href="../blog/kornia-roadmap-v060/">Roadmap for Kornia v0.6.0 →</a></h2><p>Publishes the community roadmap for Kornia v0.6.0 targeting TorchScript-ready augmentations, expanded <code>kornia.color</code> losses and a new <code>kornia.nn</code> module.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia">
@@ -197,11 +197,11 @@
       <div><h2><a href="../blog/kornia-release-v041/">Kornia v0.4.1 — expanded 3D augmentations and volumetric transforms →</a></h2><p>Adds 3D augmentations (<code>RandomCrop3D</code>, <code>CenterCrop3D</code>, <code>RandomMotionBlur3D</code>, <code>RandomEqualize3D</code>) and volumetric geometry operators including <code>warp_affine3d</code>, <code>warp_perspective3d</code> and <code>crop_by_boxes3d</code>.</p></div>
     </article>
     <article data-kind="articles" data-tags="community">
-      <time datetime="2020-10-02">02 Oct 2020</time>
+      <time datetime="2020-10-02">2 Oct 2020</time>
       <div><h2><a href="../blog/hello-world/">Hello World from Planet Kornia →</a></h2><p>Inaugural welcome note launching the Kornia community blog for releases, announcements and ecosystem updates.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia">
-      <time datetime="2020-08-07">07 Aug 2020</time>
+      <time datetime="2020-08-07">7 Aug 2020</time>
       <div><h2><a href="../blog/kornia-release-v040/">Kornia v0.4.0 — 3D augmentations, local feature matching and epipolar geometry →</a></h2><p>Adds PyTorch 1.6 support, <code>kornia.feature.matching</code>, differentiable homography estimators, <code>kornia.geometry.epipolar</code> for Structure from Motion, 3D volumetric augmentations and AutoAugment color operators.</p></div>
     </article>
     <article data-kind="releases" data-tags="kornia">
@@ -226,7 +226,7 @@
     </article>
     <!-- /archive -->
   </div>
-  <p id="news-empty" role="status" hidden>No matches. Clear the search or choose another project.</p>
+  <p id="news-empty" role="status" hidden>No matches. Clear the search or choose another topic.</p>
 </section>
 </main>
     <footer>
@@ -241,6 +241,6 @@
         <a href="../blog/feed.xml">Blog RSS</a>
       </div>
     </footer>
-<script src="news-page.js"></script>
+<script src="news-page.js?v=20261229"></script>
 </body>
 </html>

@@ -230,11 +230,11 @@ def render_page(
 ) -> str:
     esc = html.escape
     if og_type == "website":
-        styles = f'    <link rel="stylesheet" href="{prefix}vision.css">'
+        styles = f'    <link rel="stylesheet" href="{prefix}vision.css?v=20261229">'
         scripts = f'    <script src="{blog_prefix}blog.js?v={BLOG_VER}"></script>'
         header = sync_header.compact_header(prefix, "blog")
         footer = sync_header.compact_footer(prefix)
-        theme_version = "20261228"
+        theme_version = "20261229"
     else:
         styles = f'''    <link rel="stylesheet" href="{prefix}styles.css?v={STYLES_VER}">
     <link rel="stylesheet" href="{blog_prefix}blog.css?v={BLOG_VER}">'''
@@ -246,10 +246,9 @@ def render_page(
         header = sync_header.header(prefix)
         footer = sync_header.footer(prefix)
         theme_version = THEME_VER
-    theme_attr = " data-system-theme" if og_type == "website" else ""
     ld_json = json.dumps(json_ld, ensure_ascii=False, indent=2)
     return f'''<!DOCTYPE html>
-<html lang="en"{theme_attr}>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

@@ -100,13 +100,13 @@ figure img {display:block; width:100%}
 .matches path {stroke:#ffca39; stroke-width:1.65; marker-start:url(#dot); marker-end:url(#dot)}
 #matching.checked .points {display:none}
 .mosaic {display:grid; grid-template-columns:repeat(4,1fr); gap:12px 5px; font:500 14px var(--sans); text-align:center}
-.mosaic a:before {content:""; display:block; aspect-ratio:264/188; margin-bottom:6px;
+.mosaic > *::before {content:""; display:block; aspect-ratio:264/188; margin-bottom:6px;
   background:url(assets/tram-ops.jpg) var(--pos) / 400% 200% no-repeat}
 .tram i {margin-bottom:calc(71.3333% + 14px)}
-.tram a,.tram div,.mosaic a {font-size:13px}
+.tram a,.tram div,.mosaic > * {font-size:13px}
 #augmentation.checked i {margin-bottom:10px}
-.tram div {color:var(--muted)}
-.tram i,.tram i:after,.mosaic a:before,.matches,figure img {border-radius:3px}
+.tram div,.mosaic div {color:var(--muted)}
+.tram i,.tram i:after,.mosaic > *::before,.matches,figure img {border-radius:3px}
 .tram a:hover,.mosaic a:hover {color:var(--ink)}
 #source {margin-top:15px; scroll-margin-top:14px}
 .well {border:1px solid var(--rule); border-radius:6px; background:var(--surface); overflow:hidden; min-width:0}

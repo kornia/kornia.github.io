@@ -55,10 +55,11 @@ def render_news(items):
         else:
             kind = "Update"
         title = html_escape(item["title"])
-        stamp = f'<time datetime="{when.date().isoformat()}">{when.strftime("%d %b %Y")}</time>'
-        local = url.startswith(SITE)
+        stamp = f'<time datetime="{when.date().isoformat()}">{when.day} {when.strftime("%b %Y")}</time>'
+        # Keep blog links previewable locally. Other projects like /tutorials/ share this domain.
+        local = url.startswith(SITE + "blog/")
         arrow = "→" if local else "↗"
-        href = html_escape(url.removeprefix(SITE))
+        href = html_escape(url.removeprefix(SITE) if local else url)
         if url:
             row = f'    <a class="item" href="{href}">{stamp}{title}<span>{kind} {arrow}</span></a>'
             if kind == "Article" and article is None:

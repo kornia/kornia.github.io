@@ -47,6 +47,7 @@ class PageParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.ids: list[str] = []
+        self.stats: list[dict[str, str]] = []
         self.links: list[tuple[str, str]] = []  # (attr, value)
         self.imgs_without_alt: list[str] = []
         self.blank_targets_without_rel: list[str] = []
@@ -55,6 +56,9 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: (v or "") for k, v in attrs}
+
+        if "data-stat" in a:
+            self.stats.append(a)
 
         if "id" in a and a["id"]:
             self.ids.append(a["id"])
@@ -244,49 +248,33 @@ def validate_stats(data) -> None:
         if not isinstance(stars, int) or stars < 0:
             error(f"stats.json: repos[{name!r}].stars must be a non-negative integer")
 
+    # Match script.js lookup() wherever the site displays a live count.
+    for page in ROOT.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        if "data-stat" not in html:
+            continue
+        parser = PageParser()
+        parser.feed(html)
+        for attrs in parser.stats:
+            check_stat_contract(page.relative_to(ROOT), attrs, data)
 
-def check_stat_contract() -> None:
-    """Every [data-stat] element must be resolvable from stats.json.
 
-    This is the check that would have caught the original bug, where the
-    numbers a visitor actually reads carried no data-repo attribute and so
-    were never updated by any code path.
-    """
-    index = ROOT / "index.html"
-    stats_path = ROOT / "stats.json"
-    if not index.exists() or not stats_path.exists():
+def check_stat_contract(page: Path, attrs: dict[str, str], stats: dict) -> None:
+    kind = attrs["data-stat"]
+    if kind in ("stars", "contributors", "dependents"):
+        key = attrs.get("data-repo")
+        value = (stats["repos"].get(key) or {}).get(kind)
+    elif kind == "downloads":
+        key = attrs.get("data-pkg")
+        value = (stats.get("packages", {}).get(key) or {}).get("downloads_last_month")
+    elif kind in ("playground_ops", "playground_live"):
+        key = "operators" if kind == "playground_ops" else "live"
+        value = stats.get("playground", {}).get(key)
+    else:
+        error(f"{page}: unknown data-stat={kind!r}")
         return
-    try:
-        stats = json.loads(stats_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return  # already reported
-
-    html = index.read_text(encoding="utf-8")
-    repos = set(stats.get("repos", {}))
-    packages = set(stats.get("packages", {}))
-
-    found = 0
-    for tag in re.findall(r"<[^>]*\bdata-stat=[^>]*>", html):
-        found += 1
-        kind = re.search(r'data-stat="([^"]+)"', tag)
-        kind = kind.group(1) if kind else ""
-        if kind == "stars":
-            m = re.search(r'data-repo="([^"]+)"', tag)
-            if not m:
-                error(f"index.html: data-stat='stars' without data-repo -> {tag[:80]}")
-            elif m.group(1) not in repos:
-                error(f"index.html: data-repo='{m.group(1)}' is not present in stats.json")
-        elif kind == "downloads":
-            m = re.search(r'data-pkg="([^"]+)"', tag)
-            if not m:
-                error(f"index.html: data-stat='downloads' without data-pkg -> {tag[:80]}")
-            elif m.group(1) not in packages:
-                error(f"index.html: data-pkg='{m.group(1)}' is not present in stats.json")
-        else:
-            error(f"index.html: unknown data-stat={kind!r}")
-
-    if found == 0:
-        warn("index.html: no [data-stat] elements; every number on the page is hardcoded")
+    if not isinstance(value, int) or value < 0:
+        error(f"{page}: cannot resolve data-stat={kind!r} for {key!r} in stats.json")
 
 
 def main() -> int:
@@ -304,7 +292,6 @@ def main() -> int:
 
     check_json("news.json", validate_news)
     check_json("stats.json", validate_stats)
-    check_stat_contract()
 
     for w in warnings:
         print(f"warning: {w}")
