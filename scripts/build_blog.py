@@ -42,7 +42,7 @@ SITE_JS_VER = "20260905"
 SCRIPT_JS_VER = "20260903"
 FIREBASE_VER = "20260950"
 AUTH_JS_VER = "20260976"
-BLOG_VER = "20261228"
+BLOG_VER = "20261230"
 
 FA_CSS = (
     '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"\n'
@@ -202,17 +202,6 @@ def load_posts() -> list[Post]:
         )
     posts.sort(key=lambda p: (p.date, p.slug), reverse=True)
     return posts
-
-
-def sponsor_rail(prefix: str) -> str:
-    return f'''            <aside class="site-rail" aria-label="Sponsors">
-                <div class="site-sponsors">
-                    <p class="site-sponsors__title">Sponsors</p>
-                    <p>Your logo can be here &mdash; we welcome sponsors who help keep Kornia free and maintained.</p>
-                    <p>You may <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">directly sponsor</a> or contact us through <a href="mailto:sponsor@kornia.org">sponsor@kornia.org</a>.</p>
-                    <p><a class="site-sponsors__more" href="{prefix}sponsor/">What sponsorship funds &rarr;</a></p>
-                </div>
-            </aside>'''
 
 
 def render_page(
@@ -414,18 +403,13 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
                 <h1>{esc(post.title)}</h1>{lead_html}
             </div>
         </section>
-        <div class="rail-layout">
-            <div class="rail-main">
-                <section class="blog-body">
-                    <div class="blog-inner">
-{archive_banner}{toc_block}                        <article class="blog-article">
+        <section class="blog-body">
+            <div class="blog-inner">
+{archive_banner}{toc_block}                <article class="blog-article">
 {post.body_html}
-                        </article>{pager_html}
-                    </div>
-                </section>
+                </article>{pager_html}
             </div>
-{sponsor_rail("../../")}
-        </div>
+        </section>
     </main>'''
 
     extra_head = f'    <meta property="article:published_time" content="{post.date_iso}">\n'
