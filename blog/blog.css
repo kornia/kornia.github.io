@@ -182,6 +182,10 @@
     padding-bottom: 1.5rem;
 }
 
+.blog-post-head .page-head-inner {
+    max-width: 900px;
+}
+
 .blog-back {
     display: inline-flex;
     align-items: center;

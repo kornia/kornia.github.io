@@ -694,44 +694,7 @@
     display: block;
 }
 
-/* sponsor block at the bottom of the sidebar (same copy as the docs sidebar) */
-.pg-sponsors {
-    flex: 0 0 auto;
-    margin-top: 0.75rem;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid var(--border-color);
-    border-radius: 3px;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    color: var(--text-secondary);
-}
-
-.pg-sponsors p {
-    margin: 0 0 0.4rem;
-}
-
-.pg-sponsors p:last-child {
-    margin-bottom: 0;
-}
-
-.pg-sponsors__title {
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 0.68rem;
-    color: var(--text-muted);
-}
-
-.pg-sponsors a {
-    color: var(--primary-color);
-    text-decoration: none;
-}
-
-.pg-sponsors a:hover {
-    text-decoration: underline;
-}
-
-/* ---- right sidebar: on this page, links, sponsors ---- */
+/* ---- right sidebar: on this page, links ---- */
 
 .pg-right {
     position: sticky;
@@ -796,10 +759,6 @@
     width: 1.1rem;
     margin-right: 0.15rem;
     color: var(--text-muted);
-}
-
-.pg-right .pg-sponsors {
-    margin-top: 0;
 }
 
 @media (max-width: 1199px) {

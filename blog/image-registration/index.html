@@ -27,7 +27,7 @@
     <meta property="article:published_time" content="2021-09-09">
 
     <link rel="stylesheet" href="../../styles.css?v=20260992">
-    <link rel="stylesheet" href="../blog.css?v=20261228">
+    <link rel="stylesheet" href="../blog.css?v=20261230">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -204,14 +204,12 @@
                 <p class="blog-post-lead">Learn how to align automatically with Kornia Image Registration API.</p>
             </div>
         </section>
-        <div class="rail-layout">
-            <div class="rail-main">
-                <section class="blog-body">
-                    <div class="blog-inner">
+        <section class="blog-body">
+            <div class="blog-inner">
                         <aside class="blog-archive-notice" aria-label="Historical notice">
                             <p><strong>Historical archive (2021):</strong> This announcement is preserved at its original URL as part of the Kornia News archive. See <a href="../../news/">News</a> for recent releases and updates. For the current runnable walkthrough, see the <a href="https://www.kornia.org/tutorials/nbs/image_registration.html">Image Registration tutorial</a>.</p>
                         </aside>
-                        <article class="blog-article">
+                <article class="blog-article">
 <p>Dear kornians,</p>
 <p>As previously announced, we are starting to include more high level APIs in <a href="https://kornia.readthedocs.io/en/latest/geometry.transform.html" target="_blank" rel="noopener">Kornia</a> to help developers and researchers create innovative applications for Computer Vision.</p>
 <p><img alt="Kornia logo" src="../images/kornia_logo.png"></p>
@@ -235,19 +233,9 @@ model, interm = registrator.register(img1, img2, output_intermediate_models=True
 <p>Give us a star on GitHub: <a href="https://github.com/kornia/kornia" target="_blank" rel="noopener">https://github.com/kornia/kornia</a></p>
 <p>Follow us on X: <a href="https://x.com/kornia_foss" target="_blank" rel="noopener">https://x.com/kornia_foss</a></p>
 <p>Donate (@opencollective) 🙏 <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">https://opencollective.com/kornia</a> 🙏</p>
-                        </article>
-                    </div>
-                </section>
+                </article>
             </div>
-            <aside class="site-rail" aria-label="Sponsors">
-                <div class="site-sponsors">
-                    <p class="site-sponsors__title">Sponsors</p>
-                    <p>Your logo can be here &mdash; we welcome sponsors who help keep Kornia free and maintained.</p>
-                    <p>You may <a href="https://opencollective.com/kornia" target="_blank" rel="noopener">directly sponsor</a> or contact us through <a href="mailto:sponsor@kornia.org">sponsor@kornia.org</a>.</p>
-                    <p><a class="site-sponsors__more" href="../../sponsor/">What sponsorship funds &rarr;</a></p>
-                </div>
-            </aside>
-        </div>
+        </section>
     </main>
 
     <footer>
@@ -301,7 +289,7 @@ model, interm = registrator.register(img1, img2, output_intermediate_models=True
 
     <script src="../../site.js?v=20260905"></script>
     <script src="../../script.js?v=20260903"></script>
-    <script src="../blog.js?v=20261228"></script>
+    <script src="../blog.js?v=20261230"></script>
     <script src="../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../auth.js?v=20260976"></script>
 </body>
