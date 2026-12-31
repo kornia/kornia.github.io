@@ -18,13 +18,19 @@
     <meta property="og:title" content="GSoC 2026: GPU acceleration for kornia-rs - Kornia Blog">
     <meta property="og:description" content="A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.">
     <meta property="og:image" content="https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png">
+    <meta property="og:image:width" content="3305">
+    <meta property="og:image:height" content="1064">
+    <meta property="og:image:alt" content="GSoC 2026: GPU acceleration for kornia-rs — Kornia Blog">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="GSoC 2026: GPU acceleration for kornia-rs - Kornia Blog">
     <meta name="twitter:description" content="A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.">
     <meta name="twitter:image" content="https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png">
+    <link rel="alternate" type="text/markdown" title="GSoC 2026: GPU acceleration for kornia-rs (Markdown)" href="https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/index.md">
     <meta property="article:published_time" content="2026-08-22">
+    <meta property="article:tag" content="gsoc">
+    <meta property="article:tag" content="announcement">
 
     <link rel="stylesheet" href="../../styles.css?v=20260992">
     <link rel="stylesheet" href="../blog.css?v=20261230">
@@ -37,24 +43,60 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "GSoC 2026: GPU acceleration for kornia-rs",
-  "description": "A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.",
-  "datePublished": "2026-08-22",
-  "author": {
-    "@type": "Person",
-    "name": "Inchara J"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Kornia",
-    "url": "https://www.kornia.org/"
-  },
-  "image": "https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/"
-  }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.kornia.org/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "GSoC 2026: GPU acceleration for kornia-rs",
+          "item": "https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "GSoC 2026: GPU acceleration for kornia-rs",
+      "description": "A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong.",
+      "datePublished": "2026-08-22",
+      "wordCount": 6112,
+      "author": {
+        "@type": "Person",
+        "name": "Inchara J"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kornia.org/assets/kornia-logo.png"
+        }
+      },
+      "image": "https://www.kornia.org/blog/images/gsoc2026-gpu/benchmarks.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/"
+      },
+      "keywords": [
+        "gsoc",
+        "announcement"
+      ]
+    }
+  ]
 }
     </script>
     <script src="../../theme.js?v=20260990"></script>
@@ -135,7 +177,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -267,7 +309,7 @@ somewhere in a computer vision crate. kornia-rs moved to cudarc soon after.</p>
 <p>Throwing away three PRs stung. But I don't think I could have made the argument
 without building on CubeCL first.</p>
 <h2 id="sec-how-it-works">How it works</h2>
-<p><img alt="Backend architecture" src="../images/gsoc2026-gpu/architecture.png" title="Backend architecture"></p>
+<p><img alt="Backend architecture" src="../images/gsoc2026-gpu/architecture.png" title="Backend architecture" width="1800" height="1320" loading="lazy"></p>
 <p>Every kernel is a Rust <code>&amp;'static str</code> holding CUDA C. The first call compiles it
 to PTX with NVRTC and stores it in a <code>OnceLock&lt;CudaKernel&gt;</code>. Every call after
 that gets the cached one, with no recompiling per call or per image size. NVRTC
@@ -276,7 +318,7 @@ everybody would notice once per frame.</p>
 <p>Compute capability is checked at runtime, so one build runs on any NVIDIA GPU.
 Each kernel also sets <code>CU_FUNC_CACHE_PREFER_L1</code>, which takes Turing's L1 from
 32 KB to 64 KB and helps the kernels doing scattered reads.</p>
-<p><img alt="Tensor memory model" src="../images/gsoc2026-gpu/memory-model.png" title="Tensor memory model"></p>
+<p><img alt="Tensor memory model" src="../images/gsoc2026-gpu/memory-model.png" title="Tensor memory model" width="1800" height="1200" loading="lazy"></p>
 <p>For memory, a <code>Tensor&lt;T, N&gt;</code> owns a <code>Box&lt;dyn MemoryResource&gt;</code> that carries a
 <code>MemoryDomain</code>: <code>Host</code>, <code>Device</code>, or <code>Unified</code>. Host slice access checks that the
 domain is host-readable, so passing a device tensor into a CPU function fails
@@ -308,7 +350,7 @@ the branch it was saving.</p>
 bit annoyed about that one, because the warp version was a good idea and it only
 broke on image sizes I hadn't tested.</p>
 <h2 id="sec-results">Results</h2>
-<p><img alt="kornia against OpenCV 5 and PyTorch, round-trip on three machines, and VPI on the Jetson" src="../images/gsoc2026-gpu/benchmarks.png" title="kornia against OpenCV 5 and PyTorch, round-trip on three machines, and VPI on the Jetson"></p>
+<p><img alt="kornia against OpenCV 5 and PyTorch, round-trip on three machines, and VPI on the Jetson" src="../images/gsoc2026-gpu/benchmarks.png" title="kornia against OpenCV 5 and PyTorch, round-trip on three machines, and VPI on the Jetson" width="3305" height="1064" loading="lazy"></p>
 <p>GTX 1650, against OpenCV 5.0.0 CUDA and PyTorch 2.9.1, all measured on the same
 card on the same day with the desktop idle.</p>
 <p>Resize 1920x1080 to 960x540, and warp-affine at 30 degrees, kernel time:</p>
@@ -607,7 +649,7 @@ whether the GPU is integrated, so a run tells you which case you're in.</p>
 <p>Chasing exactness turned up my favourite non-bug. Bilinear warp-affine was off
 from OpenCV by up to 0.82 at rotated angles, right after a byte-exactness rewrite
 landed. It looked bad.</p>
-<p><img alt="CPU/GPU parity and the OpenCV border seam" src="../images/gsoc2026-gpu/parity.png" title="CPU/GPU parity and the OpenCV border seam"></p>
+<p><img alt="CPU/GPU parity and the OpenCV border seam" src="../images/gsoc2026-gpu/parity.png" title="CPU/GPU parity and the OpenCV border seam" width="2584" height="1064" loading="lazy"></p>
 <p>It wasn't a regression and it wasn't new. The middle panel is what <code>--fmad=false</code>
 bought: same call on CPU and GPU, and not one of 262,144 pixels differs. The
 right panel is where the 0.82 lives. Our kernel clamps the <code>+1</code> tap at the image
@@ -1649,11 +1691,11 @@ feature flag.</p>
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../slam/">kornia-slam</a>
@@ -1662,31 +1704,32 @@ feature flag.</p>
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../playground/">Experiment</a>
                 <a href="../../robot/">Robot simulator</a>
                 <a href="../../blog/">Blog</a>
                 <a href="../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -1695,10 +1738,10 @@ feature flag.</p>
         </div>
     </footer>
 
-    <script src="../../site.js?v=20260905"></script>
-    <script src="../../script.js?v=20260903"></script>
-    <script src="../blog.js?v=20261230"></script>
-    <script src="../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="../../site.js?v=20260905"></script>
+    <script defer src="../../script.js?v=20260903"></script>
+    <script defer src="../blog.js?v=20261230"></script>
+    <script defer src="../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../auth.js?v=20260976"></script>
 </body>
 </html>

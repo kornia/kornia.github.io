@@ -4,47 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RT-DETR r18 object detection - Kornia Playground</title>
-    <meta name="description" content="Try kornia's RT-DETR r18 object detection live in your browser: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores. Download the ONNX graph or copy the Python or Rust code.">
+    <meta name="description" content="Try RT-DETR r18 object detection in your browser: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores. Download ONNX or…">
+    <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
+    <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
     <link rel="canonical" href="https://www.kornia.org/playground/models/object-detection-rtdetr/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/models/object-detection-rtdetr/">
     <meta property="og:title" content="RT-DETR r18 object detection - Kornia Playground">
-    <meta property="og:description" content="Try kornia's RT-DETR r18 object detection live in your browser: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Try RT-DETR r18 object detection in your browser: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="RT-DETR r18 object detection - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia's RT-DETR r18 object detection live in your browser: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:description" content="Try RT-DETR r18 object detection in your browser: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
-            {"@type": "ListItem", "position": 3, "name": "RT-DETR r18 object detection", "item": "https://www.kornia.org/playground/models/object-detection-rtdetr/"}
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
         },
         {
-          "@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication",
-          "name": "kornia.contrib.object_detection.RTDETRDetectorBuilder",
-          "alternateName": "RT-DETR r18 object detection",
-          "description": "Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.",
-          "url": "https://www.kornia.org/playground/models/object-detection-rtdetr/",
-          "codeRepository": "https://github.com/kornia/kornia",
-          "programmingLanguage": "Python",
-          "runtimePlatform": "PyTorch",
-          "license": "https://www.apache.org/licenses/LICENSE-2.0",
-          "isPartOf": {"@type": "SoftwareApplication", "name": "Kornia", "url": "https://www.kornia.org/", "applicationCategory": "DeveloperApplication"}
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Playground",
+          "item": "https://www.kornia.org/playground/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RT-DETR r18 object detection",
+          "item": "https://www.kornia.org/playground/models/object-detection-rtdetr/"
         }
       ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "name": "kornia.contrib.object_detection.RTDETRDetectorBuilder",
+      "alternateName": "RT-DETR r18 object detection",
+      "description": "Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.",
+      "url": "https://www.kornia.org/playground/models/object-detection-rtdetr/",
+      "codeRepository": "https://github.com/kornia/kornia",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "PyTorch",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/",
+        "applicationCategory": "DeveloperApplication"
+      }
     }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -130,7 +164,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -184,7 +218,6 @@
     </header>
 
     <main class="pg-shell">
-        <noscript><section class="pg-static"><h1>RT-DETR r18 object detection</h1><p><code>kornia.contrib.object_detection.RTDETRDetectorBuilder</code>: Real-time transformer detector trained on COCO: 80 object classes with boxes and scores. This page runs the operator in your browser with onnxruntime-web, which needs JavaScript. The <a href="https://kornia.readthedocs.io/en/latest/models.html#rtdetrdetectorbuilder">API reference</a> documents the call.</p></section></noscript>
         <aside class="pg-side" id="pg-side" aria-label="Operators">
             <div class="pg-side-head">
                 <div class="pg-mode" id="pg-mode" role="tablist" aria-label="Section">
@@ -206,7 +239,33 @@
         </aside>
 
         <section class="pg-detail" id="pg-ops">
-            <noscript><p class="pg-status pg-error">The playground needs JavaScript.</p></noscript>
+            <article class="pg-static">
+                <h1>RT-DETR r18 object detection</h1>
+                <p><code>kornia.contrib.object_detection.RTDETRDetectorBuilder</code> (Detection) &mdash; Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.</p>
+                <h2>Model details</h2>
+                <ul>
+                    <li><strong>Architecture:</strong> 20 M parameters, ResNet-18 backbone</li>
+                    <li><strong>ONNX size:</strong> 80.8 MB</li>
+                    <li><strong>License:</strong> Apache-2.0</li>
+                    <li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2304.08069">DETRs Beat YOLOs on Real-time Object Detection</a></li>
+                </ul>
+                <p>Resizes to 480x480 inside the graph, so any input size works; boxes come back in those coordinates.</p>
+                <h2>Usage</h2>
+                <h3>PyTorch</h3>
+                <pre><code>from kornia.contrib.object_detection import RTDETRDetectorBuilder
+
+detector = RTDETRDetectorBuilder.build(&quot;rtdetr_r18vd&quot;, image_size=480)
+detections = detector(x)[0]        # (N, 6): class_id, score, x, y, w, h; x in [0, 1]</code></pre>
+                <h3>ONNX from the hub</h3>
+                <pre><code>from kornia.onnx import ONNXSequential
+
+# the same graph this page runs, downloaded from huggingface.co/kornia/ONNX_models
+model = ONNXSequential(&quot;hf://models/kornia.models.detection.rtdetr_r18vd_480x480&quot;)
+out = model(x.numpy())[0]          # (1, 300, 6): class_id, score, x, y, w, h</code></pre>
+                <h2>Resources</h2>
+                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/models.html#rtdetrdetectorbuilder">Kornia API reference</a> &middot; <a href="https://huggingface.co/kornia/ONNX_models/resolve/main/models/kornia.models.detection.rtdetr_r18vd_480x480.onnx">Download ONNX model</a> &middot; <a href="https://github.com/lyuwenyu/RT-DETR">Upstream repository</a></p>
+                <noscript><p class="pg-status pg-error">Interactive browser inference requires JavaScript.</p></noscript>
+            </article>
         </section>
 
     </main>
@@ -214,11 +273,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../../slam/">kornia-slam</a>
@@ -227,31 +286,32 @@
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../../playground/">Experiment</a>
                 <a href="../../../robot/">Robot simulator</a>
                 <a href="../../../blog/">Blog</a>
                 <a href="../../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -260,14 +320,14 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
-    <script src="../../../cache.js?v=20260966"></script>
-    <script src="../../models.js?v=20260966"></script>
-    <script src="../../playground.js?v=20260995"></script>
-    <script src="../../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
+    <script defer src="../../../cache.js?v=20260966"></script>
+    <script defer src="../../models.js?v=20260966"></script>
+    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>
 </html>

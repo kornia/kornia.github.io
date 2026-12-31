@@ -9,13 +9,53 @@
     <link rel="canonical" href="https://www.kornia.org/projects/">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" href="../assets/kornia-logo-mini.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/kornia-logo.png">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
+    <meta property="og:url" content="https://www.kornia.org/projects/">
     <meta property="og:title" content="Projects - Kornia">
     <meta property="og:description" content="The Kornia projects: the differentiable vision library for PyTorch and the Rust stack for devices, with documentation and source links.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
 
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@kornia_foss">
+    <meta name="twitter:title" content="Projects - Kornia">
+    <meta name="twitter:description" content="The Kornia projects: the differentiable vision library for PyTorch and the Rust stack for devices, with documentation and source links.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
+            {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.kornia.org/projects/"}
+          ]
+        },
+        {
+          "@type": "CollectionPage",
+          "name": "Kornia Projects",
+          "description": "The Kornia projects: the differentiable vision library for PyTorch and the Rust stack for devices, with documentation and source links.",
+          "url": "https://www.kornia.org/projects/",
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              {"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareSourceCode", "name": "kornia", "description": "Differentiable computer vision for PyTorch.", "codeRepository": "https://github.com/kornia/kornia", "programmingLanguage": "Python"}},
+              {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareSourceCode", "name": "kornia-rs", "description": "Rust libraries for image processing, calibration, I/O and 3D geometry.", "codeRepository": "https://github.com/kornia/kornia-rs", "programmingLanguage": "Rust"}},
+              {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareSourceCode", "name": "kornia-slam", "description": "Visual and visual-inertial SLAM and odometry in Rust.", "codeRepository": "https://github.com/kornia/kornia-slam", "url": "https://www.kornia.org/slam/", "programmingLanguage": "Rust"}},
+              {"@type": "ListItem", "position": 4, "item": {"@type": "SoftwareSourceCode", "name": "vision-rt", "description": "Run detection models with TensorRT on Jetson Orin.", "codeRepository": "https://github.com/kornia/vision-rt", "programmingLanguage": "Rust"}},
+              {"@type": "ListItem", "position": 5, "item": {"@type": "SoftwareSourceCode", "name": "sensor-rt", "description": "Stream camera frames and IMU measurements to perception pipelines.", "codeRepository": "https://github.com/kornia/sensor-rt", "programmingLanguage": "Rust"}},
+              {"@type": "ListItem", "position": 6, "item": {"@type": "SoftwareSourceCode", "name": "bubbaloop", "description": "Connect sensors, vision models and agents on Jetson, Raspberry Pi or Linux.", "codeRepository": "https://github.com/kornia/bubbaloop", "url": "https://www.kornia.org/bubbaloop/", "programmingLanguage": "Rust"}}
+            ]
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
@@ -84,8 +124,8 @@
         <a href="https://www.kornia.org/tutorials/">Tutorials</a>
         <a href="../playground/pipelines/">Pipeline builder</a>
         <a href="../community/">Community</a>
-        <a href="../hub/">Hub</a>
         <a href="../dashboard/">Dashboard</a>
+        <a href="../llms.txt">llms.txt</a>
         <a href="../feed.xml">News RSS</a>
         <a href="../blog/feed.xml">Blog RSS</a>
       </div>

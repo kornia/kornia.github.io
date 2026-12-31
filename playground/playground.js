@@ -1320,6 +1320,7 @@
 
   function buildSidebar(registry, select) {
     const container = document.getElementById("pg-catalog");
+    container.innerHTML = "";
     const rows = [];
     registry.packages.forEach(function (pkg) {
       const rank = { live: 0, frames: 0, unsupported: 1 };

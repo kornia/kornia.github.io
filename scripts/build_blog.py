@@ -14,6 +14,7 @@ import html
 import json
 import math
 import re
+import struct
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -90,7 +91,57 @@ class Post:
     def og_image(self) -> str:
         if self.image:
             return f"{SITE}/blog/images/{self.image}"
-        return f"{SITE}/assets/kornia-logo.png"
+        return f"{SITE}/assets/og-default.png"
+
+    @property
+    def og_image_alt(self) -> str:
+        if self.image:
+            return f"{self.title} — Kornia Blog"
+        return "Kornia — Open-source computer vision and robotics in PyTorch and Rust"
+
+    @property
+    def og_image_path(self) -> Path:
+        if self.image:
+            return IMAGES_DIR / self.image
+        return ROOT / "assets/og-default.png"
+
+    @property
+    def md_url(self) -> str:
+        return f"{SITE}/blog/{self.slug}/index.md"
+
+    @property
+    def word_count(self) -> int:
+        return len(re.findall(r"\b\w+\b", self.body_md))
+
+
+def image_dimensions(path: Path) -> tuple[int, int] | None:
+    """Read PNG/JPEG/GIF pixel dimensions using only the standard library."""
+    if not path.exists():
+        return None
+    try:
+        data = path.read_bytes()
+    except OSError:
+        return None
+    if len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", data[16:24])
+        return w, h
+    if len(data) >= 10 and data[:6] in (b"GIF87a", b"GIF89a"):
+        w, h = struct.unpack("<HH", data[6:10])
+        return w, h
+    if len(data) >= 11 and data[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(data) - 9:
+            if data[i] != 0xFF:
+                break
+            marker = data[i + 1]
+            if marker in (0xC0, 0xC1, 0xC2):
+                h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                return w, h
+            length = struct.unpack(">H", data[i + 2 : i + 4])[0]
+            if length < 2:
+                break
+            i += 2 + length
+    return None
 
 
 def parse_frontmatter(text: str, path: Path) -> tuple[dict[str, str | list[str]], str]:
@@ -140,6 +191,32 @@ def render_markdown(md_text: str, include_toc: bool = False) -> tuple[str, str]:
         return tag[:-1] + ' target="_blank" rel="noopener">'
 
     rendered = re.sub(r'<a\s+href="https?://[^"]+"[^>]*>', _external_link, rendered)
+
+    # Add intrinsic width/height and lazy loading to local blog images to reduce CLS.
+    def _decorate_img(match: re.Match[str]) -> str:
+        tag = match.group(0)
+        if "width=" in tag and "height=" in tag:
+            return tag
+        m_src = re.search(r'src="([^"]+)"', tag)
+        if not m_src:
+            return tag
+        src = m_src.group(1)
+        if src.startswith(("http://", "https://", "data:")):
+            return tag
+        local = (BLOG_DIR / src.removeprefix("../").removeprefix("./")).resolve()
+        dims = image_dimensions(local)
+        extra = ""
+        if dims:
+            extra += f' width="{dims[0]}" height="{dims[1]}"'
+        if "loading=" not in tag:
+            extra += ' loading="lazy"'
+        if not extra:
+            return tag
+        if tag.endswith("/>"):
+            return tag[:-2].rstrip() + extra + " />"
+        return tag[:-1] + extra + ">"
+
+    rendered = re.sub(r"<img\b[^>]*>", _decorate_img, rendered)
     toc_html = ""
     if include_toc and getattr(md, "toc_tokens", None):
         toc_html = md.toc
@@ -213,6 +290,8 @@ def render_page(
     canonical: str,
     og_type: str,
     og_image: str,
+    og_image_alt: str,
+    og_image_dims: tuple[int, int] | None,
     extra_head: str,
     main_html: str,
     json_ld: dict,
@@ -220,21 +299,27 @@ def render_page(
     esc = html.escape
     if og_type == "website":
         styles = f'    <link rel="stylesheet" href="{prefix}vision.css?v=20261229">'
-        scripts = f'    <script src="{blog_prefix}blog.js?v={BLOG_VER}"></script>'
+        scripts = f'    <script defer src="{blog_prefix}blog.js?v={BLOG_VER}"></script>'
         header = sync_header.compact_header(prefix, "blog")
         footer = sync_header.compact_footer(prefix)
         theme_version = "20261229"
     else:
         styles = f'''    <link rel="stylesheet" href="{prefix}styles.css?v={STYLES_VER}">
     <link rel="stylesheet" href="{blog_prefix}blog.css?v={BLOG_VER}">'''
-        scripts = f'''    <script src="{prefix}site.js?v={SITE_JS_VER}"></script>
-    <script src="{prefix}script.js?v={SCRIPT_JS_VER}"></script>
-    <script src="{blog_prefix}blog.js?v={BLOG_VER}"></script>
-    <script src="{prefix}dashboard/firebase-config.js?v={FIREBASE_VER}"></script>
+        scripts = f'''    <script defer src="{prefix}site.js?v={SITE_JS_VER}"></script>
+    <script defer src="{prefix}script.js?v={SCRIPT_JS_VER}"></script>
+    <script defer src="{blog_prefix}blog.js?v={BLOG_VER}"></script>
+    <script defer src="{prefix}dashboard/firebase-config.js?v={FIREBASE_VER}"></script>
     <script type="module" src="{prefix}auth.js?v={AUTH_JS_VER}"></script>'''
         header = sync_header.header(prefix)
         footer = sync_header.footer(prefix)
         theme_version = THEME_VER
+    dim_meta = ""
+    if og_image_dims:
+        dim_meta = (
+            f'\n    <meta property="og:image:width" content="{og_image_dims[0]}">'
+            f'\n    <meta property="og:image:height" content="{og_image_dims[1]}">'
+        )
     ld_json = json.dumps(json_ld, ensure_ascii=False, indent=2)
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -255,7 +340,8 @@ def render_page(
     <meta property="og:url" content="{esc(canonical)}">
     <meta property="og:title" content="{esc(title)}">
     <meta property="og:description" content="{esc(description)}">
-    <meta property="og:image" content="{esc(og_image)}">
+    <meta property="og:image" content="{esc(og_image)}">{dim_meta}
+    <meta property="og:image:alt" content="{esc(og_image_alt)}">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
@@ -324,10 +410,12 @@ def render_index(posts: list[Post], archived_count: int = 0) -> str:
         prefix="../",
         blog_prefix="",
         title="Blog - Kornia",
-        description=blog_subtitle,
+        description="Engineering notes, benchmarks, GSoC reports, and computer vision stories from the Kornia open-source community.",
         canonical=f"{SITE}/blog/",
         og_type="website",
-        og_image=f"{SITE}/assets/kornia-logo.png",
+        og_image=f"{SITE}/assets/og-default.png",
+        og_image_alt="Kornia — Open-source computer vision and robotics in PyTorch and Rust",
+        og_image_dims=(1200, 630),
         extra_head="",
         main_html=main_html,
         json_ld=json_ld,
@@ -412,18 +500,55 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
         </section>
     </main>'''
 
-    extra_head = f'    <meta property="article:published_time" content="{post.date_iso}">\n'
-    author_type = "Organization" if "kornia" in post.author.lower() else "Person"
-    json_ld = {
-        "@context": "https://schema.org",
+    extra_lines = [
+        f'    <link rel="alternate" type="text/markdown" title="{esc(post.title)} (Markdown)" href="{esc(post.md_url)}">',
+        f'    <meta property="article:published_time" content="{post.date_iso}">',
+    ]
+    for cat in post.categories:
+        extra_lines.append(f'    <meta property="article:tag" content="{esc(cat)}">')
+    extra_head = "\n".join(extra_lines) + "\n"
+
+    if "kornia" in post.author.lower():
+        author_ld: dict | list[dict] = {"@type": "Organization", "name": post.author, "url": f"{SITE}/"}
+    else:
+        names = [n.strip() for n in post.author.split(",") if n.strip()]
+        if len(names) > 1:
+            author_ld = [{"@type": "Person", "name": n} for n in names]
+        else:
+            author_ld = {"@type": "Person", "name": names[0] if names else post.author}
+
+    posting_ld: dict = {
         "@type": "BlogPosting",
         "headline": post.title,
         "description": post.description,
         "datePublished": post.date_iso,
-        "author": {"@type": author_type, "name": post.author},
-        "publisher": {"@type": "Organization", "name": "Kornia", "url": f"{SITE}/"},
+        "wordCount": post.word_count,
+        "author": author_ld,
+        "publisher": {
+            "@type": "Organization",
+            "name": "Kornia",
+            "url": f"{SITE}/",
+            "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/kornia-logo.png"},
+        },
         "image": post.og_image,
         "mainEntityOfPage": {"@type": "WebPage", "@id": post.url},
+    }
+    if post.categories:
+        posting_ld["keywords"] = post.categories
+
+    json_ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Kornia", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "Blog", "item": f"{SITE}/blog/"},
+                    {"@type": "ListItem", "position": 3, "name": post.title, "item": post.url},
+                ],
+            },
+            posting_ld,
+        ],
     }
 
     return render_page(
@@ -434,10 +559,31 @@ def render_post(post: Post, newer: Post | None, older: Post | None) -> str:
         canonical=post.url,
         og_type="article",
         og_image=post.og_image,
+        og_image_alt=post.og_image_alt,
+        og_image_dims=image_dimensions(post.og_image_path),
         extra_head=extra_head,
         main_html=main_html,
         json_ld=json_ld,
     )
+
+
+def render_markdown_mirror(post: Post) -> str:
+    header_lines = [
+        f"# {post.title}",
+        "",
+        f"> {post.description}" if post.description else "",
+        f"- **Author:** {post.author}",
+        f"- **Published:** {post.date_iso}",
+        f"- **Canonical URL:** {post.url}",
+    ]
+    if post.categories:
+        header_lines.append(f"- **Categories:** {', '.join(post.categories)}")
+    if post.archived:
+        header_lines.append(f"- **Status:** Historical archive ({post.date.year})")
+    header = "\n".join(line for line in header_lines if line != "" or True)
+    # Remove blank quote line when description is empty
+    header = re.sub(r"\n{3,}", "\n\n", header).strip()
+    return f"{header}\n\n---\n\n{post.body_md.lstrip()}"
 
 
 def render_feed(posts: list[Post]) -> str:
@@ -487,11 +633,13 @@ def main() -> int:
         out_dir = BLOG_DIR / post.slug
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(render_post(post, newer, older), encoding="utf-8")
+        (out_dir / "index.md").write_text(render_markdown_mirror(post), encoding="utf-8")
 
     for post in archived_posts:
         out_dir = BLOG_DIR / post.slug
         out_dir.mkdir(parents=True, exist_ok=True)
         (out_dir / "index.html").write_text(render_post(post, None, None), encoding="utf-8")
+        (out_dir / "index.md").write_text(render_markdown_mirror(post), encoding="utf-8")
 
     (BLOG_DIR / "feed.xml").write_text(render_feed(active_posts), encoding="utf-8")
     print(

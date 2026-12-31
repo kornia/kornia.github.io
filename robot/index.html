@@ -4,21 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Robot simulator - Kornia</title>
-    <meta name="description" content="Simulated robots in your browser with MuJoCo in WebAssembly: a car, an arm and a humanoid, each with a camera whose frames run through kornia operators next to the true depth.">
+    <meta name="description" content="Simulated robots in your browser with MuJoCo in WebAssembly: car, arm, and humanoid cameras running Kornia operators beside ground-truth depth.">
+    <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
+    <link rel="apple-touch-icon" href="../assets/kornia-logo.png">
     <link rel="canonical" href="https://www.kornia.org/robot/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/robot/">
     <meta property="og:title" content="Robot simulator - Kornia">
-    <meta property="og:description" content="Simulated robots in your browser with MuJoCo in WebAssembly: a car, an arm and a humanoid, each with a camera whose frames run through kornia operators next to the true depth.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Simulated robots in your browser with MuJoCo in WebAssembly: car, arm, and humanoid cameras running Kornia operators beside ground-truth depth.">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Robot simulator - Kornia">
-    <meta name="twitter:description" content="Simulated robots in your browser with MuJoCo in WebAssembly: a car, an arm and a humanoid, each with a camera whose frames run through kornia operators next to the true depth.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:description" content="Simulated robots in your browser with MuJoCo in WebAssembly: car, arm, and humanoid cameras running Kornia operators beside ground-truth depth.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
+            {"@type": "ListItem", "position": 2, "name": "Robot simulator", "item": "https://www.kornia.org/robot/"}
+          ]
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Kornia Robot Simulator",
+          "description": "Simulated robots in your browser with MuJoCo in WebAssembly: car, arm, and humanoid cameras running Kornia operators beside ground-truth depth.",
+          "url": "https://www.kornia.org/robot/",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Web",
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+        }
+      ]
+    }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -109,7 +136,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -173,6 +200,7 @@
                     <h1 id="rb-title">Robot simulator</h1>
                 </div>
                 <p class="pg-summary" id="rb-summary">A simulated robot with a camera. Its frames run through a kornia operator, or one of your saved pipelines, on every frame, next to the simulator's true depth. A pipeline output labelled <em>target</em> is what the autopilot follows.</p>
+                <noscript><p class="pg-status pg-error">The MuJoCo WebAssembly robot simulator requires JavaScript and WebGL. Explore <a href="../playground/">Kornia vision operators</a> or <a href="../slam/">kornia-slam</a> instead.</p></noscript>
 
                 <section class="rb-sim" id="simulator">
                     <div class="pg-bar rb-bar">
@@ -210,11 +238,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../slam/">kornia-slam</a>
@@ -223,31 +251,32 @@
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../playground/">Experiment</a>
                 <a href="../robot/">Robot simulator</a>
                 <a href="../blog/">Blog</a>
                 <a href="../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>

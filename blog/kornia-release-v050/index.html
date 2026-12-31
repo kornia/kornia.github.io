@@ -18,13 +18,18 @@
     <meta property="og:title" content="Kornia v0.5.0 release - Kornia Blog">
     <meta property="og:description" content="Morphological operators, Deep descriptors, Video Augmentations and more.">
     <meta property="og:image" content="https://www.kornia.org/blog/images/kornia_logo.png">
+    <meta property="og:image:width" content="647">
+    <meta property="og:image:height" content="273">
+    <meta property="og:image:alt" content="Kornia v0.5.0 release — Kornia Blog">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Kornia v0.5.0 release - Kornia Blog">
     <meta name="twitter:description" content="Morphological operators, Deep descriptors, Video Augmentations and more.">
     <meta name="twitter:image" content="https://www.kornia.org/blog/images/kornia_logo.png">
+    <link rel="alternate" type="text/markdown" title="Kornia v0.5.0 release (Markdown)" href="https://www.kornia.org/blog/kornia-release-v050/index.md">
     <meta property="article:published_time" content="2021-03-17">
+    <meta property="article:tag" content="release">
 
     <link rel="stylesheet" href="../../styles.css?v=20260992">
     <link rel="stylesheet" href="../blog.css?v=20261230">
@@ -37,24 +42,60 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Kornia v0.5.0 release",
-  "description": "Morphological operators, Deep descriptors, Video Augmentations and more.",
-  "datePublished": "2021-03-17",
-  "author": {
-    "@type": "Organization",
-    "name": "The Kornia team"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Kornia",
-    "url": "https://www.kornia.org/"
-  },
-  "image": "https://www.kornia.org/blog/images/kornia_logo.png",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.kornia.org/blog/kornia-release-v050/"
-  }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.kornia.org/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kornia v0.5.0 release",
+          "item": "https://www.kornia.org/blog/kornia-release-v050/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Kornia v0.5.0 release",
+      "description": "Morphological operators, Deep descriptors, Video Augmentations and more.",
+      "datePublished": "2021-03-17",
+      "wordCount": 807,
+      "author": {
+        "@type": "Organization",
+        "name": "The Kornia team",
+        "url": "https://www.kornia.org/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kornia.org/assets/kornia-logo.png"
+        }
+      },
+      "image": "https://www.kornia.org/blog/images/kornia_logo.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kornia.org/blog/kornia-release-v050/"
+      },
+      "keywords": [
+        "release"
+      ]
+    }
+  ]
 }
     </script>
     <script src="../../theme.js?v=20260990"></script>
@@ -135,7 +176,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -219,14 +260,14 @@
 dilated_image = morph.dilation(tensor, kernel)  # Dilation
 plot_morph_image(dilated_image)  # Plot
 </code></pre>
-<p><img alt="Morphological operators applied to cat images" src="../images/morphology_cats.png"></p>
+<p><img alt="Morphological operators applied to cat images" src="../images/morphology_cats.png" width="1130" height="375" loading="lazy"></p>
 <p>See a full tutorial here:
 <a href="https://github.com/kornia/tutorials/blob/dcb00af6dea5ce932bdf606fb4638e57ba561877/nbs/morphology_101.ipynb" target="_blank" rel="noopener">https://github.com/kornia/tutorials/blob/dcb00af6dea5ce932bdf606fb4638e57ba561877/nbs/morphology_101.ipynb</a></p>
 <h2 id="sec-deep-descriptors">Deep Descriptors</h2>
 <p>We have added a set of local feature-related models: <code>MKDDescriptor</code> #841 implemented and ported to kornia by <a href="https://github.com/manyids2" target="_blank" rel="noopener">@manyids2</a>; also we ported <code>TFeat</code>, <code>AffNet</code>, <code>OriNet</code> from authors repos #846.</p>
 <p>Here is a <a href="https://github.com/kornia/kornia-examples/blob/master/MKD_TFeat_descriptors_in_kornia.ipynb" target="_blank" rel="noopener">notebook</a>, showing the usage and benefits of new features. We also show how to seamlessly integrate kornia and opencv code via new conversion library <a href="https://github.com/ducha-aiki/kornia_moons" target="_blank" rel="noopener"><code>kornia_moons</code></a>.</p>
 <p>Also: exposed <code>set_laf_orientation</code> function #869.</p>
-<p><img alt="Deep local descriptor matching visualization" src="../images/deep_matching.png"></p>
+<p><img alt="Deep local descriptor matching visualization" src="../images/deep_matching.png" width="823" height="693" loading="lazy"></p>
 <h2 id="sec-video-augmentations">Video Augmentations</h2>
 <p>We include a new operator to perform augmentations with videos <a href="https://kornia.readthedocs.io/en/latest/augmentation.container.html#video-data-augmentation" target="_blank" rel="noopener"><code>VideoSequential</code></a>. The module is based on <code>nn.Sequential</code> and has the ability to concatenate our existing <a href="https://kornia.readthedocs.io/en/latest/augmentation.html" target="_blank" rel="noopener"><code>kornia.augmentations</code></a> for multi-dimensional video tensors. Contributed by <a href="https://github.com/shijianjian" target="_blank" rel="noopener">@shijianjian</a>.</p>
 <pre><code class="language-python">import kornia
@@ -245,7 +286,7 @@ aug_list = VideoSequential(
 
 out = aug_list(input)
 </code></pre>
-<p><img alt="VideoSequential augmentations applied across video frames" src="../images/video_sequential.png"></p>
+<p><img alt="VideoSequential augmentations applied across video frames" src="../images/video_sequential.png" width="892" height="465" loading="lazy"></p>
 <p>See a full example in the following Colab:
 <a href="https://colab.research.google.com/drive/12dmHNkvEQrG-PHElbCXT9FgCr_aAGQSI?usp=sharing" target="_blank" rel="noopener">https://colab.research.google.com/drive/12dmHNkvEQrG-PHElbCXT9FgCr_aAGQSI?usp=sharing</a></p>
 <h2 id="sec-draw-functions">Draw functions</h2>
@@ -255,7 +296,7 @@ color = torch.tensor([255., 0., 0.])
 
 x_out = K.utils.draw_rectangle(x_rgb, rects, color)
 </code></pre>
-<p><img alt="Rectangles drawn on tensor images with kornia.utils.draw_rectangle" src="../images/draw_rectangle.png"></p>
+<p><img alt="Rectangles drawn on tensor images with kornia.utils.draw_rectangle" src="../images/draw_rectangle.png" width="326" height="184" loading="lazy"></p>
 <p>See full example here:
 <a href="https://colab.research.google.com/drive/1me_DxgMvsHIheLh-Pao7rmrsafKO5Lg3?usp=sharing" target="_blank" rel="noopener">https://colab.research.google.com/drive/1me_DxgMvsHIheLh-Pao7rmrsafKO5Lg3?usp=sharing</a></p>
 <h2 id="sec-more-user-contrib">More user contrib</h2>
@@ -306,11 +347,11 @@ This comes from the motivation to match the behavior of the warping functions wi
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../slam/">kornia-slam</a>
@@ -319,31 +360,32 @@ This comes from the motivation to match the behavior of the warping functions wi
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../playground/">Experiment</a>
                 <a href="../../robot/">Robot simulator</a>
                 <a href="../../blog/">Blog</a>
                 <a href="../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -352,10 +394,10 @@ This comes from the motivation to match the behavior of the warping functions wi
         </div>
     </footer>
 
-    <script src="../../site.js?v=20260905"></script>
-    <script src="../../script.js?v=20260903"></script>
-    <script src="../blog.js?v=20261230"></script>
-    <script src="../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="../../site.js?v=20260905"></script>
+    <script defer src="../../script.js?v=20260903"></script>
+    <script defer src="../blog.js?v=20261230"></script>
+    <script defer src="../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../auth.js?v=20260976"></script>
 </body>
 </html>

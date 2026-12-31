@@ -4,47 +4,81 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XFeat keypoints and matching - Kornia Playground</title>
-    <meta name="description" content="Try kornia's XFeat keypoints and matching live in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame. Download the ONNX graph or copy the Python or Rust code.">
+    <meta name="description" content="Try XFeat keypoints and matching in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.…">
+    <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
+    <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
     <link rel="canonical" href="https://www.kornia.org/playground/models/local-features-xfeat/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/models/local-features-xfeat/">
     <meta property="og:title" content="XFeat keypoints and matching - Kornia Playground">
-    <meta property="og:description" content="Try kornia's XFeat keypoints and matching live in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Try XFeat keypoints and matching in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="XFeat keypoints and matching - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia's XFeat keypoints and matching live in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:description" content="Try XFeat keypoints and matching in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
-            {"@type": "ListItem", "position": 3, "name": "XFeat keypoints and matching", "item": "https://www.kornia.org/playground/models/local-features-xfeat/"}
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
         },
         {
-          "@type": "SoftwareApplication", "applicationCategory": "DeveloperApplication",
-          "name": "kornia.feature.XFeat",
-          "alternateName": "XFeat keypoints and matching",
-          "description": "Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.",
-          "url": "https://www.kornia.org/playground/models/local-features-xfeat/",
-          "codeRepository": "https://github.com/kornia/kornia",
-          "programmingLanguage": "Python",
-          "runtimePlatform": "PyTorch",
-          "license": "https://www.apache.org/licenses/LICENSE-2.0",
-          "isPartOf": {"@type": "SoftwareApplication", "name": "Kornia", "url": "https://www.kornia.org/", "applicationCategory": "DeveloperApplication"}
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Playground",
+          "item": "https://www.kornia.org/playground/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "XFeat keypoints and matching",
+          "item": "https://www.kornia.org/playground/models/local-features-xfeat/"
         }
       ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "SoftwareSourceCode"
+      ],
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "name": "kornia.feature.XFeat",
+      "alternateName": "XFeat keypoints and matching",
+      "description": "Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.",
+      "url": "https://www.kornia.org/playground/models/local-features-xfeat/",
+      "codeRepository": "https://github.com/kornia/kornia",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "PyTorch",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/",
+        "applicationCategory": "DeveloperApplication"
+      }
     }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -130,7 +164,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -184,7 +218,6 @@
     </header>
 
     <main class="pg-shell">
-        <noscript><section class="pg-static"><h1>XFeat keypoints and matching</h1><p><code>kornia.feature.XFeat</code>: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame. This page runs the operator in your browser with onnxruntime-web, which needs JavaScript. The <a href="https://kornia.readthedocs.io/en/latest/feature.html#kornia.feature.XFeat">API reference</a> documents the call.</p></section></noscript>
         <aside class="pg-side" id="pg-side" aria-label="Operators">
             <div class="pg-side-head">
                 <div class="pg-mode" id="pg-mode" role="tablist" aria-label="Section">
@@ -206,7 +239,28 @@
         </aside>
 
         <section class="pg-detail" id="pg-ops">
-            <noscript><p class="pg-status pg-error">The playground needs JavaScript.</p></noscript>
+            <article class="pg-static">
+                <h1>XFeat keypoints and matching</h1>
+                <p><code>kornia.feature.XFeat</code> (Local features) &mdash; Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.</p>
+                <h2>Model details</h2>
+                <ul>
+                    <li><strong>Architecture:</strong> 660 k parameters</li>
+                    <li><strong>ONNX size:</strong> 2.79 MB</li>
+                    <li><strong>License:</strong> Apache-2.0</li>
+                    <li><strong>Paper:</strong> <a href="https://arxiv.org/abs/2404.19174">XFeat: Accelerated Features for Lightweight Image Matching (CVPR 2024)</a></li>
+                </ul>
+                <p>The network runs on the frame and on an affine-warped copy; NMS, scoring, descriptor sampling and mutual-nearest-neighbour matching run in JavaScript, checked against kornia at build time.</p>
+                <h2>Usage</h2>
+                <h3>PyTorch</h3>
+                <pre><code>from kornia.feature import XFeat
+
+xfeat = XFeat.from_pretrained(top_k=512)
+feats = xfeat.detectAndCompute(x)[0]                  # keypoints (N, 2), scores (N,), descriptors (N, 64)
+idx0, idx1 = xfeat.match(feats[&quot;descriptors&quot;], feats_other[&quot;descriptors&quot;], min_cossim=0.82)</code></pre>
+                <h2>Resources</h2>
+                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.html#kornia.feature.XFeat">Kornia API reference</a> &middot; <a href="https://huggingface.co/kornia/ONNX_models/resolve/main/models/kornia.feature.xfeat.XFeat_256x256.onnx">Download ONNX model</a> &middot; <a href="https://github.com/verlab/accelerated_features">Upstream repository</a></p>
+                <noscript><p class="pg-status pg-error">Interactive browser inference requires JavaScript.</p></noscript>
+            </article>
         </section>
 
     </main>
@@ -214,11 +268,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../../slam/">kornia-slam</a>
@@ -227,31 +281,32 @@
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../../playground/">Experiment</a>
                 <a href="../../../robot/">Robot simulator</a>
                 <a href="../../../blog/">Blog</a>
                 <a href="../../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -260,14 +315,14 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
-    <script src="../../../cache.js?v=20260966"></script>
-    <script src="../../models.js?v=20260966"></script>
-    <script src="../../playground.js?v=20260995"></script>
-    <script src="../../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
+    <script defer src="../../../cache.js?v=20260966"></script>
+    <script defer src="../../models.js?v=20260966"></script>
+    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>
 </html>

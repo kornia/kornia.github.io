@@ -161,18 +161,24 @@ def check_page(path: Path) -> None:
 
     # --- head essentials ---------------------------------------------------
     html = path.read_text(encoding="utf-8")
-    if path.name == "index.html":
+    is_noindex = bool(re.search(r'<meta\s+name="robots"[^>]*noindex', html, re.I))
+    if path.name == "index.html" and not is_noindex:
         required = {
             "meta description": r'<meta\s+name="description"',
             "canonical": r'<link\s+rel="canonical"',
+            "og:url": r'property="og:url"',
             "og:title": r'property="og:title"',
             "og:image": r'property="og:image"',
+            "og:image:alt": r'property="og:image:alt"',
             "twitter:card": r'name="twitter:card"',
-            "favicon": r'<link\s+rel="icon"',
+            "favicon": r'<link\s+[^>]*rel="icon"',
         }
         for label, pattern in required.items():
             if not re.search(pattern, html, re.I):
                 error(f"{rel}: missing {label}")
+        m_canon = re.search(r'<link\s+rel="canonical"\s+href="([^"]+)"', html, re.I)
+        if m_canon and not m_canon.group(1).startswith("https://www.kornia.org/"):
+            error(f"{rel}: canonical {m_canon.group(1)!r} must use https://www.kornia.org/")
 
     # --- JSON-LD validity --------------------------------------------------
     for block in re.findall(
@@ -277,19 +283,49 @@ def check_stat_contract(page: Path, attrs: dict[str, str], stats: dict) -> None:
         error(f"{page}: cannot resolve data-stat={kind!r} for {key!r} in stats.json")
 
 
+def check_discovery_files(public_pages: list[Path]) -> None:
+    llms = ROOT / "llms.txt"
+    if not llms.exists() or not llms.read_text(encoding="utf-8").strip():
+        error("llms.txt: missing or empty")
+
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.exists():
+        error("sitemap.xml: missing")
+        return
+    locs = set(re.findall(r"<loc>([^<]+)</loc>", sitemap.read_text(encoding="utf-8")))
+    expected = set()
+    for page in public_pages:
+        rel = page.relative_to(ROOT).as_posix()
+        u = "" if rel == "index.html" else (rel[: -len("index.html")] if rel.endswith("/index.html") else rel)
+        expected.add(f"https://www.kornia.org/{u}")
+    missing = sorted(expected - locs)
+    extra = sorted(locs - expected)
+    if missing:
+        error(f"sitemap.xml: missing {len(missing)} public page(s), e.g. {missing[:3]}")
+    if extra:
+        error(f"sitemap.xml: contains {len(extra)} stale URL(s), e.g. {extra[:3]}")
+
+
 def main() -> int:
-    pages = sorted(ROOT.glob("*.html"))
-    if not pages:
+    all_pages = sorted(set(ROOT.glob("*.html")) | set(ROOT.glob("**/index.html")))
+    all_pages = [
+        p for p in all_pages
+        if not any(part.startswith(".") or part in ("node_modules", "vendor", "scripts") for part in p.relative_to(ROOT).parts)
+    ]
+    if not all_pages:
         error("no .html files found at the repository root")
 
-    # Include the public entry pages and every blog article.
-    extra = [ROOT / section / "index.html" for section in ("news", "blog", "projects")]
-    extra.extend(sorted(ROOT.glob("blog/*/index.html")))
-    pages = sorted(set(pages) | {p for p in extra if p.exists()})
-
-    for page in pages:
+    public_pages: list[Path] = []
+    for page in all_pages:
+        head = page.read_text(encoding="utf-8", errors="ignore")[:6000]
+        if re.search(r'<meta\s+name="robots"[^>]*noindex', head, re.I):
+            if page.name == "404.html":
+                check_page(page)
+            continue
+        public_pages.append(page)
         check_page(page)
 
+    check_discovery_files(public_pages)
     check_json("news.json", validate_news)
     check_json("stats.json", validate_stats)
 
@@ -299,7 +335,7 @@ def main() -> int:
         print(f"error: {e}")
 
     print(
-        f"\nchecked {len(pages)} page(s): "
+        f"\nchecked {len(public_pages)} public page(s): "
         f"{len(errors)} error(s), {len(warnings)} warning(s)"
     )
     return 1 if errors else 0

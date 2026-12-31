@@ -4,21 +4,68 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pipelines - Kornia Playground</title>
-    <meta name="description" content="Chain Kornia operators in your browser, run the chain on sample images, then download it as a single ONNX graph or copy the PyTorch code.">
+    <meta name="description" content="Chain Kornia vision operators and models in your browser, test on images or video clips, and export as one ONNX graph or PyTorch code.">
+    <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
-    <link rel="canonical" href="https://kornia.org/playground/pipelines/">
+    <link rel="apple-touch-icon" href="../../assets/kornia-logo.png">
+    <link rel="canonical" href="https://www.kornia.org/playground/pipelines/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/pipelines/">
     <meta property="og:title" content="Pipelines - Kornia Playground">
-    <meta property="og:description" content="Chain Kornia operators in your browser, run the chain on sample images, then download it as a single ONNX graph or copy the PyTorch code.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Chain Kornia vision operators and models in your browser, test on images or video clips, and export as one ONNX graph or PyTorch code.">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Pipelines - Kornia Playground">
-    <meta name="twitter:description" content="Chain Kornia operators in your browser, run the chain on sample images, then download it as a single ONNX graph or copy the PyTorch code.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:description" content="Chain Kornia vision operators and models in your browser, test on images or video clips, and export as one ONNX graph or PyTorch code.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Playground",
+          "item": "https://www.kornia.org/playground/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Pipelines",
+          "item": "https://www.kornia.org/playground/pipelines/"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Kornia Pipeline Builder",
+      "description": "Chain Kornia vision operators and models in your browser, test on images or video clips, and export as one ONNX graph or PyTorch code.",
+      "url": "https://www.kornia.org/playground/pipelines/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -103,7 +150,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -179,7 +226,25 @@
         </aside>
 
         <section class="pg-detail" id="pg-ops">
-            <noscript><p class="pg-status pg-error">The pipeline builder needs JavaScript.</p></noscript>
+            <article class="pg-static">
+                <h1>Kornia Pipeline Builder</h1>
+                <p>Chain Kornia image operators and pretrained neural vision models into a single graph, test the pipeline live on sample images or video clips in your browser, and export the composed pipeline as one ONNX file or copy equivalent PyTorch code.</p>
+                <h2>Supported models</h2>
+                <ul>
+                    <li><a href="../models/object-detection-rtdetr/">RT-DETR r18 object detection</a> (Detection)</li>
+                    <li><a href="../models/depth-estimation-depth-anything-v2/">Depth Anything V2 small</a> (Depth)</li>
+                    <li><a href="../models/face-detection-yunet/">YuNet face detection</a> (Detection)</li>
+                    <li><a href="../models/local-features-xfeat/">XFeat keypoints and matching</a> (Local features)</li>
+                    <li><a href="../models/local-features-keynet-hardnet/">KeyNet + HardNet</a> (Local features)</li>
+                    <li><a href="../models/classification-tinyvit/">TinyViT-5M classification</a> (Classification)</li>
+                    <li><a href="../models/super-resolution-espcn/">Super-resolution x3 (ESPCN)</a> (Enhancement)</li>
+                    <li><a href="../models/edges-dexined/">DexiNed edge detection</a> (Edges)</li>
+                    <li><a href="../models/local-features-loftr/">LoFTR dense matching</a> (Local features)</li>
+                </ul>
+                <h2>Related tools</h2>
+                <p><a href="../">Vision operators playground</a> &middot; <a href="../../robot/">MuJoCo robot simulator</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/onnx.html">Kornia ONNX docs</a></p>
+                <noscript><p class="pg-status pg-error">The interactive pipeline editor requires JavaScript.</p></noscript>
+            </article>
         </section>
 
     </main>
@@ -187,11 +252,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../slam/">kornia-slam</a>
@@ -200,31 +265,32 @@
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../playground/">Experiment</a>
                 <a href="../../robot/">Robot simulator</a>
                 <a href="../../blog/">Blog</a>
                 <a href="../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -233,16 +299,16 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/protobufjs/8.7.2/protobuf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/json.min.js"></script>
-    <script src="../../cache.js?v=20260966"></script>
-    <script src="../pipeline.js?v=20260998"></script>
-    <script src="../models.js?v=20260966"></script>
-    <script src="../playground.js?v=20260995"></script>
-    <script src="../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/protobufjs/8.7.2/protobuf.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/json.min.js"></script>
+    <script defer src="../../cache.js?v=20260966"></script>
+    <script defer src="../pipeline.js?v=20260998"></script>
+    <script defer src="../models.js?v=20260966"></script>
+    <script defer src="../playground.js?v=20260995"></script>
+    <script defer src="../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../auth.js?v=20260976"></script>
 </body>
 </html>
