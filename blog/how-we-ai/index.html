@@ -195,7 +195,7 @@
                 <div class="blog-meta">
                     <time datetime="2026-12-30">30 Dec 2026</time>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
-                    <span>13 min read</span>
+                    <span>15 min read</span>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
                     <span>Dmytro Mishkin, Edgar Riba</span>
                     <span class="blog-chip">ai</span><span class="blog-chip">agents</span>
@@ -213,6 +213,7 @@
 <li><a href="#sec-tl-dr-or-how-to-ai-for-open-source">tl;dr, or how to AI for open-source</a></li>
 <li><a href="#sec-why-do-open-source-library-in-the-era-of-agents-kornia-pytorch-answer">Why do open source library in the era of agents. Kornia-Pytorch answer</a></li>
 <li><a href="#sec-why-do-open-source-library-in-the-era-of-agents-kornia-rust-answer">Why do open source library in the era of agents. Kornia-Rust answer</a><ul>
+<li><a href="#sec-winter-the-first-wave">Winter: the first wave</a></li>
 <li><a href="#sec-january-the-police-phase">January: the police phase</a></li>
 <li><a href="#sec-september-look-at-your-own-house-first">September: look at your own house first</a></li>
 <li><a href="#sec-october-write-down-how-you-review">October: write down how you review</a></li>
@@ -222,6 +223,7 @@
 <li><a href="#sec-if-you-maintain-a-library-start-here">If you maintain a library, start here</a></li>
 </ul>
 </li>
+<li><a href="#sec-why-do-open-source-library-in-the-era-of-agents-kornia-slam-answer">Why do open source library in the era of agents. Kornia-SLAM answer</a></li>
 </ul>
 </div>
 
@@ -275,7 +277,18 @@ Funny enough, the number of downloads hit new record of 3M per month and growing
 <p>In January 2026 we got 53 pull requests in kornia-rs. In December we got 419, and 250 of them came from people outside the core team. The core team is three people.</p>
 <p><img alt="Pull requests opened per month in kornia-rs, from September 2025 to December 2026. Around 20 to 50 a month until summer, 110 in November and 419 in December." src="../images/how-we-ai/prs-per-month.png"></p>
 <p>So I (here Edgar) stopped asking "how do I review faster?" and started asking "what is the part only a maintainer can do?". My current answer: decide what we build, and say if the result is right. Writing the code, running the benches, fixing the lints - contributors can spend their tokens on that. I spend mine on review and validation.</p>
-<p>It took us a year to get there, and we got many things wrong. Here they are, so you don't have to repeat them.</p>
+<p>It took us more than a year to get there, and we got many things wrong. Here they are, so you don't have to repeat them.</p>
+<h3 id="sec-winter-the-first-wave">Winter: the first wave</h3>
+<p>The big numbers are from December 2026, but it started a year earlier. From September to November 2025, 16 outside people sent us 65 pull requests. From December to March it was 152 pull requests from 56 people, and more than half of them (80) were closed without merging.</p>
+<p>The behaviour changed more than the numbers:</p>
+<ul>
+<li><strong>"Assign me" became a sport.</strong> Issues turned into a queue of people asking for them. Some wrote openly that they were preparing for Google Summer of Code, and then getting the issue is already a goal.</li>
+<li><strong>Many people on the same issue.</strong> One feature request got three PRs from three people, and none was merged. The worst part: one of them had asked first and got our OK, and then waited almost three weeks for a review while the other two arrived. In the end the stale bot closed it.</li>
+<li><strong>Copy-pasted AI comments in the tickets.</strong> In November 2025 I was already asking a contributor to stop.</li>
+<li><strong>We got slow.</strong> An outside PR opened in December 2025 took 12 days to get merged (median).</li>
+</ul>
+<p>And I was part of the wave. In November 2025 I gave 16 tasks to the Copilot agent in kornia-rs. Seven were merged, nine were closed. One of the seven <a href="https://github.com/kornia/kornia-rs/pull/578" target="_blank" rel="noopener">changed zero files</a>, and I noticed one minute after the merge. My comment there is "The PR SEEMS EMPTY".</p>
+<p>So on January 2 I merged our first AI policy.</p>
 <h3 id="sec-january-the-police-phase">January: the police phase</h3>
 <p>My <a href="https://github.com/kornia/kornia-rs/pull/613" target="_blank" rel="noopener">first AI policy</a> had "3 Laws", "Enforcement: Strict", and instructions for review bots to hunt "AI slop". One rule: if the PR description is over 300 words and has nice headers, flag it as AI-generated.</p>
 <p>That was the wrong question. It judges the style and not the change, and it gets worse with every new model. A wrong kernel is wrong no matter who typed it.</p>
@@ -371,6 +384,9 @@ Funny enough, the number of downloads hit new record of 3M per month and growing
 </ol>
 <p>All our <a href="https://github.com/kornia/.github/blob/main/AI_POLICY.md" target="_blank" rel="noopener">policy</a>, <a href="https://github.com/kornia/kornia-rs/tree/main/.claude/skills" target="_blank" rel="noopener">skills</a> and <a href="https://github.com/kornia/kornia-rs/tree/main/.github" target="_blank" rel="noopener">gates</a> are public. Same as with the code: take them, copy-paste them, or show them to your agent to steal.</p>
 <p>And if you want to try the process from the other side, <a href="https://github.com/kornia/kornia-rs/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">here is how to ask for an issue</a>. Send us your plan.</p>
+<h2 id="sec-why-do-open-source-library-in-the-era-of-agents-kornia-slam-answer">Why do open source library in the era of agents. Kornia-SLAM answer</h2>
+<p><a href="https://github.com/kornia/kornia-slam" target="_blank" rel="noopener">kornia-slam</a> is the youngest of the three, built on top of kornia-rs. Here a change can have clean code and green tests, and still give a worse trajectory. So the rules are different again. Here is Christie's experience:</p>
+<p>Christie, go ahead.</p>
                 </article>
                 <nav class="blog-pager" aria-label="Post navigation">
                     <a class="blog-pager__link blog-pager__link--next" href="../gsoc-2026-gpu-acceleration-kornia-rs/">
