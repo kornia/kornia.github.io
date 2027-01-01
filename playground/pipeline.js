@@ -46,18 +46,6 @@
   function fill(template, values) {
     return template.replace(/\{(\w+)\}/g, function (m, key) { return key in values ? values[key] : m; });
   }
-  function valuesOf(op, params, img) {
-    const values = { img: img || "img" };
-    op.params.forEach(function (p) {
-      values[p.name] = fmt(params[p.name], p);
-      if (p.literals) values[p.name + "_literal"] = p.literals[params[p.name]];
-      if (p.derived && p.derived[String(params[p.name])]) {
-        const d = p.derived[String(params[p.name])];
-        for (const k in d) values[p.name + "_" + k] = d[k];
-      }
-    });
-    return values;
-  }
   function graphKey(op, params) {
     if (!op.select_order || !op.select_order.length) return "default";
     return op.select_order.map(function (name) {
@@ -1449,7 +1437,8 @@
         const op = opById(n.op); if (!op) return;
         const s = src("image") || "image";
         const multi = op.graphs_multi && ["mask", "boxes", "keypoints"].some(function (m) { return edgeInto(pipe, n.id, m); });
-        const values = valuesOf(op, n.params, s);
+        const values = window.PGContent.values(op, { params: n.params });
+        values.img = s;
         if (op.guidance) values.guide = src((op.ports && op.ports.inputs[1] && op.ports.inputs[1].name) || "guide") || "image2";
         if (multi) {
           const ctor = fill(op.snippet.replace(/\(\{img\}\)\s*$/, ""), values);

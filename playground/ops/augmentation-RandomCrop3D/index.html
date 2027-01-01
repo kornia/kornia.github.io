@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RandomCrop3D - Kornia Playground</title>
-    <meta name="description" content="Try kornia.augmentation.RandomCrop3D live in your browser: Random crop of a volume (the crop is read in Python, so this shows frames). Copy Python/Rust code…">
+    <meta name="description" content="kornia.augmentation.RandomCrop3D — Preview samples or sign in to run on the server. Includes Python code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/augmentation-RandomCrop3D/">
     <meta property="og:title" content="RandomCrop3D - Kornia Playground">
-    <meta property="og:description" content="Try kornia.augmentation.RandomCrop3D in your browser: Random crop of a volume (the crop is read in Python, so this shows frames).">
+    <meta property="og:description" content="kornia.augmentation.RandomCrop3D — Preview samples or sign in to run on the server. Includes Python code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="RandomCrop3D - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia.augmentation.RandomCrop3D in your browser: Random crop of a volume (the crop is read in Python, so this shows frames).">
+    <meta name="twitter:description" content="kornia.augmentation.RandomCrop3D — Preview samples or sign in to run on the server. Includes Python code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
+            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
             {"@type": "ListItem", "position": 3, "name": "RandomCrop3D", "item": "https://www.kornia.org/playground/ops/augmentation-RandomCrop3D/"}
           ]
         },
@@ -212,20 +212,28 @@
             <article class="pg-static">
                 <h1>RandomCrop3D</h1>
                 <p><code>kornia.augmentation.RandomCrop3D</code> (Augmentation) &mdash; Random crop of a volume (the crop is read in Python, so this shows frames).</p>
+                <p>This demo shows pre-rendered samples. Sign in to run the operator on the server.</p>
                 <h2>Parameters</h2>
                 <table>
                     <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
                     <tbody>
-                        <tr><td><code>size</code></td><td><code>16</code></td><td>int</td></tr>
+                        <tr><td><code>size</code></td><td><code>16</code></td><td>options: 16, 24</td></tr>
                     </tbody>
                 </table>
                 <h2>Python (PyTorch)</h2>
-                <pre><code>import kornia
+                <p>Run <code>pip install "kornia[io]"</code> and save <a href="https://www.kornia.org/playground/volumes/phantom.bin" download>phantom.bin</a> beside the script.</p>
+                <pre><code>import numpy as np
+import torch
+import kornia
 
-out = kornia.augmentation.RandomCrop3D((16, 16, 16), p=1.0)(img)</code></pre>
+# Download 3D phantom (float32, D × H × W) from https://www.kornia.org/playground/volumes/phantom.bin
+vol = torch.from_numpy(np.fromfile(&quot;phantom.bin&quot;, np.float32).reshape(1, 1, 48, 48, 48))
+
+torch.manual_seed(0)  # the browser draws its own random parameters
+out = kornia.augmentation.RandomCrop3D((16, 16, 16), p=1.0)(vol)</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.module.html#kornia.augmentation.RandomCrop3D">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
-                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.transforms3d.html#kornia.augmentation.RandomCrop3D">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
             </article>
         </section>
 
@@ -287,7 +295,8 @@ out = kornia.augmentation.RandomCrop3D((16, 16, 16), p=1.0)(img)</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

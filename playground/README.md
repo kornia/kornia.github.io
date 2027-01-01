@@ -1,10 +1,9 @@
 # kornia.org/playground
 
-Kornia's image operators running live in the visitor's browser. There is no server: every demo is
-the real PyTorch operator exported to ONNX and executed with
-[onnxruntime-web](https://onnxruntime.ai/docs/tutorials/web/) (WebAssembly) on the page. Every
-graph can be downloaded, and every demo shows the call in Python (function and module form) and,
-where kornia-rs has the operator, in Rust.
+The Playground runs exported operators locally with [ONNX Runtime Web](https://onnxruntime.ai/docs/tutorials/web/).
+Frame-based demos show pre-rendered previews and offer server execution after sign-in.
+The catalog also lists unsupported operators and explains why no demo is available.
+Operator pages include PyTorch examples and, where available, Rust equivalents.
 
 ```
 playground/
@@ -12,6 +11,7 @@ playground/
   ops/<slug>/         GENERATED: the same shell with one operator preselected (deep links, SEO)
   pipelines/          the pipeline builder (same shell; see below)
   playground.css      styles on top of ../styles.css tokens
+  content.js          shared browser and static page metadata and example generation
   playground.js       sidebar, routing and the widget, driven by registry.json
   models.js           the Models section: loading with progress, task-specific decoding and drawing
   pipeline.js         the pipeline builder: compose, run, export
@@ -40,7 +40,7 @@ playground/
 - Outputs outside `[0, 1]` (Lab, HSV, Laplacian, integral image) are min-max normalised for display
   and the caption says so.
 - The sample image is drawn to a 256x256 canvas, converted to a `(1, 3, 256, 256)` float tensor,
-  and the output tensor is written back to a canvas. Nothing leaves the browser.
+  and the output tensor is written back to a canvas. Local ONNX execution keeps the input in the browser.
 
 ## Catalog rules
 
@@ -61,18 +61,13 @@ playground/
 
 `Rust` in a spec holds the kornia-rs call; the page adds the prelude that loads the sample with
 `kornia_io` and allocates the output image. Signatures follow `kornia-imgproc` 0.2.0 on docs.rs;
-operators without a kornia-rs counterpart say so in the tab.
+only operators with a Rust example show the Rust tab.
 
 ## Models
 
-The sidebar switches between **Operators** (the catalog above, running in the browser) and **Models**: the
-neural networks, which run on kornia's server (the private `kornia-backend` repository, Cloud Run) for signed-in users. Nothing
-model-sized is sent to the browser: the page posts the frame (two frames for the matchers, the second an
-affine-warped copy made with the homepage's operator graph) with the user's Firebase token, and draws the
-small JSON result that comes back, boxes, faces, matches, classes or a PNG. Pressing Run without an
-account opens a sign-in prompt (GitHub, Google, or email via the hub page). `build/models.py` writes
-`models/index.json` (task, sizes, snippets, model cards) and the per-model pages; the only graph it still
-exports is the 350 kB YuNet the homepage demo runs in the browser.
+Models with a graph URL in `models/index.json` can run in the browser and offer an ONNX download.
+Server execution requires sign-in. The server receives the selected frame or pair of frames and
+returns task-specific predictions such as boxes, matches or a PNG.
 
 ## Pipelines
 
@@ -101,6 +96,18 @@ Run from a checkout of kornia (the exported graphs are only as current as that c
 # from a checkout of the private kornia-backend repository, with KORNIA_SITE pointing here
 python build/build.py              # everything (~10 min on CPU)
 ```
+
+After updating the registry or model index, run these commands from the website root with Node.js and Python 3:
+
+```bash
+python3 scripts/prerender_playground.py
+python3 scripts/build_llms.py
+python3 .github/scripts/check_site.py
+```
+
+Use direct Sphinx page and symbol links in `doc_url`. For volume operations requiring a matrix or box,
+`setup` holds the Python statements that construct it from the selected parameters.
+The pre-renderer checks Python syntax, undefined names and unresolved template parameters.
 
 Then serve the repository root (`python -m http.server`) and open `/playground/`; `file://` will
 not work because the page fetches `registry.json` and the graphs.

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KeyNet + HardNet - Kornia Playground</title>
-    <meta name="description" content="Try KeyNet + HardNet in your browser: The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped…">
+    <meta name="description" content="KeyNet + HardNet — Run in your browser or download ONNX.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/models/local-features-keynet-hardnet/">
     <meta property="og:title" content="KeyNet + HardNet - Kornia Playground">
-    <meta property="og:description" content="Try KeyNet + HardNet in your browser: The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy.">
+    <meta property="og:description" content="KeyNet + HardNet — Run in your browser or download ONNX.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="KeyNet + HardNet - Kornia Playground">
-    <meta name="twitter:description" content="Try KeyNet + HardNet in your browser: The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy.">
+    <meta name="twitter:description" content="KeyNet + HardNet — Run in your browser or download ONNX.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
 {
@@ -55,14 +55,7 @@
         "SoftwareApplication",
         "SoftwareSourceCode"
       ],
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "name": "kornia.feature.KeyNet+HardNet",
+      "name": "KeyNet + HardNet",
       "alternateName": "KeyNet + HardNet",
       "description": "The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy.",
       "url": "https://www.kornia.org/playground/models/local-features-keynet-hardnet/",
@@ -75,6 +68,13 @@
         "name": "Kornia",
         "url": "https://www.kornia.org/",
         "applicationCategory": "DeveloperApplication"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
     }
   ]
@@ -241,7 +241,7 @@
         <section class="pg-detail" id="pg-ops">
             <article class="pg-static">
                 <h1>KeyNet + HardNet</h1>
-                <p><code>kornia.feature.KeyNet+HardNet</code> (Local features) &mdash; The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy.</p>
+                <p><code>kornia.feature.KeyNetDetector, kornia.feature.LAFDescriptor, kornia.feature.HardNet</code> (Local features) &mdash; The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy.</p>
                 <h2>Model details</h2>
                 <ul>
                     <li><strong>Architecture:</strong> 5.9 k + 1.3 M parameters</li>
@@ -260,7 +260,7 @@ lafs, responses = detector(gray)                        # local affine frames on
 descs = descriptor(gray, lafs)                          # (B, 300, 128)
 match_dists, idxs = KF.match_mnn(descs[0], descs_other[0])</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.html#kornia.feature.KeyNet">Kornia API reference</a> &middot; <a href="https://huggingface.co/kornia/ONNX_models/resolve/main/models/kornia.feature.keynet.KeyNet_256x256.onnx">Download ONNX model</a> &middot; <a href="https://github.com/axelBarroso/Key.Net-Pytorch">Upstream repository</a></p>
+                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.detectors.html#kornia.feature.KeyNet">Kornia API reference</a> &middot; <a href="https://huggingface.co/kornia/ONNX_models/resolve/main/models/kornia.feature.keynet.KeyNet_256x256.onnx">Download ONNX model</a> &middot; <a href="https://github.com/axelBarroso/Key.Net-Pytorch">Upstream repository</a></p>
                 <noscript><p class="pg-status pg-error">Interactive browser inference requires JavaScript.</p></noscript>
             </article>
         </section>
@@ -323,7 +323,8 @@ match_dists, idxs = KF.match_mnn(descs[0], descs_other[0])</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
     <script defer src="../../models.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

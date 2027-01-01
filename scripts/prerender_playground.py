@@ -12,10 +12,15 @@ Idempotent: safe to re-run after regenerating playground pages or registry.json.
 
 from __future__ import annotations
 
+import ast
+import builtins
 import html
 import json
 import re
+import subprocess
 from pathlib import Path
+
+from playground_summary import operator_summary
 
 ROOT = Path(__file__).resolve().parents[1]
 PG_DIR = ROOT / "playground"
@@ -28,50 +33,41 @@ def esc(value: object) -> str:
     return html.escape(str(value), quote=True)
 
 
-def trim_desc(text: str, limit: int = 160) -> str:
-    text = " ".join(text.split())
-    if len(text) <= limit:
-        return text
-    cut = text[: limit - 1].rsplit(" ", 1)[0].rstrip(" ,;:-")
-    return cut + "…"
-
-
 def stable_docs_url(url: str) -> str:
     if not url:
         return ""
     return url.replace("https://kornia.readthedocs.io/en/latest/", "https://kornia.readthedocs.io/en/stable/")
 
 
-def format_py_snippet(template: str, params: list[dict]) -> str:
-    if not template:
-        return ""
-    vals = {"img": "img", "x": "x", "img0": "img0", "img1": "img1", "src": "src", "dst": "dst"}
-    for p in params or []:
-        name = p.get("name")
-        if name and "default" in p:
-            default = p["default"]
-            vals[name] = repr(default) if isinstance(default, str) else str(default)
-
-    def _repl(match: re.Match[str]) -> str:
-        key = match.group(1)
-        return vals.get(key, key)
-
-    return re.sub(r"\{([a-zA-Z0-9_]+)\}", _repl, template)
-
-
-def format_rust_snippet(rust: dict | None) -> str:
-    if not isinstance(rust, dict):
-        return ""
-    uses = rust.get("use") or []
-    calls = rust.get("call") or []
-    lines = [f"use {u};" for u in uses]
-    if lines and calls:
-        lines.append("")
-    lines.extend(calls)
-    return "\n".join(lines).strip()
+def build_content(registry: dict, models: list[dict]) -> dict:
+    """Use the browser's renderer with default controls, then check every generated example."""
+    result = subprocess.run(
+        ["node", str(PG_DIR / "content.js")],
+        input=json.dumps({"registry": registry, "models": models}),
+        text=True, capture_output=True, check=True,
+    )
+    pages = json.loads(result.stdout)
+    for op in registry["ops"]:
+        if op["status"] == "unsupported":
+            continue
+        page = pages[op["slug"]]
+        for language in ("python", "rust"):
+            code = page[language]
+            if code and re.search(r"{\w+}", code):
+                raise ValueError(f"{op['id']}: unexpanded {language} parameter")
+        tree = ast.parse(page["python"], filename=op["slug"])
+        defined = {n.asname or n.name for n in ast.walk(tree) if isinstance(n, ast.alias)}
+        defined.update(n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store))
+        used = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+        if missing := used - defined - set(vars(builtins)):
+            raise ValueError(f"{op['id']}: missing Python names {sorted(missing)}")
+    return pages
 
 
 def update_head_common(text: str, *, canonical: str, description: str, og_title: str, og_desc: str, prefix: str) -> str:
+    text = re.sub(r"<title>.*?</title>", f"<title>{esc(og_title)}</title>", text, count=1)
+    text = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{esc(og_title)}">', text, count=1)
+    text = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{esc(canonical)}">', text, count=1)
     # Normalize canonical host to https://www.kornia.org/...
     text = re.sub(
         r'<link\s+rel="canonical"\s+href="[^"]+">',
@@ -159,12 +155,23 @@ def defer_body_scripts(text: str) -> str:
             return tag
         return tag.replace("<script ", "<script defer ", 1)
 
+    # Load the shared renderer before the widget on every generated entry point.
+    after = re.sub(r'    <script defer src="[^"]*content\.js[^"]*"></script>\n', "", after)
+    after = re.sub(
+        r'<script (?:defer )?src="([^"]*?)(?:playground\.js)(?:\?[^"]*)?"></script>',
+        r'<script defer src="\1content.js?v=20270102"></script>\n    <script defer src="\1playground.js?v=20270102"></script>',
+        after,
+    )
     after = re.sub(r'<script\s+src="[^"]+"\s*></script>', _add_defer, after)
     return before + "</footer>" + after
 
 
 def upsert_json_ld(text: str, payload: dict) -> str:
     block = '    <script type="application/ld+json">\n' + json.dumps(payload, ensure_ascii=False, indent=2) + "\n    </script>"
+    # Preserve the original formatting when the schema is unchanged.
+    existing = re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S)
+    if existing and json.loads(existing[1]) == payload:
+        return text
     if '<script type="application/ld+json">' in text:
         return re.sub(
             r'    <script type="application/ld\+json">.*?</script>',
@@ -197,16 +204,17 @@ def strip_top_noscript(text: str) -> str:
     return re.sub(r'\s*<noscript><section class="pg-static">.*?</section></noscript>', "", text, flags=re.S)
 
 
-def render_op_article(op: dict, pkg_title: str) -> str:
+def render_op_article(op: dict, pkg_title: str, example: dict) -> str:
     name = op["name"]
     op_id = op["id"]
     summary = (op.get("summary") or op.get("reason") or f"Kornia operator {op_id}.").strip()
     doc_url = stable_docs_url(op.get("doc_url") or "")
     params = op.get("params") or []
-    py_fn = format_py_snippet(op.get("snippet") or "", params)
-    py_mod = format_py_snippet(op.get("module_snippet") or "", params)
-    rust_code = format_rust_snippet(op.get("rust"))
-    status = op.get("status", "live")
+    rust_code = example["rust"]
+    if op["mode"] == "onnx":
+        execution = "Runs locally with ONNX Runtime Web. The ONNX graph is available to download."
+    else:
+        execution = "This demo shows pre-rendered samples. Sign in to run the operator on the server."
 
     parts = [
         '            <article class="pg-static">',
@@ -214,13 +222,14 @@ def render_op_article(op: dict, pkg_title: str) -> str:
         f"                <p><code>{esc(op_id)}</code> ({esc(pkg_title)}) &mdash; {esc(summary)}</p>",
     ]
 
+    parts.append(f"                <p>{execution}</p>")
     if params:
         rows = []
         for p in params:
             pname = esc(p.get("name", ""))
             default = esc(p.get("default", ""))
-            if "options" in p and p["options"]:
-                detail = "options: " + ", ".join(esc(o) for o in p["options"])
+            if p.get("choices"):
+                detail = "options: " + ", ".join(esc(o) for o in p["choices"])
             elif "min" in p and "max" in p:
                 detail = f"range: {esc(p['min'])} to {esc(p['max'])}"
             else:
@@ -236,16 +245,20 @@ def render_op_article(op: dict, pkg_title: str) -> str:
             "                </table>",
         ]
 
-    if py_fn or py_mod:
-        parts.append("                <h2>Python (PyTorch)</h2>")
-        if py_fn:
-            parts.append(f"                <pre><code>import kornia\n\nout = {esc(py_fn)}</code></pre>")
-        if py_mod and py_mod != py_fn:
-            parts.append(f"                <pre><code># Module API\nop = {esc(py_mod)}</code></pre>")
+    samples = ", ".join(
+        f'<a href="{esc(url)}" download>{esc(url.rsplit("/", 1)[-1])}</a>'
+        for url in re.findall(r"https://www\.kornia\.org/playground/[^\s]+", example["python"])
+    )
+    parts += [
+        "                <h2>Python (PyTorch)</h2>",
+        f'                <p>Run <code>pip install "kornia[io]"</code> and save {samples} beside the script.</p>',
+        f"                <pre><code>{esc(example['python'])}</code></pre>",
+    ]
 
     if rust_code:
         parts += [
             "                <h2>Rust (kornia-rs)</h2>",
+            "                <p>Use this snippet inside a function returning <code>Result</code> with kornia-image, kornia-io and kornia-imgproc.</p>",
             f"                <pre><code>{esc(rust_code)}</code></pre>",
         ]
 
@@ -257,17 +270,14 @@ def render_op_article(op: dict, pkg_title: str) -> str:
         "                <h2>Resources</h2>",
         f"                <p>{' &middot; '.join(links)}</p>",
     ]
-    if status != "unsupported":
-        parts.append(
-            "                <noscript><p class=\"pg-status pg-error\">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>"
-        )
+    parts.append('                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>')
     parts.append("            </article>")
     return "\n".join(parts)
 
 
 def render_model_article(model: dict) -> str:
     name = model["name"]
-    model_id = model["id"]
+    model_id = ", ".join(model.get("api", [model["id"]]))
     task = model.get("task") or "Vision model"
     summary = (model.get("summary") or "").strip()
     doc_url = stable_docs_url(model.get("doc_url") or "")
@@ -353,7 +363,6 @@ def render_playground_index_catalog(registry: dict) -> str:
 
 def render_playground_index_article(registry: dict, models: list[dict]) -> str:
     ops = registry["ops"]
-    live = sum(1 for o in ops if o["status"] != "unsupported")
     model_links = "\n".join(
         f'                    <li><a href="models/{esc(m["slug"])}/">{esc(m["name"])}</a> &mdash; {esc(m.get("summary", ""))}</li>'
         for m in models
@@ -362,7 +371,7 @@ def render_playground_index_article(registry: dict, models: list[dict]) -> str:
         [
             '            <article class="pg-static">',
             "                <h1>Kornia Vision Playground</h1>",
-            f"                <p>Experiment with {len(ops)} Kornia computer vision operators ({live} running live in your browser via ONNX Runtime Web) and {len(models)} pretrained vision models. Inspect parameters, copy Python (PyTorch) or Rust (kornia-rs) code, or download exported ONNX graphs.</p>",
+            f"                <p>{operator_summary(ops)} Explore {len(models)} pretrained models below.</p>",
             "                <h2>Pretrained models</h2>",
             "                <ul>",
             model_links,
@@ -397,9 +406,18 @@ def render_pipelines_article(models: list[dict]) -> str:
     )
 
 
+def apply_metadata(text: str, page: dict, prefix: str) -> str:
+    text = update_head_common(
+        text, canonical=page["url"], description=page["description"],
+        og_title=page["title"], og_desc=page["description"], prefix=prefix,
+    )
+    return upsert_json_ld(text, page["schema"])
+
+
 def main() -> int:
     registry = json.loads((PG_DIR / "registry.json").read_text(encoding="utf-8"))
     models_idx = json.loads((PG_DIR / "models/index.json").read_text(encoding="utf-8"))
+    content = build_content(registry, models_idx["models"])
     pkg_titles = {p["id"]: p["title"] for p in registry.get("packages", [])}
     ops_by_slug = {o["slug"]: o for o in registry["ops"]}
     models_by_slug = {m["slug"]: m for m in models_idx["models"]}
@@ -407,38 +425,7 @@ def main() -> int:
     # 1. playground/index.html
     pg_index = PG_DIR / "index.html"
     txt = pg_index.read_text(encoding="utf-8")
-    desc = f"Try {len(registry['ops'])} Kornia computer vision operators and {len(models_idx['models'])} vision models live in your browser via ONNX Runtime Web, with Python, Rust, and ONNX exports."
-    desc = trim_desc(desc, 160)
-    txt = update_head_common(
-        txt,
-        canonical=f"{SITE}/playground/",
-        description=desc,
-        og_title="Experiment - Kornia",
-        og_desc=desc,
-        prefix="../",
-    )
-    txt = upsert_json_ld(
-        txt,
-        {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "BreadcrumbList",
-                    "itemListElement": [
-                        {"@type": "ListItem", "position": 1, "name": "Kornia", "item": f"{SITE}/"},
-                        {"@type": "ListItem", "position": 2, "name": "Playground", "item": f"{SITE}/playground/"},
-                    ],
-                },
-                {
-                    "@type": "CollectionPage",
-                    "name": "Kornia Vision Playground",
-                    "description": desc,
-                    "url": f"{SITE}/playground/",
-                    "isPartOf": {"@type": "WebSite", "name": "Kornia", "url": f"{SITE}/"},
-                },
-            ],
-        },
-    )
+    txt = apply_metadata(txt, content["index"], "../")
     txt = replace_catalog_content(txt, render_playground_index_catalog(registry))
     txt = replace_section_content(txt, "pg-ops", render_playground_index_article(registry, models_idx["models"]))
     txt = defer_body_scripts(txt)
@@ -481,7 +468,8 @@ def main() -> int:
             ],
         },
     )
-    txt = replace_section_content(txt, "pg-ops", render_pipelines_article(models_idx["models"]))
+    pipeline_models = [m for m in models_idx["models"] if m.get("url") and m["output"]["kind"] != "matches"]
+    txt = replace_section_content(txt, "pg-ops", render_pipelines_article(pipeline_models))
     txt = defer_body_scripts(txt)
     pipe_index.write_text(txt, encoding="utf-8")
 
@@ -493,19 +481,10 @@ def main() -> int:
         if not op:
             continue
         txt = page.read_text(encoding="utf-8")
-        summary = (op.get("summary") or op.get("reason") or f"Kornia {op['name']} operator.").strip()
-        desc = trim_desc(f"Try {op['id']} live in your browser: {summary} Copy Python/Rust code or export ONNX.", 160)
-        og_desc = trim_desc(f"Try {op['id']} in your browser: {summary}", 160)
-        txt = update_head_common(
-            txt,
-            canonical=f"{SITE}/playground/ops/{slug}/",
-            description=desc,
-            og_title=f"{op['name']} - Kornia Playground",
-            og_desc=og_desc,
-            prefix="../../../",
-        )
+        txt = apply_metadata(txt, content[slug], "../../../")
         txt = strip_top_noscript(txt)
-        txt = replace_section_content(txt, "pg-ops", render_op_article(op, pkg_titles.get(op["package"], op["package"])))
+        article = render_op_article(op, pkg_titles.get(op["package"], op["package"]), content[slug])
+        txt = replace_section_content(txt, "pg-ops", article)
         txt = defer_body_scripts(txt)
         page.write_text(txt, encoding="utf-8")
         op_count += 1
@@ -518,53 +497,7 @@ def main() -> int:
         if not model:
             continue
         txt = page.read_text(encoding="utf-8")
-        summary = (model.get("summary") or "").strip()
-        desc = trim_desc(f"Try {model['name']} in your browser: {summary} Download ONNX or copy PyTorch code.", 160)
-        og_desc = trim_desc(f"Try {model['name']} in your browser: {summary}", 160)
-        txt = update_head_common(
-            txt,
-            canonical=f"{SITE}/playground/models/{slug}/",
-            description=desc,
-            og_title=f"{model['name']} - Kornia Playground",
-            og_desc=og_desc,
-            prefix="../../../",
-        )
-        txt = upsert_json_ld(
-            txt,
-            {
-                "@context": "https://schema.org",
-                "@graph": [
-                    {
-                        "@type": "BreadcrumbList",
-                        "itemListElement": [
-                            {"@type": "ListItem", "position": 1, "name": "Kornia", "item": f"{SITE}/"},
-                            {"@type": "ListItem", "position": 2, "name": "Playground", "item": f"{SITE}/playground/"},
-                            {"@type": "ListItem", "position": 3, "name": model["name"], "item": f"{SITE}/playground/models/{slug}/"},
-                        ],
-                    },
-                    {
-                        "@type": ["SoftwareApplication", "SoftwareSourceCode"],
-                        "applicationCategory": "DeveloperApplication",
-                        "operatingSystem": "Web",
-                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
-                        "name": model["id"],
-                        "alternateName": model["name"],
-                        "description": summary,
-                        "url": f"{SITE}/playground/models/{slug}/",
-                        "codeRepository": "https://github.com/kornia/kornia",
-                        "programmingLanguage": "Python",
-                        "runtimePlatform": "PyTorch",
-                        "license": "https://www.apache.org/licenses/LICENSE-2.0",
-                        "isPartOf": {
-                            "@type": "SoftwareApplication",
-                            "name": "Kornia",
-                            "url": f"{SITE}/",
-                            "applicationCategory": "DeveloperApplication",
-                        },
-                    },
-                ],
-            },
-        )
+        txt = apply_metadata(txt, content[slug], "../../../")
         txt = strip_top_noscript(txt)
         txt = replace_section_content(txt, "pg-ops", render_model_article(model))
         txt = defer_body_scripts(txt)

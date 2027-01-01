@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>guided_blur - Kornia Playground</title>
-    <meta name="description" content="Try kornia.filters.guided_blur live in your browser: Guided filter using the image as its own guidance; eps controls the edge preservation. Copy Python/Rust…">
+    <meta name="description" content="kornia.filters.guided_blur — Preview samples or sign in to run on the server. Includes Python code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/filters-guided_blur/">
     <meta property="og:title" content="guided_blur - Kornia Playground">
-    <meta property="og:description" content="Try kornia.filters.guided_blur in your browser: Guided filter using the image as its own guidance; eps controls the edge preservation.">
+    <meta property="og:description" content="kornia.filters.guided_blur — Preview samples or sign in to run on the server. Includes Python code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="guided_blur - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia.filters.guided_blur in your browser: Guided filter using the image as its own guidance; eps controls the edge preservation.">
+    <meta name="twitter:description" content="kornia.filters.guided_blur — Preview samples or sign in to run on the server. Includes Python code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
+            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
             {"@type": "ListItem", "position": 3, "name": "guided_blur", "item": "https://www.kornia.org/playground/ops/filters-guided_blur/"}
           ]
         },
@@ -212,23 +212,32 @@
             <article class="pg-static">
                 <h1>guided_blur</h1>
                 <p><code>kornia.filters.guided_blur</code> (Filters) &mdash; Guided filter using the image as its own guidance; eps controls the edge preservation.</p>
+                <p>This demo shows pre-rendered samples. Sign in to run the operator on the server.</p>
                 <h2>Parameters</h2>
                 <table>
                     <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
                     <tbody>
-                        <tr><td><code>kernel_size</code></td><td><code>5</code></td><td>int</td></tr>
+                        <tr><td><code>kernel_size</code></td><td><code>5</code></td><td>options: 3, 5, 7, 9, 11</td></tr>
                         <tr><td><code>eps</code></td><td><code>0.01</code></td><td>range: 0.001 to 0.5</td></tr>
                     </tbody>
                 </table>
                 <h2>Python (PyTorch)</h2>
-                <pre><code>import kornia
+                <p>Run <code>pip install "kornia[io]"</code> and save <a href="https://www.kornia.org/playground/images/parrots.png" download>parrots.png</a> beside the script.</p>
+                <pre><code>import torch
+import kornia
+from kornia.io import load_image
 
-out = kornia.filters.guided_blur(img, img, (5, 5), 0.01)</code></pre>
-                <pre><code># Module API
-op = kornia.filters.GuidedBlur((5, 5), 0.01)(img, img)</code></pre>
+# the 256 px sample shown in the playground (&quot;Parrots&quot;):
+# https://www.kornia.org/playground/images/parrots.png
+img = load_image(&quot;parrots.png&quot;)[None]  # (1, 3, 256, 256) float in [0, 1]
+
+out = kornia.filters.guided_blur(img, img, (5, 5), 0.01)
+
+# the same operator as an nn.Module, e.g. inside nn.Sequential:
+out = kornia.filters.GuidedBlur((5, 5), 0.01)(img, img)</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/filters.html#kornia.filters.guided_blur">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
-                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/filters.blurring.html#kornia.filters.guided_blur">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
             </article>
         </section>
 
@@ -290,7 +299,8 @@ op = kornia.filters.GuidedBlur((5, 5), 0.01)(img, img)</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

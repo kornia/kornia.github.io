@@ -251,7 +251,7 @@
    },
    "license": "Apache-2.0",
    "source": "https://github.com/verlab/accelerated_features",
-   "doc_url": "https://kornia.readthedocs.io/en/latest/feature.html#kornia.feature.XFeat",
+   "doc_url": "https://kornia.readthedocs.io/en/stable/feature.local_features.html#kornia.feature.XFeat",
    "snippets": [
     {
      "label": "PyTorch",
@@ -269,6 +269,7 @@
   },
   {
    "id": "kornia.feature.KeyNet+HardNet",
+   "api": ["kornia.feature.KeyNetDetector", "kornia.feature.LAFDescriptor", "kornia.feature.HardNet"],
    "slug": "local-features-keynet-hardnet",
    "name": "KeyNet + HardNet",
    "title": "KeyNet + HardNet",
@@ -305,7 +306,7 @@
    },
    "license": "MIT (Key.Net) and MIT (HardNet) weights",
    "source": "https://github.com/axelBarroso/Key.Net-Pytorch",
-   "doc_url": "https://kornia.readthedocs.io/en/latest/feature.html#kornia.feature.KeyNet",
+   "doc_url": "https://kornia.readthedocs.io/en/stable/feature.detectors.html#kornia.feature.KeyNet",
    "snippets": [
     {
      "label": "PyTorch",
@@ -517,7 +518,7 @@
    },
    "license": "Apache-2.0",
    "source": "https://github.com/zju3dv/LoFTR",
-   "doc_url": "https://kornia.readthedocs.io/en/latest/feature.html#kornia.feature.LoFTR",
+   "doc_url": "https://kornia.readthedocs.io/en/stable/feature.matching.html#kornia.feature.LoFTR",
    "snippets": [
     {
      "label": "PyTorch",

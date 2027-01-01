@@ -28,7 +28,7 @@ Install:
 
 ## Interactive Tools
 
-- [Vision Playground](https://www.kornia.org/playground/): 177 Kornia operators (175 live in-browser via ONNX Runtime Web) with Python, Rust, and ONNX exports
+- [Vision Playground](https://www.kornia.org/playground/): Of 177 operators, 158 run locally with ONNX Runtime Web, 17 offer pre-rendered previews with server execution after sign-in, and 2 have no demo. Rust examples are available for 17 operators.
 - [Pipeline Builder](https://www.kornia.org/playground/pipelines/): Chain vision operators and models in the browser and export as one ONNX graph
 - [Robot Simulator](https://www.kornia.org/robot/): MuJoCo WebAssembly robot simulator with live Kornia vision pipelines and ground-truth depth
 
@@ -38,7 +38,7 @@ Install:
 - [Depth Anything V2 small](https://www.kornia.org/playground/models/depth-estimation-depth-anything-v2/): Monocular relative depth from a single image, ViT-S encoder, 8-bit quantised. (API: `kornia.models.depth_estimation.DepthAnythingONNXBuilder`)
 - [YuNet face detection](https://www.kornia.org/playground/models/face-detection-yunet/): Tiny face detector with five facial keypoints, a few milliseconds per image. (API: `kornia.contrib.FaceDetector`)
 - [XFeat keypoints and matching](https://www.kornia.org/playground/models/local-features-xfeat/): Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame. (API: `kornia.feature.XFeat`)
-- [KeyNet + HardNet](https://www.kornia.org/playground/models/local-features-keynet-hardnet/): The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy. (API: `kornia.feature.KeyNet+HardNet`)
+- [KeyNet + HardNet](https://www.kornia.org/playground/models/local-features-keynet-hardnet/): The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy. (API: `kornia.feature.KeyNetDetector`, `kornia.feature.LAFDescriptor`, `kornia.feature.HardNet`)
 - [TinyViT-5M classification](https://www.kornia.org/playground/models/classification-tinyvit/): A 5-million-parameter vision transformer distilled on ImageNet-22k, fine-tuned on ImageNet-1k: top-5 classes for a frame. (API: `kornia.models.tiny_vit.TinyViT`)
 - [Super-resolution x3 (ESPCN)](https://www.kornia.org/playground/models/super-resolution-espcn/): Sub-pixel convolution network that triples the resolution of an image. (API: `kornia.models.small_sr.SmallSRNetWrapper`)
 - [DexiNed edge detection](https://www.kornia.org/playground/models/edges-dexined/): Dense extreme inception network for edges: kornia's full 140 MB model, run on our servers. (API: `kornia.contrib.EdgeDetectorBuilder`)
@@ -57,7 +57,7 @@ Install:
 
 ## Machine-Readable Feeds & Catalogs
 
-- [Playground Operator Registry (JSON)](https://www.kornia.org/playground/registry.json): Full structured metadata, parameters, Python/Rust snippets, and ONNX URLs for all 177 operators
+- [Playground Operator Registry (JSON)](https://www.kornia.org/playground/registry.json): Execution modes and parameters for 177 operators, with code templates and ONNX graph paths where available
 - [Playground Models Index (JSON)](https://www.kornia.org/playground/models/index.json): Metadata, sizes, licenses, and code snippets for all 9 browser/server models
 - [News Feed (JSON)](https://www.kornia.org/news.json): Structured release notes and announcements
 - [Ecosystem Stats (JSON)](https://www.kornia.org/stats.json): GitHub star/contributor counts and PyPI download stats
