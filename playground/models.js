@@ -4,6 +4,10 @@
 (function () {
   "use strict";
 
+  const DASHBOARD_URL = document.currentScript
+    ? new URL("../dashboard/", document.currentScript.src).href
+    : new URL("../dashboard/", new URL(document.body.dataset.base || "./", window.location.href)).href;
+
   function el(tag, cls, attrs) {
     const node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -46,7 +50,11 @@
         sub.appendChild(size);
         a.appendChild(title);
         a.appendChild(sub);
-        a.addEventListener("click", function (ev) { ev.preventDefault(); select(m, true); });
+        a.addEventListener("click", function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+          ev.preventDefault();
+          select(m, true);
+        });
         li.appendChild(a);
         ul.appendChild(li);
         listRows.push({ model: m, a: a, li: li, text: (m.name + " " + m.id + " " + m.task + " " + m.summary).toLowerCase() });
@@ -641,7 +649,7 @@
       }
       gh.addEventListener("click", function () { via("github"); });
       gg.addEventListener("click", function () { via("google"); });
-      mail.addEventListener("click", function (e) { e.preventDefault(); location.href = (window.KorniaAuth ? window.KorniaAuth.hubUrl : "../../dashboard/") + "?next=" + encodeURIComponent(location.pathname + location.search); });
+      mail.addEventListener("click", function (e) { e.preventDefault(); location.href = (window.KorniaAuth ? window.KorniaAuth.hubUrl : DASHBOARD_URL) + "?next=" + encodeURIComponent(location.pathname + location.search); });
     }
     signInDialog.querySelector("h2").textContent = "Sign in to " + what;
     const text = signInDialog.querySelector(".pg-dialog-text");
