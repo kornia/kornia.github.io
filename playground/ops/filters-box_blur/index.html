@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>box_blur - Kornia Playground</title>
-    <meta name="description" content="Try kornia.filters.box_blur live in your browser: Mean filter over a square window. Copy Python/Rust code or export ONNX.">
+    <meta name="description" content="kornia.filters.box_blur — Mean filter over a square window. Run locally with ONNX. Includes Python and Rust code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/filters-box_blur/">
     <meta property="og:title" content="box_blur - Kornia Playground">
-    <meta property="og:description" content="Try kornia.filters.box_blur in your browser: Mean filter over a square window.">
+    <meta property="og:description" content="kornia.filters.box_blur — Mean filter over a square window. Run locally with ONNX. Includes Python and Rust code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="box_blur - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia.filters.box_blur in your browser: Mean filter over a square window.">
+    <meta name="twitter:description" content="kornia.filters.box_blur — Mean filter over a square window. Run locally with ONNX. Includes Python and Rust code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
+            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
             {"@type": "ListItem", "position": 3, "name": "box_blur", "item": "https://www.kornia.org/playground/ops/filters-box_blur/"}
           ]
         },
@@ -212,26 +212,43 @@
             <article class="pg-static">
                 <h1>box_blur</h1>
                 <p><code>kornia.filters.box_blur</code> (Filters) &mdash; Mean filter over a square window.</p>
+                <p>Runs locally with ONNX Runtime Web. The ONNX graph is available to download.</p>
                 <h2>Parameters</h2>
                 <table>
                     <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
                     <tbody>
-                        <tr><td><code>kernel_size</code></td><td><code>5</code></td><td>int</td></tr>
+                        <tr><td><code>kernel_size</code></td><td><code>5</code></td><td>options: 3, 5, 7, 9, 11, 15, 21</td></tr>
                     </tbody>
                 </table>
                 <h2>Python (PyTorch)</h2>
-                <pre><code>import kornia
+                <p>Run <code>pip install "kornia[io]"</code> and save <a href="https://www.kornia.org/playground/images/parrots.png" download>parrots.png</a> beside the script.</p>
+                <pre><code>import torch
+import kornia
+from kornia.io import load_image
 
-out = kornia.filters.box_blur(img, (5, 5))</code></pre>
-                <pre><code># Module API
-op = kornia.filters.BoxBlur((5, 5))(img)</code></pre>
+# the 256 px sample shown in the playground (&quot;Parrots&quot;):
+# https://www.kornia.org/playground/images/parrots.png
+img = load_image(&quot;parrots.png&quot;)[None]  # (1, 3, 256, 256) float in [0, 1]
+
+out = kornia.filters.box_blur(img, (5, 5))
+
+# the same operator as an nn.Module, e.g. inside nn.Sequential:
+out = kornia.filters.BoxBlur((5, 5))(img)</code></pre>
                 <h2>Rust (kornia-rs)</h2>
-                <pre><code>use kornia_imgproc::filter::box_blur;
+                <p>Use this snippet inside a function returning <code>Result</code> with kornia-image, kornia-io and kornia-imgproc.</p>
+                <pre><code>use kornia_image::Image;
+use kornia_io::functional::read_image_any_rgb8;
+use kornia_imgproc::filter::box_blur;
 
-box_blur(&amp;img, &amp;mut out, ({kernel_size}, {kernel_size}))?;</code></pre>
+// kornia-rs 0.2.0. The same 256 px sample (&quot;Parrots&quot;):
+// https://www.kornia.org/playground/images/parrots.png
+let img = read_image_any_rgb8(&quot;parrots.png&quot;)?.into_inner();  // Image&lt;u8, 3&gt;
+let img = img.cast_and_scale::&lt;f32&gt;(1.0 / 255.0)?;           // Image&lt;f32, 3&gt; in [0, 1]
+let mut out = Image::&lt;f32, 3&gt;::from_size_val(img.size(), 0.0)?;
+box_blur(&amp;img, &amp;mut out, (5, 5))?;</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/filters.html#kornia.filters.box_blur">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
-                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/filters.blurring.html#kornia.filters.box_blur">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
             </article>
         </section>
 
@@ -293,7 +310,8 @@ box_blur(&amp;img, &amp;mut out, ({kernel_size}, {kernel_size}))?;</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

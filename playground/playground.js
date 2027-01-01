@@ -16,7 +16,7 @@
   const ROOT = new URL(document.body.dataset.base || "./", INITIAL_HREF).href;
   const NON_RELATIVE_URL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i;
   const RUN_DELAY_MS = 30;
-  const RUST_VERSION = "0.2.0";
+  const { fmt, fill, values: snippetValues, pythonSnippet, rustSnippet, metadata } = window.PGContent;
   let preferredLang = "python"; // code tab opened by default; the sidebar's Rust filter switches it
 
   // Freeze relative DOM URLs against the initial document URL before pushState changes
@@ -51,29 +51,12 @@
     return node;
   }
 
-  function fmt(value, param) {
-    if (param.type === "int") return String(Math.round(value));
-    if (param.type === "str") return String(value);
-    const s = Number(value).toFixed(4);
-    return s.replace(/\.?0+$/, "") || "0";
-  }
-
-  // Rust wants a float literal for f32 parameters
-  function fmtRust(value, param) {
-    const s = fmt(value, param);
-    return param.type === "float" && s.indexOf(".") === -1 ? s + ".0" : s;
-  }
-
   function nearest(values, target) {
     let best = 0;
     for (let i = 1; i < values.length; i++) {
       if (Math.abs(values[i] - target) < Math.abs(values[best] - target)) best = i;
     }
     return best;
-  }
-
-  function fill(template, values) {
-    return template.replace(/\{(\w+)\}/g, function (m, key) { return key in values ? values[key] : m; });
   }
 
   function loadImage(src) {
@@ -190,117 +173,6 @@
   }
   window.PGOverlays = { loadAnnotations: loadAnnotations, drawOverlays: drawOverlays, rows2d: rows2d, colors: OVERLAY };
 
-  function snippetValues(op, state) {
-    const values = { img: "img" };
-    op.params.forEach(function (p) {
-      values[p.name] = fmt(state.params[p.name], p);
-      // predefined kernels: {kernel_literal} expands to the tensor literal of the chosen kernel
-      if (p.literals) values[p.name + "_literal"] = p.literals[state.params[p.name]];
-      // values derived from a choice for the snippet, e.g. {strength_one_minus} -> 1 - strength
-      if (p.derived && p.derived[String(state.params[p.name])]) {
-        const d = p.derived[String(state.params[p.name])];
-        for (const k in d) values[p.name + "_" + k] = d[k];
-      }
-    });
-    return values;
-  }
-  window.PGSnippets = { values: snippetValues, fill: fill };
-
-  function pythonSnippet(op, state, registry) {
-    const values = snippetValues(op, state);
-    const image = registry.images.find(function (im) { return im.id === state.image; });
-    const lines = ["import torch", "import kornia", "from kornia.io import load_image", ""];
-    if (image) {
-      lines.push("# the " + registry.size + " px sample shown in the playground (\"" + image.label + "\"):");
-      lines.push("# https://kornia.org/playground/" + image.file);
-      lines.push("img = load_image(\"" + image.id + ".png\")[None]  # (1, 3, " + registry.size + ", " + registry.size + ") float in [0, 1]");
-    } else {
-      lines.push("img = load_image(\"my_photo.png\")[None]  # your own image: (1, 3, H, W) float in [0, 1]");
-    }
-    lines.push("");
-    if (op.guidance) {
-      lines.push("# the fixed guidance image (\"" + op.guidance.label + "\"): https://kornia.org/playground/" + op.guidance.file);
-      lines.push("guide = load_image(\"" + op.guidance.id + ".png\")[None]");
-      lines.push("");
-    }
-    if (state.kind === "video") {
-      const v = (registry.videos || []).find(function (x) { return x.id === state.image; });
-      if (v) lines.push("# in the playground the same call runs on every frame of " + v.mp4.split("/").pop() + " (" + v.license + ")");
-    }
-    if (op.stochastic) lines.push("torch.manual_seed(0)  # the browser draws its own random parameters");
-    lines.push("out = " + fill(op.snippet, values));
-    if (op.module_snippet) {
-      lines.push("");
-      lines.push("# the same operator as an nn.Module, e.g. inside nn.Sequential:");
-      lines.push("out = " + fill(op.module_snippet, values));
-    }
-    return lines.join("\n");
-  }
-
-  function rustSnippet(op, state, registry) {
-    const r = op.rust;
-    if (!r) return null;
-    const values = {};
-    op.params.forEach(function (p) { values[p.name] = fmtRust(state.params[p.name], p); });
-    const image = registry.images.find(function (im) { return im.id === state.image; });
-    const fitToGuide = !image && !!op.guidance;
-    const size = r.out_size ? fill(r.out_size, values) : "img.size()";
-    const needsImageSize = fitToGuide || (size + "\n" + r.call.join("\n")).indexOf("ImageSize") !== -1;
-    const imageUse = needsImageSize ? "kornia_image::{Image, ImageSize}" : "kornia_image::Image";
-    const extraUses = fitToGuide
-      ? [
-          "kornia_imgproc::crop::crop_image",
-          "kornia_imgproc::interpolation::InterpolationMode",
-          "kornia_imgproc::resize::resize"
-        ]
-      : [];
-    const uses = [imageUse, "kornia_io::functional::read_image_any_rgb8"].concat(r.use, extraUses).filter(function (u, i, arr) {
-      return arr.indexOf(u) === i;
-    });
-    const lines = uses.map(function (u) { return "use " + u + ";"; });
-    lines.push("");
-    if (image) {
-      lines.push("// kornia-rs " + RUST_VERSION + ". The same " + registry.size + " px sample (\"" + image.label + "\"):");
-      lines.push("// https://kornia.org/playground/" + image.file);
-    } else {
-      lines.push("// kornia-rs " + RUST_VERSION + ", on your own image:");
-    }
-    lines.push("let img = read_image_any_rgb8(\"" + (image ? image.id : "my_photo") + ".png\")?.into_inner();  // Image<u8, 3>");
-    if (r.input_range === "0..255") {
-      lines.push("let img = img.cast::<f32>()?;                                // Image<f32, 3> in [0, 255]");
-    } else {
-      lines.push("let img = img.cast_and_scale::<f32>(1.0 / 255.0)?;           // Image<f32, 3> in [0, 1]");
-    }
-    if (op.guidance) {
-      lines.push("// the fixed guidance image (\"" + op.guidance.label + "\"): https://kornia.org/playground/" + op.guidance.file);
-      lines.push("let img2 = read_image_any_rgb8(\"" + op.guidance.id + ".png\")?.into_inner()");
-      lines.push(r.input_range === "0..255" ? "    .cast::<f32>()?;" : "    .cast_and_scale::<f32>(1.0 / 255.0)?;");
-      if (fitToGuide) {
-        lines.push("// scale and center-crop to match the guidance image (as in the playground preview)");
-        lines.push("let (src, dst) = (img.size(), img2.size());");
-        lines.push("let scale = (dst.width as f32 / src.width as f32).max(dst.height as f32 / src.height as f32);");
-        lines.push("let scaled_size = ImageSize {");
-        lines.push("    width: ((src.width as f32 * scale).round() as usize).max(dst.width),");
-        lines.push("    height: ((src.height as f32 * scale).round() as usize).max(dst.height),");
-        lines.push("};");
-        lines.push("let mut scaled = Image::<f32, 3>::from_size_val(scaled_size, 0.0)?;");
-        lines.push("resize(&img, &mut scaled, InterpolationMode::Bilinear)?;");
-        lines.push("let mut cropped = Image::<f32, 3>::from_size_val(dst, 0.0)?;");
-        lines.push("crop_image(");
-        lines.push("    &scaled,");
-        lines.push("    &mut cropped,");
-        lines.push("    (scaled_size.width - dst.width) / 2,");
-        lines.push("    (scaled_size.height - dst.height) / 2,");
-        lines.push(")?;");
-        lines.push("let img = cropped;");
-      }
-    }
-    lines.push("let mut out = Image::<f32, " + r.channels + ">::from_size_val(" + size + ", 0.0)?;");
-    r.call.forEach(function (line) { lines.push(fill(line, values)); });
-    if (r.note) lines.push("// " + r.note);
-    return lines.join("\n");
-  }
-
   const sessions = {};
   function getSession(path) {
     if (!sessions[path]) {
@@ -371,6 +243,7 @@
         pick.querySelectorAll("button").forEach(function (b) { b.classList.toggle("pg-selected", b === btn); });
         capIn.textContent = "input · " + v.label + " · " + N + "×" + N + "×" + N + " · drag to orbit, wheel to zoom";
         applyColormap();
+        renderCode();
         loadVolume();
       });
       pick.appendChild(btn);
@@ -444,24 +317,6 @@
       return op.select_order.map(function (name) { const p = op.params.find(function (q) { return q.name === name; }); return fmt(state.params[name], p); }).join("|");
     }
     function graphFile() { const key = graphKey(); return op.slug + (key === "default" ? "" : "-" + key.replace(/\|/g, "_")) + ".onnx"; }
-    function pyValues() {
-      const values = { img: "vol" };
-      op.params.forEach(function (p) {
-        values[p.name] = fmt(state.params[p.name], p);
-        if (p.literals) values[p.name + "_literal"] = p.literals[state.params[p.name]];
-        if (p.derived && p.derived[String(state.params[p.name])]) { const d = p.derived[String(state.params[p.name])]; for (const k in d) values[p.name + "_" + k] = d[k]; }
-      });
-      return values;
-    }
-    function pythonCode() {
-      const lines = ["import numpy as np", "import torch", "import kornia", "",
-        "# the " + N + "³ phantom shown in the playground, raw float32 (D, H, W): https://kornia.org/playground/" + (vol ? vol.file : "volumes/phantom.bin"),
-        'vol = torch.from_numpy(np.fromfile("phantom.bin", np.float32).reshape(1, 1, ' + N + ", " + N + ", " + N + "))", ""];
-      if (op.stochastic) lines.push("torch.manual_seed(0)  # the browser draws its own random parameters");
-      lines.push("out = " + fill(op.snippet, pyValues()));
-      if (op.module_snippet) { lines.push(""); lines.push("# the same operator as an nn.Module:"); lines.push("out = " + fill(op.module_snippet, pyValues())); }
-      return lines.join("\n");
-    }
     function onnxCode() {
       const feeds = ['"' + op.inputs[0] + '": vol'];
       let k = 1;
@@ -518,7 +373,7 @@
 
     function setCode(c, text) { c.textContent = text; if (typeof hljs !== "undefined") { c.removeAttribute("data-highlighted"); hljs.highlightElement(c); } }
     function renderCode() {
-      setCode(pres.python, pythonCode());
+      setCode(pres.python, pythonSnippet(op, { params: state.params, volume: vol }, registry));
       if (frames) {
         table.innerHTML = "";
         [["Rendering", "volumes rendered offline with kornia " + registry.kornia + "; this operator cannot export to ONNX yet" + (op.frames.note ? ": " + op.frames.note : "")],
@@ -1473,6 +1328,19 @@
     });
   }
 
+  function updateMetadata(page) {
+    document.title = page.title;
+    document.querySelector('link[rel="canonical"]').href = page.url;
+    document.querySelector('meta[property="og:url"]').content = page.url;
+    document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (tag) {
+      tag.content = page.title;
+    });
+    document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (tag) {
+      tag.content = page.description;
+    });
+    document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(page.schema);
+  }
+
   function init(registry) {
     initNavToggle();
     if (typeof ort !== "undefined") {
@@ -1521,7 +1389,7 @@
       setMode("models");
       detail.innerHTML = "";
       window.PGModels.render(model, registry, modelsIndex, detail, ROOT);
-      document.title = model.name + " - Kornia Playground";
+      updateMetadata(metadata(model, "models"));
       const docs = document.getElementById("pg-link-docs");
       if (docs) docs.href = model.doc_url;
       const issue = document.getElementById("pg-link-issue");
@@ -1534,12 +1402,14 @@
       if (push && window.innerWidth < 900) detail.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function select(op, push) {
+    function select(op, push, catalog = false) {
       setMode("ops");
       detail.innerHTML = "";
       if (op.status === "unsupported") buildUnsupported(op, detail);
       else buildWidget(op, registry, detail);
-      document.title = op.name + " - Kornia Playground";
+      // The catalog demonstrates an operator, but the catalog itself remains the page.
+      if (catalog) detail.querySelector("h1").textContent = "Kornia Vision Playground";
+      updateMetadata(metadata(catalog ? null : op, "ops"));
       const docs = document.getElementById("pg-link-docs");
       if (docs) docs.href = op.doc_url;
       const issue = document.getElementById("pg-link-issue");
@@ -1563,7 +1433,7 @@
     const initial = registry.ops.find(function (o) { return o.id === wanted || o.slug === wanted; }) ||
       registry.ops.find(function (o) { return o.id === "kornia.filters.gaussian_blur2d"; }) ||
       registry.ops.find(function (o) { return o.status === "live"; });
-    if (initial && !wantedModel) select(initial, false);
+    if (initial && !wantedModel) select(initial, false, !wanted);
 
     let initialModel = null;
     fetch(ROOT + "models/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (idx) {
@@ -1581,7 +1451,7 @@
       const mid = ev.state && ev.state.model;
       const op = id ? registry.ops.find(function (o) { return o.id === id; }) : null;
       const model = mid && modelsIndex ? modelsIndex.models.find(function (m) { return m.id === mid; }) : null;
-      if (model) selectModel(model, false); else if (op) select(op, false); else if (initialModel) selectModel(initialModel, false); else if (initial) select(initial, false);
+      if (model) selectModel(model, false); else if (op) select(op, false); else if (initialModel) selectModel(initialModel, false); else if (initial) select(initial, false, !wanted && !wantedModel);
     });
   }
 

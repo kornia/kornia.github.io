@@ -28,6 +28,17 @@ jobs:
       - name: Check site structure
         run: python3 .github/scripts/check_site.py
 
+      - name: Install Python-Markdown for the blog entries in llms.txt
+        run: python3 -m pip install --disable-pip-version-check markdown
+
+      - name: Check Playground examples, metadata and agent index
+        run: |
+          node --check playground/playground.js
+          node --check playground/pipeline.js
+          python3 scripts/prerender_playground.py
+          python3 scripts/build_llms.py
+          git diff --exit-code -- playground llms.txt
+
       # Ensure generated RSS feeds stay in sync with news.json and blog posts
       # (protected master rejects bot pushes, so feeds must be committed in PRs).
       - name: Check News, homepage links and RSS feed are up to date

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>normalize_min_max - Kornia Playground</title>
-    <meta name="description" content="Try kornia.enhance.normalize_min_max live in your browser: Stretches each image to [0, 1]. Copy Python/Rust code or export ONNX.">
+    <meta name="description" content="kornia.enhance.normalize_min_max — Stretches each image to [0, 1]. Run locally with ONNX. Includes Python and Rust code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/enhance-normalize_min_max/">
     <meta property="og:title" content="normalize_min_max - Kornia Playground">
-    <meta property="og:description" content="Try kornia.enhance.normalize_min_max in your browser: Stretches each image to [0, 1].">
+    <meta property="og:description" content="kornia.enhance.normalize_min_max — Stretches each image to [0, 1]. Run locally with ONNX. Includes Python and Rust code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="normalize_min_max - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia.enhance.normalize_min_max in your browser: Stretches each image to [0, 1].">
+    <meta name="twitter:description" content="kornia.enhance.normalize_min_max — Stretches each image to [0, 1]. Run locally with ONNX. Includes Python and Rust code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
+            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
             {"@type": "ListItem", "position": 3, "name": "normalize_min_max", "item": "https://www.kornia.org/playground/ops/enhance-normalize_min_max/"}
           ]
         },
@@ -212,17 +212,33 @@
             <article class="pg-static">
                 <h1>normalize_min_max</h1>
                 <p><code>kornia.enhance.normalize_min_max</code> (Enhance) &mdash; Stretches each image to [0, 1].</p>
+                <p>Runs locally with ONNX Runtime Web. The ONNX graph is available to download.</p>
                 <h2>Python (PyTorch)</h2>
-                <pre><code>import kornia
+                <p>Run <code>pip install "kornia[io]"</code> and save <a href="https://www.kornia.org/playground/images/parrots.png" download>parrots.png</a> beside the script.</p>
+                <pre><code>import torch
+import kornia
+from kornia.io import load_image
+
+# the 256 px sample shown in the playground (&quot;Parrots&quot;):
+# https://www.kornia.org/playground/images/parrots.png
+img = load_image(&quot;parrots.png&quot;)[None]  # (1, 3, 256, 256) float in [0, 1]
 
 out = kornia.enhance.normalize_min_max(img)</code></pre>
                 <h2>Rust (kornia-rs)</h2>
-                <pre><code>use kornia_imgproc::normalize::normalize_min_max;
+                <p>Use this snippet inside a function returning <code>Result</code> with kornia-image, kornia-io and kornia-imgproc.</p>
+                <pre><code>use kornia_image::Image;
+use kornia_io::functional::read_image_any_rgb8;
+use kornia_imgproc::normalize::normalize_min_max;
 
+// kornia-rs 0.2.0. The same 256 px sample (&quot;Parrots&quot;):
+// https://www.kornia.org/playground/images/parrots.png
+let img = read_image_any_rgb8(&quot;parrots.png&quot;)?.into_inner();  // Image&lt;u8, 3&gt;
+let img = img.cast_and_scale::&lt;f32&gt;(1.0 / 255.0)?;           // Image&lt;f32, 3&gt; in [0, 1]
+let mut out = Image::&lt;f32, 3&gt;::from_size_val(img.size(), 0.0)?;
 normalize_min_max(&amp;img, &amp;mut out, 0.0, 1.0)?;</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/enhance.html#kornia.enhance.normalize_min_max">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
-                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/enhance.normalization.html#kornia.enhance.normalize_min_max">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
             </article>
         </section>
 
@@ -284,7 +300,8 @@ normalize_min_max(&amp;img, &amp;mut out, 0.0, 1.0)?;</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RandomDepthicalFlip3D - Kornia Playground</title>
-    <meta name="description" content="Try kornia.augmentation.RandomDepthicalFlip3D live in your browser: Flips the volume along depth. Copy Python/Rust code or export ONNX.">
+    <meta name="description" content="kornia.augmentation.RandomDepthicalFlip3D — Flips the volume along depth. Run locally with ONNX. Includes Python code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/augmentation-RandomDepthicalFlip3D/">
     <meta property="og:title" content="RandomDepthicalFlip3D - Kornia Playground">
-    <meta property="og:description" content="Try kornia.augmentation.RandomDepthicalFlip3D in your browser: Flips the volume along depth.">
+    <meta property="og:description" content="kornia.augmentation.RandomDepthicalFlip3D — Flips the volume along depth. Run locally with ONNX. Includes Python code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="RandomDepthicalFlip3D - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia.augmentation.RandomDepthicalFlip3D in your browser: Flips the volume along depth.">
+    <meta name="twitter:description" content="kornia.augmentation.RandomDepthicalFlip3D — Flips the volume along depth. Run locally with ONNX. Includes Python code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
+            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
             {"@type": "ListItem", "position": 3, "name": "RandomDepthicalFlip3D", "item": "https://www.kornia.org/playground/ops/augmentation-RandomDepthicalFlip3D/"}
           ]
         },
@@ -212,20 +212,27 @@
             <article class="pg-static">
                 <h1>RandomDepthicalFlip3D</h1>
                 <p><code>kornia.augmentation.RandomDepthicalFlip3D</code> (Augmentation) &mdash; Flips the volume along depth.</p>
+                <p>Runs locally with ONNX Runtime Web. The ONNX graph is available to download.</p>
                 <h2>Parameters</h2>
                 <table>
                     <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
                     <tbody>
-                        <tr><td><code>p</code></td><td><code>1.0</code></td><td>float</td></tr>
+                        <tr><td><code>p</code></td><td><code>1.0</code></td><td>options: 1.0</td></tr>
                     </tbody>
                 </table>
                 <h2>Python (PyTorch)</h2>
-                <pre><code>import kornia
+                <p>Run <code>pip install "kornia[io]"</code> and save <a href="https://www.kornia.org/playground/volumes/phantom.bin" download>phantom.bin</a> beside the script.</p>
+                <pre><code>import numpy as np
+import torch
+import kornia
 
-out = kornia.augmentation.RandomDepthicalFlip3D(p=1.0)(img)</code></pre>
+# Download 3D phantom (float32, D × H × W) from https://www.kornia.org/playground/volumes/phantom.bin
+vol = torch.from_numpy(np.fromfile(&quot;phantom.bin&quot;, np.float32).reshape(1, 1, 48, 48, 48))
+
+out = kornia.augmentation.RandomDepthicalFlip3D(p=1.0)(vol)</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.module.html#kornia.augmentation.RandomDepthicalFlip3D">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
-                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.transforms3d.html#kornia.augmentation.RandomDepthicalFlip3D">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
             </article>
         </section>
 
@@ -287,7 +294,8 @@ out = kornia.augmentation.RandomDepthicalFlip3D(p=1.0)(img)</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

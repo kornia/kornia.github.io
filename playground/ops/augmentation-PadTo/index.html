@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PadTo - Kornia Playground</title>
-    <meta name="description" content="Try kornia.augmentation.PadTo live in your browser: Pads to a fixed size. Copy Python/Rust code or export ONNX.">
+    <meta name="description" content="kornia.augmentation.PadTo — Pads to a fixed size. Run locally with ONNX. Includes Python code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/augmentation-PadTo/">
     <meta property="og:title" content="PadTo - Kornia Playground">
-    <meta property="og:description" content="Try kornia.augmentation.PadTo in your browser: Pads to a fixed size.">
+    <meta property="og:description" content="kornia.augmentation.PadTo — Pads to a fixed size. Run locally with ONNX. Includes Python code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="PadTo - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia.augmentation.PadTo in your browser: Pads to a fixed size.">
+    <meta name="twitter:description" content="kornia.augmentation.PadTo — Pads to a fixed size. Run locally with ONNX. Includes Python code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
@@ -31,7 +31,7 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Experiment", "item": "https://www.kornia.org/playground/"},
+            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
             {"@type": "ListItem", "position": 3, "name": "PadTo", "item": "https://www.kornia.org/playground/ops/augmentation-PadTo/"}
           ]
         },
@@ -212,20 +212,28 @@
             <article class="pg-static">
                 <h1>PadTo</h1>
                 <p><code>kornia.augmentation.PadTo</code> (Augmentation) &mdash; Pads to a fixed size.</p>
+                <p>Runs locally with ONNX Runtime Web. The ONNX graph is available to download.</p>
                 <h2>Parameters</h2>
                 <table>
                     <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
                     <tbody>
-                        <tr><td><code>size</code></td><td><code>320</code></td><td>int</td></tr>
+                        <tr><td><code>size</code></td><td><code>320</code></td><td>options: 288, 320, 384</td></tr>
                     </tbody>
                 </table>
                 <h2>Python (PyTorch)</h2>
-                <pre><code>import kornia
+                <p>Run <code>pip install "kornia[io]"</code> and save <a href="https://www.kornia.org/playground/images/parrots.png" download>parrots.png</a> beside the script.</p>
+                <pre><code>import torch
+import kornia
+from kornia.io import load_image
+
+# the 256 px sample shown in the playground (&quot;Parrots&quot;):
+# https://www.kornia.org/playground/images/parrots.png
+img = load_image(&quot;parrots.png&quot;)[None]  # (1, 3, 256, 256) float in [0, 1]
 
 out = kornia.augmentation.PadTo((320, 320))(img)</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.module.html#kornia.augmentation.PadTo">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
-                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.geometric.html#kornia.augmentation.PadTo">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
             </article>
         </section>
 
@@ -287,7 +295,8 @@ out = kornia.augmentation.PadTo((320, 320))(img)</code></pre>
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_blog  # noqa: E402
+from playground_summary import operator_summary  # noqa: E402
 
 SITE = "https://www.kornia.org"
 
@@ -30,7 +31,6 @@ def build_llms_txt() -> str:
     models_idx = json.loads((ROOT / "playground/models/index.json").read_text(encoding="utf-8"))
     ops = registry.get("ops", [])
     models = models_idx.get("models", [])
-    live_ops = sum(1 for op in ops if op.get("status") != "unsupported")
 
     lines: list[str] = [
         "# Kornia",
@@ -63,7 +63,7 @@ def build_llms_txt() -> str:
         "",
         "## Interactive Tools",
         "",
-        f"- [Vision Playground]({SITE}/playground/): {len(ops)} Kornia operators ({live_ops} live in-browser via ONNX Runtime Web) with Python, Rust, and ONNX exports",
+        f"- [Vision Playground]({SITE}/playground/): {operator_summary(ops)}",
         f"- [Pipeline Builder]({SITE}/playground/pipelines/): Chain vision operators and models in the browser and export as one ONNX graph",
         f"- [Robot Simulator]({SITE}/robot/): MuJoCo WebAssembly robot simulator with live Kornia vision pipelines and ground-truth depth",
         "",
@@ -72,8 +72,9 @@ def build_llms_txt() -> str:
     ]
 
     for m in models:
+        api = ", ".join(f"`{symbol}`" for symbol in m.get("api", [m["id"]]))
         lines.append(
-            f"- [{m['name']}]({SITE}/playground/models/{m['slug']}/): {m.get('summary', '').strip()} (API: `{m['id']}`)"
+            f"- [{m['name']}]({SITE}/playground/models/{m['slug']}/): {m.get('summary', '').strip()} (API: {api})"
         )
 
     lines += [
@@ -98,7 +99,7 @@ def build_llms_txt() -> str:
         "",
         "## Machine-Readable Feeds & Catalogs",
         "",
-        f"- [Playground Operator Registry (JSON)]({SITE}/playground/registry.json): Full structured metadata, parameters, Python/Rust snippets, and ONNX URLs for all {len(ops)} operators",
+        f"- [Playground Operator Registry (JSON)]({SITE}/playground/registry.json): Execution modes and parameters for {len(ops)} operators, with code templates and ONNX graph paths where available",
         f"- [Playground Models Index (JSON)]({SITE}/playground/models/index.json): Metadata, sizes, licenses, and code snippets for all {len(models)} browser/server models",
         f"- [News Feed (JSON)]({SITE}/news.json): Structured release notes and announcements",
         f"- [Ecosystem Stats (JSON)]({SITE}/stats.json): GitHub star/contributor counts and PyPI download stats",

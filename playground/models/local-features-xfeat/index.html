@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>XFeat keypoints and matching - Kornia Playground</title>
-    <meta name="description" content="Try XFeat keypoints and matching in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.…">
+    <meta name="description" content="XFeat keypoints and matching — Run in your browser or download ONNX.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/models/local-features-xfeat/">
     <meta property="og:title" content="XFeat keypoints and matching - Kornia Playground">
-    <meta property="og:description" content="Try XFeat keypoints and matching in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.">
+    <meta property="og:description" content="XFeat keypoints and matching — Run in your browser or download ONNX.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="XFeat keypoints and matching - Kornia Playground">
-    <meta name="twitter:description" content="Try XFeat keypoints and matching in your browser: Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.">
+    <meta name="twitter:description" content="XFeat keypoints and matching — Run in your browser or download ONNX.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
 {
@@ -55,13 +55,6 @@
         "SoftwareApplication",
         "SoftwareSourceCode"
       ],
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
       "name": "kornia.feature.XFeat",
       "alternateName": "XFeat keypoints and matching",
       "description": "Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.",
@@ -75,6 +68,13 @@
         "name": "Kornia",
         "url": "https://www.kornia.org/",
         "applicationCategory": "DeveloperApplication"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
     }
   ]
@@ -258,7 +258,7 @@ xfeat = XFeat.from_pretrained(top_k=512)
 feats = xfeat.detectAndCompute(x)[0]                  # keypoints (N, 2), scores (N,), descriptors (N, 64)
 idx0, idx1 = xfeat.match(feats[&quot;descriptors&quot;], feats_other[&quot;descriptors&quot;], min_cossim=0.82)</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.html#kornia.feature.XFeat">Kornia API reference</a> &middot; <a href="https://huggingface.co/kornia/ONNX_models/resolve/main/models/kornia.feature.xfeat.XFeat_256x256.onnx">Download ONNX model</a> &middot; <a href="https://github.com/verlab/accelerated_features">Upstream repository</a></p>
+                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.local_features.html#kornia.feature.XFeat">Kornia API reference</a> &middot; <a href="https://huggingface.co/kornia/ONNX_models/resolve/main/models/kornia.feature.xfeat.XFeat_256x256.onnx">Download ONNX model</a> &middot; <a href="https://github.com/verlab/accelerated_features">Upstream repository</a></p>
                 <noscript><p class="pg-status pg-error">Interactive browser inference requires JavaScript.</p></noscript>
             </article>
         </section>
@@ -321,7 +321,8 @@ idx0, idx1 = xfeat.match(feats[&quot;descriptors&quot;], feats_other[&quot;descr
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
     <script defer src="../../models.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

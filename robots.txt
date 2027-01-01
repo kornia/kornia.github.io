@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /dashboard/
-Disallow: /hub/
 
 Sitemap: https://www.kornia.org/sitemap.xml
 Sitemap: https://www.kornia.org/tutorials/sitemap.xml

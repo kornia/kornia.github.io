@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DexiNed edge detection - Kornia Playground</title>
-    <meta name="description" content="Try DexiNed edge detection in your browser: Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers. Download ONNX or copy…">
+    <meta name="description" content="DexiNed edge detection — Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers. Run on the server after signing in.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/models/edges-dexined/">
     <meta property="og:title" content="DexiNed edge detection - Kornia Playground">
-    <meta property="og:description" content="Try DexiNed edge detection in your browser: Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers.">
+    <meta property="og:description" content="DexiNed edge detection — Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers. Run on the server after signing in.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="DexiNed edge detection - Kornia Playground">
-    <meta name="twitter:description" content="Try DexiNed edge detection in your browser: Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers.">
+    <meta name="twitter:description" content="DexiNed edge detection — Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers. Run on the server after signing in.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
 {
@@ -55,13 +55,6 @@
         "SoftwareApplication",
         "SoftwareSourceCode"
       ],
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
       "name": "kornia.contrib.EdgeDetectorBuilder",
       "alternateName": "DexiNed edge detection",
       "description": "Dense extreme inception network for edges: kornia's full 140 MB model, run on our servers.",
@@ -75,6 +68,13 @@
         "name": "Kornia",
         "url": "https://www.kornia.org/",
         "applicationCategory": "DeveloperApplication"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
     }
   ]
@@ -320,7 +320,8 @@ edge_map = edges(x)[0]                                        # (1, 1, H, W), x 
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
     <script defer src="../../models.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

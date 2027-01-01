@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LoFTR dense matching - Kornia Playground</title>
-    <meta name="description" content="Try LoFTR dense matching in your browser: Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers. Download ONNX…">
+    <meta name="description" content="LoFTR dense matching — Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers. Run on the server after signing in.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/models/local-features-loftr/">
     <meta property="og:title" content="LoFTR dense matching - Kornia Playground">
-    <meta property="og:description" content="Try LoFTR dense matching in your browser: Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers.">
+    <meta property="og:description" content="LoFTR dense matching — Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers. Run on the server after signing in.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="LoFTR dense matching - Kornia Playground">
-    <meta name="twitter:description" content="Try LoFTR dense matching in your browser: Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers.">
+    <meta name="twitter:description" content="LoFTR dense matching — Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers. Run on the server after signing in.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
 {
@@ -55,13 +55,6 @@
         "SoftwareApplication",
         "SoftwareSourceCode"
       ],
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
       "name": "kornia.feature.LoFTR",
       "alternateName": "LoFTR dense matching",
       "description": "Detector-free transformer matching between two images, kornia's outdoor weights, run on our servers.",
@@ -75,6 +68,13 @@
         "name": "Kornia",
         "url": "https://www.kornia.org/",
         "applicationCategory": "DeveloperApplication"
+      },
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
       }
     }
   ]
@@ -258,7 +258,7 @@ matcher = LoFTR(pretrained=&quot;outdoor&quot;)
 out = matcher({&quot;image0&quot;: gray0, &quot;image1&quot;: gray1})     # (1, 1, H, W) grayscale in [0, 1]
 kpts0, kpts1, conf = out[&quot;keypoints0&quot;], out[&quot;keypoints1&quot;], out[&quot;confidence&quot;]</code></pre>
                 <h2>Resources</h2>
-                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.html#kornia.feature.LoFTR">Kornia API reference</a> &middot; <a href="https://github.com/zju3dv/LoFTR">Upstream repository</a></p>
+                <p><a href="../../">All playground operators &amp; models</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/feature.matching.html#kornia.feature.LoFTR">Kornia API reference</a> &middot; <a href="https://github.com/zju3dv/LoFTR">Upstream repository</a></p>
                 <noscript><p class="pg-status pg-error">Interactive browser inference requires JavaScript.</p></noscript>
             </article>
         </section>
@@ -321,7 +321,8 @@ kpts0, kpts1, conf = out[&quot;keypoints0&quot;], out[&quot;keypoints1&quot;], o
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
     <script defer src="../../models.js?v=20260966"></script>
-    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../content.js?v=20270102"></script>
+    <script defer src="../../playground.js?v=20270102"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>
