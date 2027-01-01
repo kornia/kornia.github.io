@@ -159,7 +159,7 @@ def defer_body_scripts(text: str) -> str:
     after = re.sub(r'    <script defer src="[^"]*content\.js[^"]*"></script>\n', "", after)
     after = re.sub(
         r'<script (?:defer )?src="([^"]*?)(?:playground\.js)(?:\?[^"]*)?"></script>',
-        r'<script defer src="\1content.js?v=20270102"></script>\n    <script defer src="\1playground.js?v=20270102"></script>',
+        r'<script defer src="\1content.js?v=20270103"></script>\n    <script defer src="\1playground.js?v=20270103"></script>',
         after,
     )
     after = re.sub(r'<script\s+src="[^"]+"\s*></script>', _add_defer, after)

@@ -46,6 +46,21 @@ jobs:
           python3 .github/scripts/build_feed.py
           git diff --exit-code -- index.html news/index.html feed.xml
 
+  playground:
+    name: Playground numerical examples
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CPU dependencies
+        run: |
+          python3 -m pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          python3 -m pip install "kornia[io]==0.10.0" onnxruntime==1.29.0
+      - name: Compare rendered Python examples with ONNX outputs
+        run: python3 scripts/playground_parity.py
+
   html:
     name: HTML conformance
     runs-on: ubuntu-latest

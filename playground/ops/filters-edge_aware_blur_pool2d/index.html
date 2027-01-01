@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>edge_aware_blur_pool2d - Kornia Playground</title>
-    <meta name="description" content="kornia.filters.edge_aware_blur_pool2d — BlurPool that keeps edges above a threshold sharp; the output is half size. Run locally with ONNX. Includes Python code.">
+    <meta name="description" content="kornia.filters.edge_aware_blur_pool2d — Blur smooth regions while preserving strong edges. Run locally with ONNX. Includes Python code.">
     <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
     <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
@@ -13,7 +13,7 @@
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/filters-edge_aware_blur_pool2d/">
     <meta property="og:title" content="edge_aware_blur_pool2d - Kornia Playground">
-    <meta property="og:description" content="kornia.filters.edge_aware_blur_pool2d — BlurPool that keeps edges above a threshold sharp; the output is half size. Run locally with ONNX. Includes Python code.">
+    <meta property="og:description" content="kornia.filters.edge_aware_blur_pool2d — Blur smooth regions while preserving strong edges. Run locally with ONNX. Includes Python code.">
     <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -21,34 +21,54 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="edge_aware_blur_pool2d - Kornia Playground">
-    <meta name="twitter:description" content="kornia.filters.edge_aware_blur_pool2d — BlurPool that keeps edges above a threshold sharp; the output is half size. Run locally with ONNX. Includes Python code.">
+    <meta name="twitter:description" content="kornia.filters.edge_aware_blur_pool2d — Blur smooth regions while preserving strong edges. Run locally with ONNX. Includes Python code.">
     <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "BreadcrumbList",
+      "itemListElement": [
         {
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Kornia", "item": "https://www.kornia.org/"},
-            {"@type": "ListItem", "position": 2, "name": "Playground", "item": "https://www.kornia.org/playground/"},
-            {"@type": "ListItem", "position": 3, "name": "edge_aware_blur_pool2d", "item": "https://www.kornia.org/playground/ops/filters-edge_aware_blur_pool2d/"}
-          ]
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
         },
         {
-          "@type": "SoftwareSourceCode",
-          "name": "kornia.filters.edge_aware_blur_pool2d",
-          "alternateName": "edge_aware_blur_pool2d",
-          "description": "BlurPool that keeps edges above a threshold sharp; the output is half size.",
-          "url": "https://www.kornia.org/playground/ops/filters-edge_aware_blur_pool2d/",
-          "codeRepository": "https://github.com/kornia/kornia",
-          "programmingLanguage": "Python",
-          "runtimePlatform": "PyTorch",
-          "license": "https://www.apache.org/licenses/LICENSE-2.0",
-          "isPartOf": {"@type": "SoftwareApplication", "name": "Kornia", "url": "https://www.kornia.org/", "applicationCategory": "DeveloperApplication"}
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Playground",
+          "item": "https://www.kornia.org/playground/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "edge_aware_blur_pool2d",
+          "item": "https://www.kornia.org/playground/ops/filters-edge_aware_blur_pool2d/"
         }
       ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "kornia.filters.edge_aware_blur_pool2d",
+      "alternateName": "edge_aware_blur_pool2d",
+      "description": "Blur smooth regions while preserving strong edges. The threshold is an intensity ratio greater than 1. The output keeps the input size.",
+      "url": "https://www.kornia.org/playground/ops/filters-edge_aware_blur_pool2d/",
+      "codeRepository": "https://github.com/kornia/kornia",
+      "programmingLanguage": "Python",
+      "runtimePlatform": "PyTorch",
+      "license": "https://www.apache.org/licenses/LICENSE-2.0",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/",
+        "applicationCategory": "DeveloperApplication"
+      }
     }
+  ]
+}
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -82,7 +102,7 @@
                         <a class="nav-card" href="../../../playground/">
                             <span class="nav-card-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                             <span class="nav-card-title">Vision operators</span>
-                            <span class="nav-card-desc">Every kornia image operator running live in your browser, with the code in Python and Rust and an ONNX download.</span>
+                            <span class="nav-card-desc">Explore image operators with Python examples, browser demos and previews. Some operators also offer Rust examples or ONNX downloads.</span>
                         </a>
                         <a class="nav-card" href="../../../playground/models/object-detection-rtdetr/">
                             <span class="nav-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
@@ -211,14 +231,14 @@
         <section class="pg-detail" id="pg-ops">
             <article class="pg-static">
                 <h1>edge_aware_blur_pool2d</h1>
-                <p><code>kornia.filters.edge_aware_blur_pool2d</code> (Filters) &mdash; BlurPool that keeps edges above a threshold sharp; the output is half size.</p>
+                <p><code>kornia.filters.edge_aware_blur_pool2d</code> (Filters) &mdash; Blur smooth regions while preserving strong edges. The threshold is an intensity ratio greater than 1. The output keeps the input size.</p>
                 <p>Runs locally with ONNX Runtime Web. The ONNX graph is available to download.</p>
                 <h2>Parameters</h2>
                 <table>
                     <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
                     <tbody>
                         <tr><td><code>kernel_size</code></td><td><code>3</code></td><td>options: 3, 5, 7</td></tr>
-                        <tr><td><code>edge_threshold</code></td><td><code>1.25</code></td><td>options: 0.5, 1.25, 2.5</td></tr>
+                        <tr><td><code>edge_threshold</code></td><td><code>1.25</code></td><td>options: 1.25, 2.5</td></tr>
                     </tbody>
                 </table>
                 <h2>Python (PyTorch)</h2>
@@ -299,8 +319,8 @@ out = kornia.filters.EdgeAwareBlurPool2D(3, edge_threshold=1.25)(img)</code></pr
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../content.js?v=20270102"></script>
-    <script defer src="../../playground.js?v=20270102"></script>
+    <script defer src="../../content.js?v=20270103"></script>
+    <script defer src="../../playground.js?v=20270103"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

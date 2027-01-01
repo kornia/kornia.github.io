@@ -82,7 +82,7 @@
                         <a class="nav-card" href="../../../playground/">
                             <span class="nav-card-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                             <span class="nav-card-title">Vision operators</span>
-                            <span class="nav-card-desc">Every kornia image operator running live in your browser, with the code in Python and Rust and an ONNX download.</span>
+                            <span class="nav-card-desc">Explore image operators with Python examples, browser demos and previews. Some operators also offer Rust examples or ONNX downloads.</span>
                         </a>
                         <a class="nav-card" href="../../../playground/models/object-detection-rtdetr/">
                             <span class="nav-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>
@@ -233,7 +233,7 @@ vol = torch.from_numpy(np.fromfile(&quot;phantom.bin&quot;, np.float32).reshape(
 center = vol.new_full((1, 3), (vol.shape[-1] - 1) / 2)
 angles = vol.new_tensor([[0, 0, 20]])
 matrix = kornia.geometry.transform.get_projective_transform(center, angles, vol.new_full((1, 3), 1.0))
-out = kornia.geometry.transform.affine3d(vol, matrix)  # matrix: (1, 3, 4), e.g. a rotation of 20° about z scaled by 1.0, built with kornia.geometry.conversions</code></pre>
+out = kornia.geometry.transform.affine3d(vol, matrix)  # matrix: (1, 3, 4), e.g. a rotation of 20° about z scaled by 1.0</code></pre>
                 <h2>Resources</h2>
                 <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/geometry.transform.html#kornia.geometry.transform.affine3d">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
                 <noscript><p class="pg-status pg-error">Interactive controls require JavaScript.</p></noscript>
@@ -298,8 +298,8 @@ out = kornia.geometry.transform.affine3d(vol, matrix)  # matrix: (1, 3, 4), e.g.
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
     <script defer src="../../models.js?v=20260966"></script>
     <script defer src="../../../cache.js?v=20260966"></script>
-    <script defer src="../../content.js?v=20270102"></script>
-    <script defer src="../../playground.js?v=20270102"></script>
+    <script defer src="../../content.js?v=20270103"></script>
+    <script defer src="../../playground.js?v=20270103"></script>
     <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>

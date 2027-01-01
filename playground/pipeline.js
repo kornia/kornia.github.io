@@ -38,7 +38,7 @@
     return node;
   }
   function fmt(value, param) {
-    if (param && param.type === "str") return '"' + value + '"';
+    if (param && param.type === "str") return String(value);
     if (param && param.type === "int") return String(Math.round(Number(value)));
     const n = Number(value);
     return Number.isInteger(n) ? n.toFixed(1) : String(Number(n.toFixed(4)));
@@ -59,10 +59,10 @@
   function graphPath(table, key) {
     if (!table) return null;
     if (table[key] != null) return table[key];
-    const want = key.split("|").map(Number);
+    const want = key.split("|");
     const hit = Object.keys(table).find(function (k) {
-      const got = k.split("|").map(Number);
-      return got.length === want.length && got.every(function (v, i) { return v === want[i] || (Number.isNaN(v) && Number.isNaN(want[i])); });
+      const got = k.split("|");
+      return got.length === want.length && got.every(function (v, i) { return v === want[i] || Number(v) === Number(want[i]); });
     });
     return hit != null ? table[hit] : null;
   }
@@ -355,9 +355,19 @@
       rows[d]++;
     });
   }
+  function upgradeControls(pipe) {
+    // Older saved pipelines allowed a threshold that Kornia now rejects.
+    for (const n of pipe.nodes || []) {
+      if (n.op === "kornia.filters.edge_aware_blur_pool2d" && n.params && Number(n.params.edge_threshold) === 0.5) {
+        n.params.edge_threshold = defaults(opById(n.op)).edge_threshold;
+      }
+    }
+    return pipe;
+  }
   // version 1: {steps:[{op, params}], model} -> a chain
   function migrate(pipe) {
-    if (!pipe || pipe.version === VERSION) return pipe;
+    if (!pipe) return pipe;
+    if (pipe.version === VERSION) return upgradeControls(pipe);
     const nodes = [], edges = [];
     const input = { id: "in_" + uid(), kind: "input", type: "image" };
     nodes.push(input);
@@ -377,7 +387,7 @@
     nodes.push(out); edges.push({ from: prev.id, out: prev.port, to: out.id, in: "in" });
     const v2 = { id: pipe.id || uid(), name: pipe.name || "My pipeline", note: pipe.note || "", version: VERSION, created: pipe.created || Date.now(), nodes: nodes, edges: edges };
     try { autoLayout(v2); } catch (e) { /* leave positions */ }
-    return v2;
+    return upgradeControls(v2);
   }
 
   // ------------------------------------------------------------------ composer
@@ -415,7 +425,7 @@
         const key = graphKey(op, n.params);
         const path = graphPath(multi ? op.graphs_multi : op.graphs, key);
         if (!path) throw new Error(op.name + ": no graph for these parameters");
-        return fetchModel(ROOT + path).then(function (bytes) { return { node: n, op: op, multi: multi, bytes: bytes }; });
+        return fetchModel(ROOT + path + (op.graph_version ? "?v=" + op.graph_version : "")).then(function (bytes) { return { node: n, op: op, multi: multi, bytes: bytes }; });
       }
       if (n.kind === "model") {
         const m = modelById(n.model);
@@ -584,7 +594,7 @@
                    edges: docu.edges.map(function (e) { return { from: e.from, out: e.out, to: e.to, in: e.in }; }) };
     topo(pipe);   // throws on a cycle
     if (!pipe.nodes.some(function (n) { return n.x !== undefined; })) autoLayout(pipe);
-    return pipe;
+    return upgradeControls(pipe);
   }
   function downloadJson(pipe) {
     const blob = new Blob([documentText(pipe)], { type: "application/json" });

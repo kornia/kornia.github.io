@@ -118,6 +118,27 @@ disagrees with eager PyTorch (also at a second batch and image size for dynamic 
 operator falls back to frames and the reason is printed. The onnxruntime-web version is pinned in
 `index.html`, `build/op_template.html` and `ORT_WEB_VERSION` in `build.py`; bump all three together.
 
+### Checking Python and ONNX outputs
+
+From the website root, use Node.js and a Python 3.12 environment to run the same check as CI.
+
+```bash
+python3 -m pip install torch==2.15.0 "kornia[io]==0.10.0" onnxruntime==1.29.0
+python3 scripts/playground_parity.py
+```
+
+The check runs the rendered examples for the operators in `CHECK` against their shipped graphs.
+It covers all discrete choices, live slider endpoints and the default samples, including the 48³
+phantom. Color checks also exercise achromatic pixels. Each result must be finite and agree with
+Python within absolute and relative tolerances of 0.0001.
+
+To rebuild just the graphs in `REFRESH`, install `onnx==1.22.0` and run
+`python3 scripts/playground_parity.py --export` before regenerating the pages. The script updates
+each refreshed operator's export versions, sizes and cache key in the registry. Other operators
+inherit the catalog versions. After a full catalog export, preserve the example setup and control
+definitions and rerun these checks. Older distance-transform and edge-threshold downloads remain
+available at their original URLs for existing links.
+
 ## Adding an operator
 
 Append a `Spec` to `SPECS` in `build/specs.py`: the operator id, a one-line summary, the parameter

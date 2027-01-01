@@ -161,7 +161,7 @@
     const detail = item && item.status !== "unsupported";
     const url = detail ? root + kind + "/" + item.slug + "/" : root;
     const name = detail ? item.name : "Kornia Vision Playground";
-    const title = detail ? name + " - Kornia Playground" : "Computer Vision Playground for PyTorch and Rust | Kornia";
+    const title = item ? item.name + " - Kornia Playground" : "Computer Vision Playground for PyTorch and Rust | Kornia";
     const crumbs = [["Kornia", home], ["Playground", root]];
     let description = "Explore Kornia computer vision operators and pretrained models. Try browser demos, inspect PyTorch and Rust examples, and build ONNX pipelines.";
     let entity = {
