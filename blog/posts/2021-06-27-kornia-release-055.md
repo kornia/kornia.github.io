@@ -1,7 +1,7 @@
 ---
 title: Kornia 0.5.5 release
 date: 2021-06-27
-description: Kornia - Open Source Differentiable Computer Vision Library for PyTorch.
+description: Kornia v0.5.5 adds PyTorch 1.9.0 support, a stereo camera interface, random_apply for augmentation containers, and visual documentation examples.
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team

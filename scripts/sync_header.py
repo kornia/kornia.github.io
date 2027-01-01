@@ -32,7 +32,7 @@ PROJECTS = [
 
 def docs_items(prefix: str) -> list[tuple[str, str, str, str]]:
     return [
-        ("Kornia (PyTorch)", "https://kornia.readthedocs.io", '<i class="fab fa-python" aria-hidden="true"></i>', "API reference and guides"),
+        ("Kornia (PyTorch)", "https://kornia.readthedocs.io/en/stable/", '<i class="fab fa-python" aria-hidden="true"></i>', "API reference and guides"),
         ("kornia-rs", "https://docs.rs/kornia-imgproc", '<i class="fab fa-rust" aria-hidden="true"></i>', "Crate docs on docs.rs"),
         ("Bubbaloop", "https://www.kornia.org/bubbaloop/", '<span aria-hidden="true">&#129412;</span>', "Install and run an agent"),
         ("Tutorials", "https://www.kornia.org/tutorials/", '<i class="fas fa-graduation-cap" aria-hidden="true"></i>', "Runnable notebooks"),
@@ -128,11 +128,11 @@ def footer(prefix: str) -> str:
     return f'''    <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="{prefix}slam/">kornia-slam</a>
@@ -141,31 +141,32 @@ def footer(prefix: str) -> str:
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="{prefix}playground/">Experiment</a>
                 <a href="{prefix}robot/">Robot simulator</a>
                 <a href="{prefix}blog/">Blog</a>
                 <a href="{prefix}news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="{prefix}llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="{prefix}playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="{prefix}community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="{prefix}sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -212,8 +213,8 @@ def compact_footer(prefix: str) -> str:
         <a href="https://www.kornia.org/tutorials/">Tutorials</a>
         <a href="{prefix}playground/pipelines/">Pipeline builder</a>
         <a href="{prefix}community/">Community</a>
-        <a href="{prefix}hub/">Hub</a>
         <a href="{prefix}dashboard/">Dashboard</a>
+        <a href="{prefix}llms.txt">llms.txt</a>
         <a href="{prefix}feed.xml">News RSS</a>
         <a href="{prefix}blog/feed.xml">Blog RSS</a>
       </div>

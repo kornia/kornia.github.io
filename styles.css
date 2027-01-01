@@ -736,7 +736,8 @@ footer {
     gap: 2rem;
 }
 
-.footer-section h4 {
+.footer-section h4,
+.footer-section .footer-heading {
     font-size: 1.125rem;
     font-weight: 600;
     margin-bottom: 1rem;

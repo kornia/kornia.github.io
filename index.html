@@ -8,6 +8,8 @@
     <meta name="description" content="Open-source computer vision and robotics in PyTorch and Rust. Try augmentation, filtering, matching, perspective transforms and visual SLAM.">
     <link rel="canonical" href="https://www.kornia.org/">
     <link rel="alternate" type="application/rss+xml" title="Kornia news" href="https://www.kornia.org/feed.xml">
+    <link rel="alternate" type="application/rss+xml" title="Kornia blog" href="https://www.kornia.org/blog/feed.xml">
+    <link rel="alternate" type="text/plain" title="Kornia llms.txt" href="https://www.kornia.org/llms.txt">
     <!-- Analytics: Google Analytics 4 active via theme.js (Measurement ID: G-2XTJQYB0HM). -->
     <meta name="theme-color" content="#1a1a2e">
 
@@ -20,8 +22,10 @@
     <meta property="og:url" content="https://www.kornia.org/">
     <meta property="og:title" content="Kornia — Computer vision and robotics">
     <meta property="og:description" content="Open-source computer vision and robotics in PyTorch and Rust. Try augmentation, filtering, matching, perspective transforms and visual SLAM.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
     <meta property="og:locale" content="en_US">
 
     <!-- Twitter/X -->
@@ -29,7 +33,18 @@
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Kornia — Computer vision and robotics">
     <meta name="twitter:description" content="Open-source computer vision and robotics in PyTorch and Rust. Try augmentation, filtering, matching, perspective transforms and visual SLAM.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Kornia",
+      "alternateName": "kornia.org",
+      "url": "https://www.kornia.org/",
+      "description": "Open-source computer vision and robotics in PyTorch and Rust."
+    }
+    </script>
 
     <script type="application/ld+json">
     {
@@ -298,20 +313,19 @@ K.io.write_image(
       </div>
       <div class="well" id="rs-filter" hidden>
         <div class="row"><strong>Rust</strong><span>Sobel on the original tram</span><button class="copy">Copy code</button></div>
-        <div class="row"><code>cargo add kornia@0.1.9</code><button class="copy" aria-label="Copy Rust example command">Copy</button></div>
+        <div class="row"><code>cargo add kornia</code><button class="copy" aria-label="Copy Rust example command">Copy</button></div>
         <pre><code>use kornia::image::{Image, ImageSize};
 use kornia::imgproc::{crop::crop_image, filter::sobel};
 use kornia::io::png::{read_image_png_rgb8, write_image_png_rgb8};
-use kornia::tensor::CpuAllocator;
 
 fn main() -&gt; Result&lt;(), Box&lt;dyn std::error::Error&gt;&gt; {
     let sheet = read_image_png_rgb8("augmentation.png")?;
     let size = ImageSize { width: 600, height: 428 };
-    let mut tram = Image::from_size_val(size, 0, CpuAllocator)?;
+    let mut tram = Image::from_size_val(size, 0)?;
     crop_image(sheet.as_image(), &amp;mut tram, 20, 79)?;
 
     let rgb = tram.cast::&lt;f32&gt;()?;
-    let mut edges = Image::from_size_val(size, 0.0, CpuAllocator)?;
+    let mut edges = Image::from_size_val(size, 0.0)?;
     sobel(&amp;rgb, &amp;mut edges, 3)?;
 
     let out = edges.map(|v| (v * 0.4375) as u8)?;
@@ -410,12 +424,12 @@ sequence="$HOME/datasets/MH_01_easy"
         <a href="https://www.kornia.org/tutorials/">Tutorials</a>
         <a href="playground/pipelines/">Pipeline builder</a>
         <a href="community/">Community</a>
-        <a href="hub/">Hub</a>
         <a href="dashboard/">Dashboard</a>
+        <a href="llms.txt">llms.txt</a>
         <a href="feed.xml">News RSS</a>
         <a href="blog/feed.xml">Blog RSS</a>
       </div>
     </footer>
-<script src="examples.js?v=20261229"></script>
+<script defer src="examples.js?v=20261229"></script>
 </body>
 </html>

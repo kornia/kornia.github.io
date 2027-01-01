@@ -4,21 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Experiment - Kornia</title>
-    <meta name="description" content="Try Kornia's computer vision operators live in your browser. Each demo runs the exported ONNX graph of the real PyTorch operator with onnxruntime-web; download the graph or copy the Python or Rust code. Nothing is sent to a server.">
+    <meta name="description" content="Try 177 Kornia computer vision operators and 9 vision models live in your browser via ONNX Runtime Web, with Python, Rust, and ONNX exports.">
+    <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
-    <link rel="canonical" href="https://kornia.org/playground/">
+    <link rel="apple-touch-icon" href="../assets/kornia-logo.png">
+    <link rel="canonical" href="https://www.kornia.org/playground/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/">
     <meta property="og:title" content="Experiment - Kornia">
-    <meta property="og:description" content="Try Kornia's computer vision operators live in your browser. Each demo runs the exported ONNX graph of the real PyTorch operator with onnxruntime-web; download the graph or copy the Python or Rust code. Nothing is sent to a server.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Try 177 Kornia computer vision operators and 9 vision models live in your browser via ONNX Runtime Web, with Python, Rust, and ONNX exports.">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Experiment - Kornia">
-    <meta name="twitter:description" content="Try Kornia's computer vision operators live in your browser. Each demo runs the exported ONNX graph of the real PyTorch operator with onnxruntime-web; download the graph or copy the Python or Rust code. Nothing is sent to a server.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:description" content="Try 177 Kornia computer vision operators and 9 vision models live in your browser via ONNX Runtime Web, with Python, Rust, and ONNX exports.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Playground",
+          "item": "https://www.kornia.org/playground/"
+        }
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "Kornia Vision Playground",
+      "description": "Try 177 Kornia computer vision operators and 9 vision models live in your browser via ONNX Runtime Web, with Python, Rust, and ONNX exports.",
+      "url": "https://www.kornia.org/playground/",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/"
+      }
+    }
+  ]
+}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
@@ -103,7 +142,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -174,11 +213,252 @@
                     <label><input type="radio" name="pg-status" value="3d"> 3D</label>
                 </div>
             </div>
-            <nav class="pg-side-list" id="pg-catalog"></nav>
+            <nav class="pg-side-list" id="pg-catalog">
+                <section class="pg-pkg">
+                    <h2>Filters <span class="pg-pkg-count">21/21</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-bilateral_blur/">bilateral_blur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-blur_pool2d/">blur_pool2d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-box_blur/">box_blur</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/filters-canny/">canny</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-edge_aware_blur_pool2d/">edge_aware_blur_pool2d</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/filters-fft_conv/">fft_conv</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-filter2d/">filter2d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-filter2d_separable/">filter2d_separable</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-filter3d/">filter3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-gaussian_blur2d/">gaussian_blur2d</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/filters-guided_blur/">guided_blur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-in_range/">in_range</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-joint_bilateral_blur/">joint_bilateral_blur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-laplacian/">laplacian</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-max_blur_pool2d/">max_blur_pool2d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-median_blur/">median_blur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-motion_blur/">motion_blur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-motion_blur3d/">motion_blur3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-sobel/">sobel</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-spatial_gradient/">spatial_gradient</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/filters-unsharp_mask/">unsharp_mask</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Color <span class="pg-pkg-count">26/26</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-apply_colormap/">apply_colormap</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-bgr_to_grayscale/">bgr_to_grayscale</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-bgr_to_rgb/">bgr_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-grayscale_to_rgb/">grayscale_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-hls_to_rgb/">hls_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-hsv_to_rgb/">hsv_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-lab_to_rgb/">lab_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-linear_rgb_to_rgb/">linear_rgb_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-luv_to_rgb/">luv_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_bgr/">rgb_to_bgr</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_grayscale/">rgb_to_grayscale</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_hls/">rgb_to_hls</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_hsv/">rgb_to_hsv</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_lab/">rgb_to_lab</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_linear_rgb/">rgb_to_linear_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_luv/">rgb_to_luv</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_raw/">rgb_to_raw</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_rgba/">rgb_to_rgba</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_xyz/">rgb_to_xyz</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_y/">rgb_to_y</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_ycbcr/">rgb_to_ycbcr</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-rgb_to_yuv/">rgb_to_yuv</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-sepia/">sepia</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-xyz_to_rgb/">xyz_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-ycbcr_to_rgb/">ycbcr_to_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/color-yuv_to_rgb/">yuv_to_rgb</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Enhance <span class="pg-pkg-count">24/24</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-add_weighted/">add_weighted</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_brightness/">adjust_brightness</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_brightness_accumulative/">adjust_brightness_accumulative</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_contrast/">adjust_contrast</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_contrast_with_mean_subtraction/">adjust_contrast_with_mean_subtraction</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_gamma/">adjust_gamma</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_hue/">adjust_hue</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_log/">adjust_log</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_saturation/">adjust_saturation</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_saturation_with_gray_subtraction/">adjust_saturation_with_gray_subtraction</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-adjust_sigmoid/">adjust_sigmoid</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-equalize/">equalize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-equalize3d/">equalize3d</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/enhance-equalize_clahe/">equalize_clahe</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-integral_image/">integral_image</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-invert/">invert</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-jpeg_codec_differentiable/">jpeg_codec_differentiable</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-normalize/">normalize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-normalize_min_max/">normalize_min_max</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-posterize/">posterize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-sharpness/">sharpness</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-shift_rgb/">shift_rgb</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-solarize/">solarize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/enhance-threshold/">threshold</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Morphology <span class="pg-pkg-count">7/7</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-bottom_hat/">bottom_hat</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-closing/">closing</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-dilation/">dilation</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-erosion/">erosion</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-gradient/">gradient</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-opening/">opening</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/morphology-top_hat/">top_hat</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Geometry: transforms <span class="pg-pkg-count">21/23</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-affine3d/">affine3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-center_crop/">center_crop</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-center_crop3d/">center_crop3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-crop_and_resize3d/">crop_and_resize3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-crop_by_boxes3d/">crop_by_boxes3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-crop_by_indices/">crop_by_indices</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-elastic_transform2d/">elastic_transform2d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-hflip/">hflip</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-pyrdown/">pyrdown</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-pyrup/">pyrup</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-rescale/">rescale</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-resize/">resize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-rot180/">rot180</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-rotate/">rotate</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-rotate3d/">rotate3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-scale/">scale</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-shear/">shear</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-translate/">translate</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-vflip/">vflip</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-warp_affine3d/">warp_affine3d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-transform-warp_perspective3d/">warp_perspective3d</a></li>
+                    <li class="pg-row pg-row-unsupported"><span class="pg-row-name">affine</span></li>
+                    <li class="pg-row pg-row-unsupported"><span class="pg-row-name">remap</span></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Augmentation <span class="pg-pkg-count">68/68</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-CenterCrop/">CenterCrop</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-CenterCrop3D/">CenterCrop3D</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-ColorJiggle/">ColorJiggle</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-ColorJitter/">ColorJitter</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-Denormalize/">Denormalize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-LongestMaxSize/">LongestMaxSize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-Normalize/">Normalize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-PadTo/">PadTo</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-PatchMix/">PatchMix</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomAffine/">RandomAffine</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomAffine3D/">RandomAffine3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomAutoContrast/">RandomAutoContrast</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomBoxBlur/">RandomBoxBlur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomBrightness/">RandomBrightness</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomChannelDropout/">RandomChannelDropout</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomChannelShuffle/">RandomChannelShuffle</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomContrast/">RandomContrast</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomCrop/">RandomCrop</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomCrop3D/">RandomCrop3D</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomCutMixV2/">RandomCutMixV2</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomDepthicalFlip3D/">RandomDepthicalFlip3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomElasticTransform/">RandomElasticTransform</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomEqualize/">RandomEqualize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomEqualize3D/">RandomEqualize3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomErasing/">RandomErasing</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomFisheye/">RandomFisheye</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomGamma/">RandomGamma</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomGaussianBlur/">RandomGaussianBlur</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomGaussianIllumination/">RandomGaussianIllumination</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomGaussianNoise/">RandomGaussianNoise</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomGrayscale/">RandomGrayscale</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomHorizontalFlip/">RandomHorizontalFlip</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomHorizontalFlip3D/">RandomHorizontalFlip3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomHue/">RandomHue</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomInvert/">RandomInvert</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomJigsaw/">RandomJigsaw</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomLinearCornerIllumination/">RandomLinearCornerIllumination</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomLinearIllumination/">RandomLinearIllumination</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomMedianBlur/">RandomMedianBlur</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomMixUpV2/">RandomMixUpV2</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomMosaic/">RandomMosaic</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomMotionBlur/">RandomMotionBlur</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomMotionBlur3D/">RandomMotionBlur3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomPerspective/">RandomPerspective</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomPerspective3D/">RandomPerspective3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomPlanckianJitter/">RandomPlanckianJitter</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomPlasmaBrightness/">RandomPlasmaBrightness</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomPlasmaContrast/">RandomPlasmaContrast</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomPlasmaShadow/">RandomPlasmaShadow</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomPosterize/">RandomPosterize</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomRain/">RandomRain</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomResizedCrop/">RandomResizedCrop</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomRGBShift/">RandomRGBShift</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomRotation/">RandomRotation</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomRotation3D/">RandomRotation3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomRotation90/">RandomRotation90</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomSaltAndPepperNoise/">RandomSaltAndPepperNoise</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomSaturation/">RandomSaturation</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomSharpness/">RandomSharpness</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomShear/">RandomShear</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomSnow/">RandomSnow</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomSolarize/">RandomSolarize</a></li>
+                    <li class="pg-row pg-row-frames"><a class="pg-row-name" href="ops/augmentation-RandomThinPlateSpline/">RandomThinPlateSpline</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomTranslate/">RandomTranslate</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomVerticalFlip/">RandomVerticalFlip</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-RandomVerticalFlip3D/">RandomVerticalFlip3D</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-Resize/">Resize</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/augmentation-SmallestMaxSize/">SmallestMaxSize</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Feature detection and matching <span class="pg-pkg-count">4/4</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/feature-dog_response_single/">dog_response_single</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/feature-gftt_response/">gftt_response</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/feature-harris_response/">harris_response</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/feature-hessian_response/">hessian_response</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Contrib <span class="pg-pkg-count">2/2</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/contrib-connected_components/">connected_components</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/contrib-distance_transform/">distance_transform</a></li>
+                    </ul>
+                </section>
+                <section class="pg-pkg">
+                    <h2>Geometry: subpixel <span class="pg-pkg-count">2/2</span></h2>
+                    <ul class="pg-list">
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-subpix-nms2d/">nms2d</a></li>
+                    <li class="pg-row pg-row-live"><a class="pg-row-name" href="ops/geometry-subpix-spatial_softmax2d/">spatial_softmax2d</a></li>
+                    </ul>
+                </section>
+            </nav>
         </aside>
 
         <section class="pg-detail" id="pg-ops">
-            <noscript><p class="pg-status pg-error">The playground needs JavaScript.</p></noscript>
+            <article class="pg-static">
+                <h1>Kornia Vision Playground</h1>
+                <p>Experiment with 177 Kornia computer vision operators (175 running live in your browser via ONNX Runtime Web) and 9 pretrained vision models. Inspect parameters, copy Python (PyTorch) or Rust (kornia-rs) code, or download exported ONNX graphs.</p>
+                <h2>Pretrained models</h2>
+                <ul>
+                    <li><a href="models/object-detection-rtdetr/">RT-DETR r18 object detection</a> &mdash; Real-time transformer detector trained on COCO: 80 object classes with boxes and scores.</li>
+                    <li><a href="models/depth-estimation-depth-anything-v2/">Depth Anything V2 small</a> &mdash; Monocular relative depth from a single image, ViT-S encoder, 8-bit quantised.</li>
+                    <li><a href="models/face-detection-yunet/">YuNet face detection</a> &mdash; Tiny face detector with five facial keypoints, a few milliseconds per image.</li>
+                    <li><a href="models/local-features-xfeat/">XFeat keypoints and matching</a> &mdash; Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame.</li>
+                    <li><a href="models/local-features-keynet-hardnet/">KeyNet + HardNet</a> &mdash; The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy.</li>
+                    <li><a href="models/classification-tinyvit/">TinyViT-5M classification</a> &mdash; A 5-million-parameter vision transformer distilled on ImageNet-22k, fine-tuned on ImageNet-1k: top-5 classes for a frame.</li>
+                    <li><a href="models/super-resolution-espcn/">Super-resolution x3 (ESPCN)</a> &mdash; Sub-pixel convolution network that triples the resolution of an image.</li>
+                    <li><a href="models/edges-dexined/">DexiNed edge detection</a> &mdash; Dense extreme inception network for edges: kornia&#x27;s full 140 MB model, run on our servers.</li>
+                    <li><a href="models/local-features-loftr/">LoFTR dense matching</a> &mdash; Detector-free transformer matching between two images, kornia&#x27;s outdoor weights, run on our servers.</li>
+                </ul>
+                <h2>Tools &amp; catalogs</h2>
+                <p><a href="pipelines/">Pipeline builder</a> &middot; <a href="../robot/">MuJoCo robot simulator</a> &middot; <a href="registry.json">Operator registry (JSON)</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/">Kornia API docs</a></p>
+                <noscript><p class="pg-status pg-error">Interactive browser demos require JavaScript, but every operator and model page includes static parameters and code examples.</p></noscript>
+            </article>
         </section>
 
     </main>
@@ -186,11 +466,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../slam/">kornia-slam</a>
@@ -199,31 +479,32 @@
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../playground/">Experiment</a>
                 <a href="../robot/">Robot simulator</a>
                 <a href="../blog/">Blog</a>
                 <a href="../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -233,14 +514,14 @@
     </footer>
 
     <!-- onnxruntime-web, WebAssembly build; version pinned, must match playground/build/build.py -->
-    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
-    <script src="../cache.js?v=20260966"></script>
-    <script src="models.js?v=20260966"></script>
-    <script src="playground.js?v=20260995"></script>
-    <script src="../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
+    <script defer src="../cache.js?v=20260966"></script>
+    <script defer src="models.js?v=20260966"></script>
+    <script defer src="playground.js?v=20260995"></script>
+    <script defer src="../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../auth.js?v=20260976"></script>
 </body>
 </html>

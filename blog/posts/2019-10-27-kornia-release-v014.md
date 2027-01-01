@@ -1,7 +1,7 @@
 ---
 title: Kornia 0.1.4 release
 date: 2019-10-27
-description: Kornia - Open Source Differentiable Computer Vision Library for PyTorch.
+description: Kornia v0.1.4 reorganizes the differentiable computer vision API into modular packages with anti-aliased patch extraction, corner detectors, and SIFT.
 categories: [release]
 image: kornia_logo.png
 author: The Kornia team

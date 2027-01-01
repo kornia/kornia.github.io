@@ -4,21 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RandomGrayscale - Kornia Playground</title>
-    <meta name="description" content="Try kornia's RandomGrayscale live in your browser: Converts to grayscale with probability p. Download the ONNX graph or copy the Python or Rust code.">
+    <meta name="description" content="Try kornia.augmentation.RandomGrayscale live in your browser: Converts to grayscale with probability p. Copy Python/Rust code or export ONNX.">
+    <meta name="theme-color" content="#1a1a2e">
     <link rel="icon" type="image/svg+xml" href="/assets/kornia-logo-mini.svg">
+    <link rel="apple-touch-icon" href="../../../assets/kornia-logo.png">
     <link rel="canonical" href="https://www.kornia.org/playground/ops/augmentation-RandomGrayscale/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Kornia">
     <meta property="og:url" content="https://www.kornia.org/playground/ops/augmentation-RandomGrayscale/">
     <meta property="og:title" content="RandomGrayscale - Kornia Playground">
-    <meta property="og:description" content="Try kornia's RandomGrayscale live in your browser: Converts to grayscale with probability p.">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
-    <meta property="og:image:alt" content="Kornia logo">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:description" content="Try kornia.augmentation.RandomGrayscale in your browser: Converts to grayscale with probability p.">
+    <meta property="og:image" content="https://www.kornia.org/assets/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Kornia — Open-source computer vision and robotics in PyTorch and Rust">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="RandomGrayscale - Kornia Playground">
-    <meta name="twitter:description" content="Try kornia's RandomGrayscale live in your browser: Converts to grayscale with probability p.">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:description" content="Try kornia.augmentation.RandomGrayscale in your browser: Converts to grayscale with probability p.">
+    <meta name="twitter:image" content="https://www.kornia.org/assets/og-default.png">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -130,7 +134,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -184,7 +188,6 @@
     </header>
 
     <main class="pg-shell">
-        <noscript><section class="pg-static"><h1>RandomGrayscale</h1><p><code>kornia.augmentation.RandomGrayscale</code>: Converts to grayscale with probability p. This page runs the operator in your browser with onnxruntime-web, which needs JavaScript. The <a href="https://kornia.readthedocs.io/en/latest/augmentation.module.html#kornia.augmentation.RandomGrayscale">API reference</a> documents the call.</p></section></noscript>
         <aside class="pg-side" id="pg-side" aria-label="Operators">
             <div class="pg-side-head">
                 <div class="pg-mode" id="pg-mode" role="tablist" aria-label="Section">
@@ -206,7 +209,24 @@
         </aside>
 
         <section class="pg-detail" id="pg-ops">
-            <noscript><p class="pg-status pg-error">The playground needs JavaScript.</p></noscript>
+            <article class="pg-static">
+                <h1>RandomGrayscale</h1>
+                <p><code>kornia.augmentation.RandomGrayscale</code> (Augmentation) &mdash; Converts to grayscale with probability p.</p>
+                <h2>Parameters</h2>
+                <table>
+                    <thead><tr><th>Parameter</th><th>Default</th><th>Constraints</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>p</code></td><td><code>0.5</code></td><td>str</td></tr>
+                    </tbody>
+                </table>
+                <h2>Python (PyTorch)</h2>
+                <pre><code>import kornia
+
+out = kornia.augmentation.RandomGrayscale(p=0.5)(img)</code></pre>
+                <h2>Resources</h2>
+                <p><a href="../../">All playground operators</a> &middot; <a href="https://kornia.readthedocs.io/en/stable/augmentation.module.html#kornia.augmentation.RandomGrayscale">Kornia API reference</a> &middot; <a href="../../pipelines/">Pipeline builder</a></p>
+                <noscript><p class="pg-status pg-error">Interactive browser execution via ONNX Runtime Web requires JavaScript.</p></noscript>
+            </article>
         </section>
 
     </main>
@@ -214,11 +234,11 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../../slam/">kornia-slam</a>
@@ -227,31 +247,32 @@
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../../playground/">Experiment</a>
                 <a href="../../../robot/">Robot simulator</a>
                 <a href="../../../blog/">Blog</a>
                 <a href="../../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -260,14 +281,14 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
-    <script src="../../models.js?v=20260966"></script>
-    <script src="../../../cache.js?v=20260966"></script>
-    <script src="../../playground.js?v=20260995"></script>
-    <script src="../../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.29.0/dist/ort.wasm.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/highlight.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/python.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.2/languages/rust.min.js"></script>
+    <script defer src="../../models.js?v=20260966"></script>
+    <script defer src="../../../cache.js?v=20260966"></script>
+    <script defer src="../../playground.js?v=20260995"></script>
+    <script defer src="../../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../../auth.js?v=20260976"></script>
 </body>
 </html>

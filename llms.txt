@@ -1,0 +1,82 @@
+# Kornia
+
+> Open-source computer vision and spatial AI libraries for PyTorch and Rust, plus interactive browser playgrounds, visual-inertial SLAM, robotics tooling, and runnable tutorials.
+
+Install:
+- PyTorch (Python >= 3.11, PyTorch >= 2.5.1): `pip install kornia` (add `pip install "kornia[io]"` for NumPy and image I/O)
+- Rust: `cargo add kornia` (or specific crates such as `kornia-imgproc`, `kornia-io`, `kornia-3d`)
+
+## Documentation & Agent References
+
+- [Kornia PyTorch Docs (llms.txt)](https://kornia.readthedocs.io/en/latest/llms.txt): Concise API index and conventions for coding agents
+- [Kornia PyTorch Docs (llms-full.txt)](https://kornia.readthedocs.io/en/latest/llms-full.txt): Full reference guide for language models
+- [Kornia PyTorch API Documentation](https://kornia.readthedocs.io/en/stable/): Official Sphinx reference, guides, and export/compile support matrix
+- [kornia-rs Rust Docs](https://docs.rs/kornia/): Crate documentation on docs.rs
+- [Kornia Tutorials (llms.txt)](https://www.kornia.org/tutorials/llms.txt): Index of runnable PyTorch and Rust notebooks
+- [Kornia Tutorials](https://www.kornia.org/tutorials/): Interactive Colab-ready workflows and computer vision guides
+- [Bubbaloop Docs](https://www.kornia.org/bubbaloop/): Vision agent runtime for Jetson, Raspberry Pi, and Linux
+
+## Projects
+
+- [Projects Overview](https://www.kornia.org/projects/): Summary of all Kornia ecosystem repositories with docs and source links
+- [kornia](https://github.com/kornia/kornia): Differentiable computer vision library for PyTorch (geometry, augmentation, filters, color, features, models)
+- [kornia-rs](https://github.com/kornia/kornia-rs): Low-level computer vision, image I/O, calibration, and 3D geometry in Rust (with Python bindings)
+- [kornia-slam](https://www.kornia.org/slam/): Visual and visual-inertial SLAM / VIO in Rust built on kornia-rs (source: https://github.com/kornia/kornia-slam)
+- [bubbaloop](https://github.com/kornia/bubbaloop): Vision agent runtime connecting sensors, models, and MCP tools on Jetson and Raspberry Pi
+- [vision-rt](https://github.com/kornia/vision-rt): Real-time neural vision with TensorRT on NVIDIA Jetson Orin from Rust
+- [sensor-rt](https://github.com/kornia/sensor-rt): Real-time camera, stereo, and IMU sensor drivers in Rust
+
+## Interactive Tools
+
+- [Vision Playground](https://www.kornia.org/playground/): 177 Kornia operators (175 live in-browser via ONNX Runtime Web) with Python, Rust, and ONNX exports
+- [Pipeline Builder](https://www.kornia.org/playground/pipelines/): Chain vision operators and models in the browser and export as one ONNX graph
+- [Robot Simulator](https://www.kornia.org/robot/): MuJoCo WebAssembly robot simulator with live Kornia vision pipelines and ground-truth depth
+
+## Playground Models
+
+- [RT-DETR r18 object detection](https://www.kornia.org/playground/models/object-detection-rtdetr/): Real-time transformer detector trained on COCO: 80 object classes with boxes and scores. (API: `kornia.contrib.object_detection.RTDETRDetectorBuilder`)
+- [Depth Anything V2 small](https://www.kornia.org/playground/models/depth-estimation-depth-anything-v2/): Monocular relative depth from a single image, ViT-S encoder, 8-bit quantised. (API: `kornia.models.depth_estimation.DepthAnythingONNXBuilder`)
+- [YuNet face detection](https://www.kornia.org/playground/models/face-detection-yunet/): Tiny face detector with five facial keypoints, a few milliseconds per image. (API: `kornia.contrib.FaceDetector`)
+- [XFeat keypoints and matching](https://www.kornia.org/playground/models/local-features-xfeat/): Accelerated features: keypoints with 64-d descriptors, matched against a warped copy of the same frame. (API: `kornia.feature.XFeat`)
+- [KeyNet + HardNet](https://www.kornia.org/playground/models/local-features-keynet-hardnet/): The classic two-stage pipeline: a learned keypoint detector, then a 128-d patch descriptor, matched against a warped copy. (API: `kornia.feature.KeyNet+HardNet`)
+- [TinyViT-5M classification](https://www.kornia.org/playground/models/classification-tinyvit/): A 5-million-parameter vision transformer distilled on ImageNet-22k, fine-tuned on ImageNet-1k: top-5 classes for a frame. (API: `kornia.models.tiny_vit.TinyViT`)
+- [Super-resolution x3 (ESPCN)](https://www.kornia.org/playground/models/super-resolution-espcn/): Sub-pixel convolution network that triples the resolution of an image. (API: `kornia.models.small_sr.SmallSRNetWrapper`)
+- [DexiNed edge detection](https://www.kornia.org/playground/models/edges-dexined/): Dense extreme inception network for edges: kornia's full 140 MB model, run on our servers. (API: `kornia.contrib.EdgeDetectorBuilder`)
+- [LoFTR dense matching](https://www.kornia.org/playground/models/local-features-loftr/): Detector-free transformer matching between two images, kornia's outdoor weights, run on our servers. (API: `kornia.feature.LoFTR`)
+
+## Blog
+
+- [Blog Index](https://www.kornia.org/blog/): Engineering notes from the Kornia community
+- [GSoC 2026: GPU acceleration for kornia-rs](https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/index.md): A CUDA backend for kornia-rs, and the three optimizations I was sure about that turned out to be wrong. (2026-08-22; HTML: https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/)
+
+## News, Community & Sponsorship
+
+- [News & Releases](https://www.kornia.org/news/): Chronological releases, milestones, and historical announcements
+- [Community](https://www.kornia.org/community/): Discord, GitHub Discussions, contributing, and GSoC programmes
+- [Sponsor Kornia](https://www.kornia.org/sponsor/): Non-profit sponsorship tiers and Open Collective funding
+
+## Machine-Readable Feeds & Catalogs
+
+- [Playground Operator Registry (JSON)](https://www.kornia.org/playground/registry.json): Full structured metadata, parameters, Python/Rust snippets, and ONNX URLs for all 177 operators
+- [Playground Models Index (JSON)](https://www.kornia.org/playground/models/index.json): Metadata, sizes, licenses, and code snippets for all 9 browser/server models
+- [News Feed (JSON)](https://www.kornia.org/news.json): Structured release notes and announcements
+- [Ecosystem Stats (JSON)](https://www.kornia.org/stats.json): GitHub star/contributor counts and PyPI download stats
+- [News RSS Feed](https://www.kornia.org/feed.xml): RSS 2.0 feed of ecosystem releases and news
+- [Blog RSS Feed](https://www.kornia.org/blog/feed.xml): RSS 2.0 feed of active engineering blog posts
+- [Sitemap](https://www.kornia.org/sitemap.xml): XML sitemap of all public www.kornia.org pages
+
+## Optional
+
+- [Historical Blog Archive (12 posts, 2019-2021)](https://www.kornia.org/news/): Preserved release announcements and early posts under `/blog/<slug>/`
+- [Image Registration with Kornia and PyTorch in the GPU](https://www.kornia.org/blog/image-registration/index.md): Archived 2021-09-09 (HTML: https://www.kornia.org/blog/image-registration/)
+- [Kornia 0.5.5 release](https://www.kornia.org/blog/kornia-release-055/index.md): Archived 2021-06-27 (HTML: https://www.kornia.org/blog/kornia-release-055/)
+- [Roadmap Kornia v0.6.0!](https://www.kornia.org/blog/kornia-roadmap-v060/index.md): Archived 2021-04-06 (HTML: https://www.kornia.org/blog/kornia-roadmap-v060/)
+- [Kornia v0.5.0 release](https://www.kornia.org/blog/kornia-release-v050/index.md): Archived 2021-03-17 (HTML: https://www.kornia.org/blog/kornia-release-v050/)
+- [Kornia v0.4.1 release](https://www.kornia.org/blog/kornia-release-v041/index.md): Archived 2020-10-20 (HTML: https://www.kornia.org/blog/kornia-release-v041/)
+- [Hello World!](https://www.kornia.org/blog/hello-world/index.md): Archived 2020-10-02 (HTML: https://www.kornia.org/blog/hello-world/)
+- [Kornia v0.4.0 release](https://www.kornia.org/blog/kornia-release-v040/index.md): Archived 2020-08-07 (HTML: https://www.kornia.org/blog/kornia-release-v040/)
+- [Kornia 0.3.0 release](https://www.kornia.org/blog/kornia-release-v030/index.md): Archived 2020-04-27 (HTML: https://www.kornia.org/blog/kornia-release-v030/)
+- [Kornia 0.2.1 release](https://www.kornia.org/blog/kornia-release-v021/index.md): Archived 2020-04-21 (HTML: https://www.kornia.org/blog/kornia-release-v021/)
+- [Kornia 0.2.0 release](https://www.kornia.org/blog/kornia-release-v020/index.md): Archived 2020-01-27 (HTML: https://www.kornia.org/blog/kornia-release-v020/)
+- [Kornia BCN Hackathon 2019](https://www.kornia.org/blog/kornia-hackathon-2019/index.md): Archived 2019-12-14 (HTML: https://www.kornia.org/blog/kornia-hackathon-2019/)
+- [Kornia 0.1.4 release](https://www.kornia.org/blog/kornia-release-v014/index.md): Archived 2019-10-27 (HTML: https://www.kornia.org/blog/kornia-release-v014/)

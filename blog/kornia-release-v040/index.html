@@ -18,13 +18,18 @@
     <meta property="og:title" content="Kornia v0.4.0 release - Kornia Blog">
     <meta property="og:description" content="3D augmentations, volumetric data, local features matching, homographies and epipolar geometry.">
     <meta property="og:image" content="https://www.kornia.org/blog/images/match_kornia.png">
+    <meta property="og:image:width" content="594">
+    <meta property="og:image:height" content="224">
+    <meta property="og:image:alt" content="Kornia v0.4.0 release — Kornia Blog">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Kornia v0.4.0 release - Kornia Blog">
     <meta name="twitter:description" content="3D augmentations, volumetric data, local features matching, homographies and epipolar geometry.">
     <meta name="twitter:image" content="https://www.kornia.org/blog/images/match_kornia.png">
+    <link rel="alternate" type="text/markdown" title="Kornia v0.4.0 release (Markdown)" href="https://www.kornia.org/blog/kornia-release-v040/index.md">
     <meta property="article:published_time" content="2020-08-07">
+    <meta property="article:tag" content="release">
 
     <link rel="stylesheet" href="../../styles.css?v=20260992">
     <link rel="stylesheet" href="../blog.css?v=20261230">
@@ -37,24 +42,60 @@
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "headline": "Kornia v0.4.0 release",
-  "description": "3D augmentations, volumetric data, local features matching, homographies and epipolar geometry.",
-  "datePublished": "2020-08-07",
-  "author": {
-    "@type": "Organization",
-    "name": "The Kornia team"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Kornia",
-    "url": "https://www.kornia.org/"
-  },
-  "image": "https://www.kornia.org/blog/images/match_kornia.png",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "https://www.kornia.org/blog/kornia-release-v040/"
-  }
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kornia",
+          "item": "https://www.kornia.org/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.kornia.org/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kornia v0.4.0 release",
+          "item": "https://www.kornia.org/blog/kornia-release-v040/"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "headline": "Kornia v0.4.0 release",
+      "description": "3D augmentations, volumetric data, local features matching, homographies and epipolar geometry.",
+      "datePublished": "2020-08-07",
+      "wordCount": 546,
+      "author": {
+        "@type": "Organization",
+        "name": "The Kornia team",
+        "url": "https://www.kornia.org/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kornia",
+        "url": "https://www.kornia.org/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.kornia.org/assets/kornia-logo.png"
+        }
+      },
+      "image": "https://www.kornia.org/blog/images/match_kornia.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.kornia.org/blog/kornia-release-v040/"
+      },
+      "keywords": [
+        "release"
+      ]
+    }
+  ]
 }
     </script>
     <script src="../../theme.js?v=20260990"></script>
@@ -135,7 +176,7 @@
                 <div class="nav-dropdown">
                     <a href="#" role="button" aria-haspopup="menu" aria-expanded="false">Docs <i class="fas fa-chevron-down" aria-hidden="true"></i></a>
                     <div class="nav-dropdown-content">
-                        <a href="https://kornia.readthedocs.io" target="_blank" rel="noopener">
+                        <a href="https://kornia.readthedocs.io/en/stable/" target="_blank" rel="noopener">
                             <span class="nav-dd-icon"><i class="fab fa-python" aria-hidden="true"></i></span>
                             <span><span class="nav-dd-name">Kornia (PyTorch)</span><span class="nav-dd-desc">API reference and guides</span></span>
                         </a>
@@ -220,7 +261,7 @@
 </ul>
 <h2 id="sec-local-features-matching">Local features matching</h2>
 <p>We include a <a href="https://github.com/kornia/kornia/blob/v0.4.0/kornia/feature/matching.py" target="_blank" rel="noopener"><code>kornia.feature.matching</code></a> API to perform local descriptors matching such as classical and derived versions of nearest neighbor (NN).</p>
-<p><img alt="Local feature matching visualization in Kornia" src="../images/match_kornia.png"></p>
+<p><img alt="Local feature matching visualization in Kornia" src="../images/match_kornia.png" width="594" height="224" loading="lazy"></p>
 <pre><code class="language-python">import torch
 import kornia as K
 
@@ -231,7 +272,7 @@ dists, idxs = K.feature.matching.match_nn(desc1, desc2)  # 2500 / 2500x2
 </code></pre>
 <h2 id="sec-homography-and-epipolar-geometry">Homography and epipolar geometry</h2>
 <p>We also introduce <a href="https://kornia.readthedocs.io/en/latest/geometry.homography.html" target="_blank" rel="noopener"><code>kornia.geometry.homography</code></a> including different functionalities to work with homographies and differentiable estimators based on the DLT formulation and the iteratively-reweighted least squares (IRWLS).</p>
-<p><img alt="Epipolar geometry illustration" src="../images/epipolar_geometry.png"></p>
+<p><img alt="Epipolar geometry illustration" src="../images/epipolar_geometry.png" width="600" height="400" loading="lazy"></p>
 <pre><code class="language-python">import torch
 import kornia as K
 
@@ -242,7 +283,7 @@ H = K.find_homography_dlt(pts1, pts2, weights=torch.rand(1, 8))  # 1x3x3
 <p>In addition, we have ported some of the existing algorithms from <a href="https://docs.opencv.org/master/d8/d8c/group__sfm.html" target="_blank" rel="noopener">opencv.sfm</a> to PyTorch under <a href="https://kornia.readthedocs.io/en/latest/geometry.epipolar.html" target="_blank" rel="noopener"><code>kornia.geometry.epipolar</code></a> that includes different functionalities to work with Fundamental, Essential or Projection matrices, and Triangulation methods useful for Structure from Motion problems.</p>
 <h2 id="sec-3d-augmentations-and-volumetric">3D augmentations and volumetric</h2>
 <p>We expand <a href="https://kornia.readthedocs.io/en/latest/augmentation.html" target="_blank" rel="noopener"><code>kornia.augmentation</code></a> with a series of operators to perform 3D augmentations for volumetric data.</p>
-<p><img alt="3D volumetric data augmentations in Kornia" src="../images/kornia_3daugmentations.gif"></p>
+<p><img alt="3D volumetric data augmentations in Kornia" src="../images/kornia_3daugmentations.gif" width="480" height="425" loading="lazy"></p>
 <p>In this release, we include the following first set of geometric 3D augmentations methods:</p>
 <ul>
 <li>RandomDepthicalFlip3D (along depth axis)</li>
@@ -297,11 +338,11 @@ tensor([[[[[0., 0., 1.],
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h4>Kornia</h4>
+                <p class="footer-heading">Kornia</p>
                 <p>Computer vision for robotics &amp; spatial AI</p>
             </div>
             <div class="footer-section">
-                <h4>Projects</h4>
+                <p class="footer-heading">Projects</p>
                 <a href="https://github.com/kornia/kornia">Kornia</a>
                 <a href="https://github.com/kornia/kornia-rs">kornia-rs</a>
                 <a href="../../slam/">kornia-slam</a>
@@ -310,31 +351,32 @@ tensor([[[[[0., 0., 1.],
                 <a href="https://github.com/kornia/bubbaloop">Bubbaloop</a>
             </div>
             <div class="footer-section">
-                <h4>Resources</h4>
-                <a href="https://kornia.readthedocs.io">Documentation</a>
+                <p class="footer-heading">Resources</p>
+                <a href="https://kornia.readthedocs.io/en/stable/">Documentation</a>
                 <a href="https://www.kornia.org/tutorials/">Tutorials</a>
                 <a href="../../playground/">Experiment</a>
                 <a href="../../robot/">Robot simulator</a>
                 <a href="../../blog/">Blog</a>
                 <a href="../../news/">News &amp; updates</a>
-                <a href="https://kornia.readthedocs.io/en/latest/get-started/governance.html">Governance</a>
+                <a href="../../llms.txt">llms.txt</a>
+                <a href="https://kornia.readthedocs.io/en/stable/get-started/governance.html">Governance</a>
                 <a href="../../playground/CREDITS.md">Credits</a>
             </div>
             <div class="footer-section">
-                <h4>Contribute</h4>
+                <p class="footer-heading">Contribute</p>
                 <a href="../../community/#contribute">Start contributing</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CONTRIBUTING.md">Contributor guide</a>
                 <a href="https://github.com/kornia/kornia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
                 <a href="../../sponsor/">Sponsor</a>
             </div>
             <div class="footer-section">
-                <h4>Community</h4>
+                <p class="footer-heading">Community</p>
                 <a href="https://discord.gg/HfnywwpBnD">Discord</a>
                 <a href="https://x.com/kornia_foss">X</a>
                 <a href="https://www.linkedin.com/company/kornia/">LinkedIn</a>
             </div>
             <div class="footer-section">
-                <h4>Contact</h4>
+                <p class="footer-heading">Contact</p>
                 <span id="email-contact"></span>
             </div>
         </div>
@@ -343,10 +385,10 @@ tensor([[[[[0., 0., 1.],
         </div>
     </footer>
 
-    <script src="../../site.js?v=20260905"></script>
-    <script src="../../script.js?v=20260903"></script>
-    <script src="../blog.js?v=20261230"></script>
-    <script src="../../dashboard/firebase-config.js?v=20260950"></script>
+    <script defer src="../../site.js?v=20260905"></script>
+    <script defer src="../../script.js?v=20260903"></script>
+    <script defer src="../blog.js?v=20261230"></script>
+    <script defer src="../../dashboard/firebase-config.js?v=20260950"></script>
     <script type="module" src="../../auth.js?v=20260976"></script>
 </body>
 </html>
