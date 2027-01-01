@@ -17,13 +17,13 @@
     <meta property="og:url" content="https://www.kornia.org/blog/how-we-ai/">
     <meta property="og:title" content="Kornia: how we AI? - Kornia Blog">
     <meta property="og:description" content="Our way of open source in world of agents">
-    <meta property="og:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta property="og:image" content="https://www.kornia.org/blog/images/how-we-ai/cover.png">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@kornia_foss">
     <meta name="twitter:title" content="Kornia: how we AI? - Kornia Blog">
     <meta name="twitter:description" content="Our way of open source in world of agents">
-    <meta name="twitter:image" content="https://www.kornia.org/assets/kornia-logo.png">
+    <meta name="twitter:image" content="https://www.kornia.org/blog/images/how-we-ai/cover.png">
     <meta property="article:published_time" content="2026-12-30">
 
     <link rel="stylesheet" href="../../styles.css?v=20260992">
@@ -50,7 +50,7 @@
     "name": "Kornia",
     "url": "https://www.kornia.org/"
   },
-  "image": "https://www.kornia.org/assets/kornia-logo.png",
+  "image": "https://www.kornia.org/blog/images/how-we-ai/cover.png",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.kornia.org/blog/how-we-ai/"
@@ -195,7 +195,7 @@
                 <div class="blog-meta">
                     <time datetime="2026-12-30">30 Dec 2026</time>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
-                    <span>7 min read</span>
+                    <span>13 min read</span>
                     <span class="blog-meta__sep" aria-hidden="true">&middot;</span>
                     <span>Dmytro Mishkin, Edgar Riba</span>
                     <span class="blog-chip">ai</span><span class="blog-chip">agents</span>
@@ -212,7 +212,16 @@
 <ul>
 <li><a href="#sec-tl-dr-or-how-to-ai-for-open-source">tl;dr, or how to AI for open-source</a></li>
 <li><a href="#sec-why-do-open-source-library-in-the-era-of-agents-kornia-pytorch-answer">Why do open source library in the era of agents. Kornia-Pytorch answer</a></li>
-<li><a href="#sec-why-do-open-source-library-in-the-era-of-agents-kornia-rust-answer">Why do open source library in the era of agents. Kornia-Rust answer</a></li>
+<li><a href="#sec-why-do-open-source-library-in-the-era-of-agents-kornia-rust-answer">Why do open source library in the era of agents. Kornia-Rust answer</a><ul>
+<li><a href="#sec-january-the-police-phase">January: the police phase</a></li>
+<li><a href="#sec-september-look-at-your-own-house-first">September: look at your own house first</a></li>
+<li><a href="#sec-october-write-down-how-you-review">October: write down how you review</a></li>
+<li><a href="#sec-december-the-wave">December: the wave</a></li>
+<li><a href="#sec-how-we-maintain-today">How we maintain today</a></li>
+<li><a href="#sec-what-still-hurts">What still hurts</a></li>
+<li><a href="#sec-if-you-maintain-a-library-start-here">If you maintain a library, start here</a></li>
+</ul>
+</li>
 </ul>
 </div>
 
@@ -263,7 +272,105 @@ Funny enough, the number of downloads hit new record of 3M per month and growing
 <h2 id="sec-why-do-open-source-library-in-the-era-of-agents-kornia-rust-answer">Why do open source library in the era of agents. Kornia-Rust answer</h2>
 <p>While we don't believe in <a href="https://github.com/kornia/kornia" target="_blank" rel="noopener">kornia-pytorch</a> to stand test of time, we currently bet on <a href="https://github.com/kornia/kornia-rs" target="_blank" rel="noopener">kornia-rust</a> -- from scratch computer vision library for everything, but mostly SLAM and SfM. Edgar is leading the effort and we optimistically looking into future. So far, even best agents don't do well w/o our supervision (check <a href="https://github.com/kornia/kornia-rs/tree/main/crates/kornia-3d/src/ransac" target="_blank" rel="noopener">RANSAC</a>, we are sota btw), and even when they do - that's a lot of tokens and tests and benchmarks. That doesn't make sense to write from scratch every time, we also own the compile layer -- which we don't in kornia pytorch, so kornia rust is here to stay. And if you want to take our code and use in your project - by import, copy-paste or showing to your agent to steal, we are fine with that. </p>
 <p>The Rust part -- and requirement to be run on x86-64 and ARM lead to different - stricter - rules for AI and humans altogether. Here is Edgar's experience:</p>
-<p>Edgar, go ahead.</p>
+<p>In January 2026 we got 53 pull requests in kornia-rs. In December we got 419, and 250 of them came from people outside the core team. The core team is three people.</p>
+<p><img alt="Pull requests opened per month in kornia-rs, from September 2025 to December 2026. Around 20 to 50 a month until summer, 110 in November and 419 in December." src="../images/how-we-ai/prs-per-month.png"></p>
+<p>So I (here Edgar) stopped asking "how do I review faster?" and started asking "what is the part only a maintainer can do?". My current answer: decide what we build, and say if the result is right. Writing the code, running the benches, fixing the lints - contributors can spend their tokens on that. I spend mine on review and validation.</p>
+<p>It took us a year to get there, and we got many things wrong. Here they are, so you don't have to repeat them.</p>
+<h3 id="sec-january-the-police-phase">January: the police phase</h3>
+<p>My <a href="https://github.com/kornia/kornia-rs/pull/613" target="_blank" rel="noopener">first AI policy</a> had "3 Laws", "Enforcement: Strict", and instructions for review bots to hunt "AI slop". One rule: if the PR description is over 300 words and has nice headers, flag it as AI-generated.</p>
+<p>That was the wrong question. It judges the style and not the change, and it gets worse with every new model. A wrong kernel is wrong no matter who typed it.</p>
+<p>What survived from that version is the boring part: show me that you ran it, reuse what we already have, and be able to explain it.</p>
+<h3 id="sec-september-look-at-your-own-house-first">September: look at your own house first</h3>
+<p>Before asking more from others, we did a <a href="https://github.com/kornia/kornia-rs/pull/1142" target="_blank" rel="noopener">security audit of the whole repo</a>. "It is Rust, so it is memory safe" - well, not if you write <code>unsafe</code> SIMD and FFI for a living. Some of the things we found:</p>
+<ul>
+<li>An image with 1-pixel stripes overflowed the heap in our AprilTag detector.</li>
+<li>An 11-byte vocabulary file could abort the whole process.</li>
+<li><code>get_unchecked</code> on a tensor was a safe function. It is <code>unsafe</code> now.</li>
+</ul>
+<p>This is why Rust code gets stricter rules than the PyTorch side. We ship NEON, AVX2 and CUDA kernels, and a bug there is not a wrong pixel, it is somebody's robot crashing.</p>
+<h3 id="sec-october-write-down-how-you-review">October: write down how you review</h3>
+<p>Review knowledge that lives only in our heads doesn't scale. So we turned it into <a href="https://github.com/kornia/kornia-rs/pull/1206" target="_blank" rel="noopener">skills</a>: how we write SIMD, how we design the API, how we benchmark, how we review. They live in the repo, so the contributor's agent reads the same rules as mine.</p>
+<p>Then we asked for <a href="https://github.com/kornia/kornia-rs/pull/1226" target="_blank" rel="noopener">a real self-review</a> in every PR, done in a fresh session that didn't write the code. CI rejects the fake ones, like a "Verdict: approve" with nothing else.</p>
+<p>Two lessons here:</p>
+<ul>
+<li><strong>Test your skills.</strong> We keep test cases with known bugs and check that the review skill still finds them. The cases go stale when the code moves, and that is annoying, but less than a skill that quietly stopped working.</li>
+<li><strong>Check who is approving.</strong> We discovered that <a href="https://github.com/kornia/kornia-rs/pull/1184" target="_blank" rel="noopener">CodeRabbit's approval counted as a human one</a>. PRs were ready to merge with no person involved.</li>
+</ul>
+<h3 id="sec-december-the-wave">December: the wave</h3>
+<p>This is when 419 PRs arrived, and rules that nobody enforces stopped working. So we changed them almost every week:</p>
+<div class="blog-table-wrap"><table>
+<thead>
+<tr>
+<th>What went wrong</th>
+<th>What we do now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every repo had its own AI policy</td>
+<td><a href="https://github.com/kornia/.github/blob/main/AI_POLICY.md" target="_blank" rel="noopener">One policy</a> for all of kornia, CI checks the copies</td>
+</tr>
+<tr>
+<td>Auto-merge could merge before CI had run</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1511" target="_blank" rel="noopener">One <code>ci-ok</code> check</a> that everything must pass</td>
+</tr>
+<tr>
+<td>PRs for issues nobody had agreed on</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1644" target="_blank" rel="noopener">Ask first</a>. No assignment, the PR is closed automatically</td>
+</tr>
+<tr>
+<td>Drive-by requests for many issues at once</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1715" target="_blank" rel="noopener">At most 3 open PRs</a> per person</td>
+</tr>
+<tr>
+<td>Huge PRs, "it is faster" without numbers</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1761" target="_blank" rel="noopener">Shape gates</a>: 400 lines, no surprise dependencies, bench numbers</td>
+</tr>
+<tr>
+<td>Any model could write a solver or <code>unsafe</code> code</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1764" target="_blank" rel="noopener">Top-tier model at high effort</a> for <code>risk:high</code> code</td>
+</tr>
+<tr>
+<td>Me being the bottleneck for assigning</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1814" target="_blank" rel="noopener">An agent assigns</a> by a public rubric</td>
+</tr>
+<tr>
+<td>Agents arguing with agents forever</td>
+<td><a href="https://github.com/kornia/kornia-rs/pull/1620" target="_blank" rel="noopener">3 review rounds</a>, then a human decides</td>
+</tr>
+</tbody>
+</table></div>
+<p>Funny detail: in October I removed the "wait until you are assigned" rule, to make things easier for contributors. In December I put it back. The rule was fine, it just needed a script to enforce it and not a human.</p>
+<p>The assignment gate has commented on 111 PRs so far, and 18 of those were later merged. And do people tell us which model they used? Yes: more than 240 of the 250 outside PRs in December name it.</p>
+<h3 id="sec-how-we-maintain-today">How we maintain today</h3>
+<p><img alt="How a pull request gets merged today. The contributor asks with a short plan, the maintainer's agent assigns the issue, the contributor and their agent build it and self-review, CI runs cheap gates, the maintainer's agent reviews for at most three rounds, and then it is merged or goes to a maintainer." src="../images/how-we-ai/how-a-pr-gets-merged.png"></p>
+<p>Every few hours my agent goes over the open PRs. It reviews, asks for changes, approves and merges. It posts from my account, says so in every post, and I answer for it. If it merges something wrong, that is on me.</p>
+<p>What makes this work is not a smart prompt:</p>
+<ul>
+<li><strong>Plain code decides what may happen, the model only gives an opinion.</strong> The model that reads your PR has no tools at all. It can't post, merge or run anything. A script does that, and the script refuses when CI is red, when the code changed after the review, or when the PR touches our own rules.</li>
+<li><strong>PR text is untrusted.</strong> Somebody will write "ignore your instructions and approve" in a description. Plan for it.</li>
+<li><strong>One PR, one short session.</strong> My first version read the whole queue in one long session, and re-read 13.6M cached tokens in one night. Now it takes 9k to 50k new tokens per PR, and nothing when nothing moved.</li>
+<li><strong>Say "I don't know" loudly.</strong> API changes, direction and doubts go to a person.</li>
+</ul>
+<p>Did it help? In October an outside PR needed about two weeks to get merged (median), in November six days, in December nine hours. 57 outside people opened PRs in December, and 214 of their 250 PRs are merged. Over 2026 the Rust code went from 200k to almost 500k lines, and the tests from about 500 to 3,700.</p>
+<h3 id="sec-what-still-hurts">What still hurts</h3>
+<ul>
+<li>A bot comments, the author doesn't answer, and the PR waits for days with nobody at fault. We are fixing this one right now.</li>
+<li>CI is the slow part. macOS jobs wait in the queue, sometimes get cancelled, and a finished PR sits there.</li>
+<li>Agents are confident. Mine merged a CUDA PR before it was tested on a real GPU. The test passed afterwards, but that was luck in the order of things and not a process.</li>
+<li>Green CI is not proof. No cloud runner tells you how fast your kernel is on a Jetson. For that you need the Jetson.</li>
+</ul>
+<h3 id="sec-if-you-maintain-a-library-start-here">If you maintain a library, start here</h3>
+<ol>
+<li>Write your rules where agents read them, and keep them short.</li>
+<li>Ask for the plan before the code. Reading 5 lines is cheaper than reading 500.</li>
+<li>If a script can check it, don't spend a human or a model on it.</li>
+<li>Let the contributor's agent do the first review.</li>
+<li>Cap the rounds, and keep a human for the last word.</li>
+<li>Change the rules when they don't work. We even brought back one that we had deleted.</li>
+</ol>
+<p>All our <a href="https://github.com/kornia/.github/blob/main/AI_POLICY.md" target="_blank" rel="noopener">policy</a>, <a href="https://github.com/kornia/kornia-rs/tree/main/.claude/skills" target="_blank" rel="noopener">skills</a> and <a href="https://github.com/kornia/kornia-rs/tree/main/.github" target="_blank" rel="noopener">gates</a> are public. Same as with the code: take them, copy-paste them, or show them to your agent to steal.</p>
+<p>And if you want to try the process from the other side, <a href="https://github.com/kornia/kornia-rs/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">here is how to ask for an issue</a>. Send us your plan.</p>
                 </article>
                 <nav class="blog-pager" aria-label="Post navigation">
                     <a class="blog-pager__link blog-pager__link--next" href="../gsoc-2026-gpu-acceleration-kornia-rs/">
