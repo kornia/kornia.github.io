@@ -6,7 +6,16 @@
 <description>Engineering reports, experiments, research explanations and community stories from the Kornia ecosystem</description>
 <language>en</language>
 <atom:link href="https://www.kornia.org/blog/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 22 Aug 2026 00:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 30 Dec 2026 00:00:00 +0000</lastBuildDate>
+<item>
+<title>Kornia: how we AI?</title>
+<link>https://www.kornia.org/blog/how-we-ai/</link>
+<guid isPermaLink="true">https://www.kornia.org/blog/how-we-ai/</guid>
+<pubDate>Wed, 30 Dec 2026 00:00:00 +0000</pubDate>
+<category>ai</category>
+<category>agents</category>
+<description>Our way of open source in world of agents</description>
+</item>
 <item>
 <title>GSoC 2026: GPU acceleration for kornia-rs</title>
 <link>https://www.kornia.org/blog/gsoc-2026-gpu-acceleration-kornia-rs/</link>
