@@ -91,7 +91,7 @@ def header(prefix: str) -> str:
                         <a class="nav-card" href="{prefix}playground/">
                             <span class="nav-card-icon"><i class="fas fa-sliders" aria-hidden="true"></i></span>
                             <span class="nav-card-title">Vision operators</span>
-                            <span class="nav-card-desc">Every kornia image operator running live in your browser, with the code in Python and Rust and an ONNX download.</span>
+                            <span class="nav-card-desc">Explore image operators with Python examples, browser demos and previews. Some operators also offer Rust examples or ONNX downloads.</span>
                         </a>
                         <a class="nav-card" href="{prefix}playground/models/object-detection-rtdetr/">
                             <span class="nav-card-icon"><i class="fas fa-brain" aria-hidden="true"></i></span>

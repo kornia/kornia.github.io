@@ -528,7 +528,7 @@
    "name": "edge_aware_blur_pool2d",
    "package": "kornia.filters",
    "status": "live",
-   "summary": "BlurPool that keeps edges above a threshold sharp; the output is half size.",
+   "summary": "Blur smooth regions while preserving strong edges. The threshold is an intensity ratio greater than 1. The output keeps the input size.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/filters.blurring.html#kornia.filters.edge_aware_blur_pool2d",
    "snippet": "kornia.filters.edge_aware_blur_pool2d({img}, {kernel_size}, edge_threshold={edge_threshold})",
    "module_snippet": "kornia.filters.EdgeAwareBlurPool2D({kernel_size}, edge_threshold={edge_threshold})({img})",
@@ -552,7 +552,6 @@
     {
      "name": "edge_threshold",
      "choices": [
-      0.5,
       1.25,
       2.5
      ],
@@ -560,7 +559,7 @@
      "label": "",
      "labels": null,
      "kind": "select",
-     "type": "str"
+     "type": "float"
     }
    ],
    "output": {
@@ -571,26 +570,20 @@
    },
    "mode": "onnx",
    "graphs": {
-    "3|0.5": "graphs/filters-edge_aware_blur_pool2d/3_0p5.onnx",
     "3|1.25": "graphs/filters-edge_aware_blur_pool2d/3_1p25.onnx",
     "3|2.5": "graphs/filters-edge_aware_blur_pool2d/3_2p5.onnx",
-    "5|0.5": "graphs/filters-edge_aware_blur_pool2d/5_0p5.onnx",
     "5|1.25": "graphs/filters-edge_aware_blur_pool2d/5_1p25.onnx",
     "5|2.5": "graphs/filters-edge_aware_blur_pool2d/5_2p5.onnx",
-    "7|0.5": "graphs/filters-edge_aware_blur_pool2d/7_0p5.onnx",
     "7|1.25": "graphs/filters-edge_aware_blur_pool2d/7_1p25.onnx",
     "7|2.5": "graphs/filters-edge_aware_blur_pool2d/7_2p5.onnx"
    },
    "graph_kb": {
-    "3|0.5": 20.9,
-    "3|1.25": 20.9,
-    "3|2.5": 20.9,
-    "5|0.5": 21.0,
-    "5|1.25": 21.0,
-    "5|2.5": 21.0,
-    "7|0.5": 21.3,
-    "7|1.25": 21.3,
-    "7|2.5": 21.3
+    "3|1.25": 7.3,
+    "3|2.5": 7.3,
+    "5|1.25": 7.5,
+    "5|2.5": 7.5,
+    "7|1.25": 9.2,
+    "7|2.5": 9.2
    },
    "inputs": [
     "x"
@@ -600,7 +593,6 @@
     "edge_threshold"
    ],
    "dynamic": true,
-   "cpu_latency_ms": 5.9,
    "kind": "function",
    "module_name": "kornia.filters.EdgeAwareBlurPool2D",
    "ports": {
@@ -620,7 +612,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "1d01ea83f83a",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.filters.fft_conv",
@@ -1531,8 +1526,8 @@
    "status": "live",
    "summary": "Median over a square window; exports through a sort-based selection.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/filters.blurring.html#kornia.filters.median_blur",
-   "snippet": "kornia.filters.median_blur({img}, ({kernel_size}, {kernel_size}))",
-   "module_snippet": "kornia.filters.MedianBlur(({kernel_size}, {kernel_size}))({img})",
+   "snippet": "kornia.filters.median_blur({img}, ({kernel_size}, {kernel_size}), border_type='constant')",
+   "module_snippet": "kornia.filters.MedianBlur(({kernel_size}, {kernel_size}), border_type='constant')({img})",
    "rust": null,
    "stochastic": false,
    "pre": "",
@@ -1611,8 +1606,8 @@
    "status": "live",
    "summary": "Directional blur along a line kernel; angle and direction are live.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/filters.blurring.html#kornia.filters.motion_blur",
-   "snippet": "kornia.filters.motion_blur({img}, {kernel_size}, {angle}, {direction})",
-   "module_snippet": "kornia.filters.MotionBlur({kernel_size}, {angle}, {direction})({img})",
+   "snippet": "kornia.filters.motion_blur({img}, {kernel_size}, {angle}, {direction}, border_type='constant')",
+   "module_snippet": "kornia.filters.MotionBlur({kernel_size}, {angle}, {direction}, border_type='constant')({img})",
    "rust": null,
    "stochastic": false,
    "pre": "",
@@ -2081,7 +2076,7 @@
    "summary": "Maps a grayscale image through a colour map.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.colormap.html#kornia.color.apply_colormap",
    "snippet": "kornia.color.apply_colormap(kornia.color.rgb_to_grayscale({img}), kornia.color.ColorMap(base=kornia.color.ColorMapType.{colormap}))",
-   "module_snippet": "kornia.color.ApplyColorMap(kornia.color.ColorMap(base=kornia.color.ColorMapType.{colormap}))(kornia.color.rgb_to_grayscale({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToGrayscale(), kornia.color.ApplyColorMap(kornia.color.ColorMap(base=kornia.color.ColorMapType.{colormap})))({img})",
    "rust": null,
    "stochastic": false,
    "pre": "the sample is converted to grayscale first",
@@ -2127,16 +2122,16 @@
     "twilight": "graphs/color-apply_colormap/twilight.onnx"
    },
    "graph_kb": {
-    "viridis": 668.4,
-    "plasma": 668.4,
-    "cividis": 668.4,
-    "turbo": 668.4,
-    "jet": 668.4,
-    "hot": 668.4,
-    "bone": 668.4,
-    "ocean": 668.4,
-    "seismic": 668.4,
-    "twilight": 668.4
+    "viridis": 7.4,
+    "plasma": 7.4,
+    "cividis": 7.4,
+    "turbo": 7.4,
+    "jet": 7.4,
+    "hot": 7.4,
+    "bone": 7.4,
+    "ocean": 7.4,
+    "seismic": 7.4,
+    "twilight": 7.4
    },
    "inputs": [
     "x"
@@ -2145,7 +2140,6 @@
     "colormap"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 24.0,
    "kind": "function",
    "module_name": "kornia.color.ApplyColorMap",
    "ports": {
@@ -2165,7 +2159,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "b20b79c7ee20",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.bgr_to_grayscale",
@@ -2361,13 +2358,13 @@
    "name": "hls_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as HLS and converts to RGB.",
+   "summary": "Convert RGB to HLS and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.hls.html#kornia.color.hls_to_rgb",
-   "snippet": "kornia.color.hls_to_rgb({img})",
-   "module_snippet": "kornia.color.HlsToRgb()({img})",
+   "snippet": "kornia.color.hls_to_rgb(kornia.color.rgb_to_hls({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToHls(), kornia.color.HlsToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_hls",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -2385,14 +2382,13 @@
     "default": "graphs/color-hls_to_rgb/default.onnx"
    },
    "graph_kb": {
-    "default": 4906.4
+    "default": 520.2
    },
    "inputs": [
     "x"
    ],
    "select_order": [],
    "dynamic": false,
-   "cpu_latency_ms": 16.2,
    "kind": "function",
    "ports": {
     "inputs": [
@@ -2411,7 +2407,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "b7e156501ffd",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.hsv_to_rgb",
@@ -2419,13 +2418,13 @@
    "name": "hsv_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as HSV and converts to RGB; the inverse of rgb_to_hsv.",
+   "summary": "Convert RGB to HSV and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.hsv.html#kornia.color.hsv_to_rgb",
-   "snippet": "kornia.color.hsv_to_rgb({img})",
-   "module_snippet": "kornia.color.HsvToRgb()({img})",
+   "snippet": "kornia.color.hsv_to_rgb(kornia.color.rgb_to_hsv({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToHsv(), kornia.color.HsvToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_hsv",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -2443,14 +2442,13 @@
     "default": "graphs/color-hsv_to_rgb/default.onnx"
    },
    "graph_kb": {
-    "default": 43.4
+    "default": 11.7
    },
    "inputs": [
     "x"
    ],
    "select_order": [],
    "dynamic": true,
-   "cpu_latency_ms": 7.2,
    "kind": "function",
    "ports": {
     "inputs": [
@@ -2469,7 +2467,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "b2f72e6a3e16",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.lab_to_rgb",
@@ -2477,13 +2478,13 @@
    "name": "lab_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as CIE Lab and converts to RGB.",
+   "summary": "Convert RGB to CIE Lab and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.lab.html#kornia.color.lab_to_rgb",
-   "snippet": "kornia.color.lab_to_rgb({img})",
-   "module_snippet": "kornia.color.LabToRgb()({img})",
+   "snippet": "kornia.color.lab_to_rgb(kornia.color.rgb_to_lab({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToLab(), kornia.color.LabToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_lab",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -2589,13 +2590,13 @@
    "name": "luv_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as CIE Luv and converts to RGB.",
+   "summary": "Convert RGB to CIE Luv and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.luv.html#kornia.color.luv_to_rgb",
-   "snippet": "kornia.color.luv_to_rgb({img})",
-   "module_snippet": "kornia.color.LuvToRgb()({img})",
+   "snippet": "kornia.color.luv_to_rgb(kornia.color.rgb_to_luv({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToLuv(), kornia.color.LuvToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_luv",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -2613,14 +2614,13 @@
     "default": "graphs/color-luv_to_rgb/default.onnx"
    },
    "graph_kb": {
-    "default": 36.3
+    "default": 11.0
    },
    "inputs": [
     "x"
    ],
    "select_order": [],
    "dynamic": false,
-   "cpu_latency_ms": 6.7,
    "kind": "function",
    "ports": {
     "inputs": [
@@ -2639,7 +2639,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "fc19ff8c9bc1",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.rgb_to_bgr",
@@ -2794,14 +2797,13 @@
     "default": "graphs/color-rgb_to_hls/default.onnx"
    },
    "graph_kb": {
-    "default": 4903.3
+    "default": 517.9
    },
    "inputs": [
     "x"
    ],
    "select_order": [],
    "dynamic": false,
-   "cpu_latency_ms": 16.6,
    "kind": "function",
    "module_name": "kornia.color.RgbToHls",
    "ports": {
@@ -2821,7 +2823,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "d8334b995961",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.rgb_to_hsv",
@@ -3433,14 +3438,13 @@
     "default": "graphs/color-sepia/default.onnx"
    },
    "graph_kb": {
-    "default": 16.0
+    "default": 3.2
    },
    "inputs": [
     "x"
    ],
    "select_order": [],
    "dynamic": true,
-   "cpu_latency_ms": 1.8,
    "kind": "function",
    "module_name": "kornia.color.Sepia",
    "ports": {
@@ -3460,7 +3464,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "5774ef92c962",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.xyz_to_rgb",
@@ -3468,13 +3475,13 @@
    "name": "xyz_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as CIE XYZ and converts to RGB.",
+   "summary": "Convert RGB to CIE XYZ and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.xyz.html#kornia.color.xyz_to_rgb",
-   "snippet": "kornia.color.xyz_to_rgb({img})",
-   "module_snippet": "kornia.color.XyzToRgb()({img})",
+   "snippet": "kornia.color.xyz_to_rgb(kornia.color.rgb_to_xyz({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToXyz(), kornia.color.XyzToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_xyz",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -3526,13 +3533,13 @@
    "name": "ycbcr_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as YCbCr and converts to RGB.",
+   "summary": "Convert RGB to YCbCr and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.ycbcr.html#kornia.color.ycbcr_to_rgb",
-   "snippet": "kornia.color.ycbcr_to_rgb({img})",
-   "module_snippet": "kornia.color.YcbcrToRgb()({img})",
+   "snippet": "kornia.color.ycbcr_to_rgb(kornia.color.rgb_to_ycbcr({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToYcbcr(), kornia.color.YcbcrToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_ycbcr",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -3550,14 +3557,13 @@
     "default": "graphs/color-ycbcr_to_rgb/default.onnx"
    },
    "graph_kb": {
-    "default": 17.0
+    "default": 4.6
    },
    "inputs": [
     "x"
    ],
    "select_order": [],
    "dynamic": true,
-   "cpu_latency_ms": 2.3,
    "kind": "function",
    "ports": {
     "inputs": [
@@ -3576,7 +3582,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "3bee660f58c8",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.color.yuv_to_rgb",
@@ -3584,13 +3593,13 @@
    "name": "yuv_to_rgb",
    "package": "kornia.color",
    "status": "live",
-   "summary": "Interprets the channels as YUV and converts to RGB.",
+   "summary": "Convert RGB to YUV and back to RGB. The output shows the round trip, so it should look like the input.",
    "doc_url": "https://kornia.readthedocs.io/en/stable/color.yuv.html#kornia.color.yuv_to_rgb",
-   "snippet": "kornia.color.yuv_to_rgb({img})",
-   "module_snippet": "kornia.color.YuvToRgb()({img})",
+   "snippet": "kornia.color.yuv_to_rgb(kornia.color.rgb_to_yuv({img}))",
+   "module_snippet": "torch.nn.Sequential(kornia.color.RgbToYuv(), kornia.color.YuvToRgb())({img})",
    "rust": null,
    "stochastic": false,
-   "pre": "shown as a round trip through rgb_to_yuv",
+   "pre": "",
    "guidance": null,
    "guide_port": null,
    "params": [],
@@ -5922,7 +5931,7 @@
     "angles = vol.new_tensor([[0, 0, {yaw}]])",
     "matrix = kornia.geometry.transform.get_projective_transform(center, angles, vol.new_full((1, 3), {scale}))"
    ],
-   "snippet": "kornia.geometry.transform.affine3d({img}, matrix)  # matrix: (1, 3, 4), e.g. a rotation of {yaw}\u00b0 about z scaled by {scale}, built with kornia.geometry.conversions",
+   "snippet": "kornia.geometry.transform.affine3d({img}, matrix)  # matrix: (1, 3, 4), e.g. a rotation of {yaw}\u00b0 about z scaled by {scale}",
    "module_snippet": "",
    "rust": null,
    "stochastic": false,
@@ -5982,15 +5991,15 @@
     "45|1.25": "graphs/geometry-transform-affine3d/45_1p25.onnx"
    },
    "graph_kb": {
-    "0|0.8": 48.9,
-    "0|1": 48.9,
-    "0|1.25": 48.9,
-    "20|0.8": 48.9,
-    "20|1": 48.9,
-    "20|1.25": 48.9,
-    "45|0.8": 48.9,
-    "45|1": 48.9,
-    "45|1.25": 48.9
+    "0|0.8": 59.5,
+    "0|1": 59.5,
+    "0|1.25": 59.5,
+    "20|0.8": 59.5,
+    "20|1": 59.5,
+    "20|1.25": 59.5,
+    "45|0.8": 59.5,
+    "45|1": 59.5,
+    "45|1.25": 59.5
    },
    "inputs": [
     "volume"
@@ -6000,7 +6009,6 @@
     "scale"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 7.0,
    "input_kind": "volume",
    "opset": 20,
    "volume": {
@@ -6021,7 +6029,10 @@
       "type": "volume"
      }
     ]
-   }
+   },
+   "graph_version": "a27939b65eed",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.geometry.transform.center_crop",
@@ -6236,8 +6247,8 @@
     "24": "graphs/geometry-transform-crop_and_resize3d/24.onnx"
    },
    "graph_kb": {
-    "16": 56.1,
-    "24": 56.1
+    "16": 66.9,
+    "24": 66.9
    },
    "inputs": [
     "volume"
@@ -6246,7 +6257,6 @@
     "size"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 0.7,
    "input_kind": "volume",
    "opset": 20,
    "volume": {
@@ -6267,7 +6277,10 @@
       "type": "volume"
      }
     ]
-   }
+   },
+   "graph_version": "f6aa3f601bca",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.geometry.transform.crop_by_boxes3d",
@@ -6323,8 +6336,8 @@
     "24": "graphs/geometry-transform-crop_by_boxes3d/24.onnx"
    },
    "graph_kb": {
-    "16": 56.1,
-    "24": 56.1
+    "16": 66.9,
+    "24": 66.9
    },
    "inputs": [
     "volume"
@@ -6333,7 +6346,6 @@
     "size"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 0.7,
    "input_kind": "volume",
    "opset": 20,
    "volume": {
@@ -6354,7 +6366,10 @@
       "type": "volume"
      }
     ]
-   }
+   },
+   "graph_version": "18ec5b99ac3d",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.geometry.transform.crop_by_indices",
@@ -6743,7 +6758,7 @@
    "summary": "Rescales the image by a factor.",
    "doc_url": "https://kornia.readthedocs.io/en/latest/geometry.transform.html#kornia.geometry.transform.rescale",
    "snippet": "kornia.geometry.transform.rescale({img}, {factor})",
-   "module_snippet": "kornia.geometry.transform.Rescale({factor})({img})",
+   "module_snippet": "kornia.geometry.transform.Rescale({factor}, align_corners=False)({img})",
    "rust": null,
    "stochastic": false,
    "pre": "",
@@ -6761,7 +6776,7 @@
      "label": "",
      "labels": null,
      "kind": "select",
-     "type": "str"
+     "type": "float"
     }
    ],
    "output": {
@@ -7229,7 +7244,7 @@
    "summary": "Shear along x and y.",
    "doc_url": "https://kornia.readthedocs.io/en/latest/geometry.transform.html#kornia.geometry.transform.shear",
    "snippet": "kornia.geometry.transform.shear({img}, torch.tensor([[{sx}, {sy}]]))",
-   "module_snippet": "kornia.geometry.transform.Shear(torch.tensor([[{sx}, {sy}]]))({img})",
+   "module_snippet": "kornia.geometry.transform.Shear(torch.tensor([[{sx}, {sy}]]), align_corners=False)({img})",
    "rust": null,
    "stochastic": false,
    "pre": "",
@@ -7266,7 +7281,7 @@
     "default": "graphs/geometry-transform-shear/default.onnx"
    },
    "graph_kb": {
-    "default": 604.3
+    "default": 37.5
    },
    "inputs": [
     "x",
@@ -7275,7 +7290,6 @@
    ],
    "select_order": [],
    "dynamic": false,
-   "cpu_latency_ms": 5.2,
    "kind": "function",
    "module_name": "kornia.geometry.transform.Shear",
    "ports": {
@@ -7295,7 +7309,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "f4708a23ba8a",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.geometry.transform.translate",
@@ -7503,9 +7520,9 @@
     "45": "graphs/geometry-transform-warp_affine3d/45.onnx"
    },
    "graph_kb": {
-    "0": 48.3,
-    "20": 48.3,
-    "45": 48.3
+    "0": 63.6,
+    "20": 63.6,
+    "45": 63.6
    },
    "inputs": [
     "volume"
@@ -7514,7 +7531,6 @@
     "pitch"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 2.2,
    "input_kind": "volume",
    "opset": 20,
    "volume": {
@@ -7535,7 +7551,10 @@
       "type": "volume"
      }
     ]
-   }
+   },
+   "graph_version": "ec7bae6f006e",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.geometry.transform.warp_perspective3d",
@@ -7589,9 +7608,9 @@
     "4": "graphs/geometry-transform-warp_perspective3d/4.onnx"
    },
    "graph_kb": {
-    "-4": 428.7,
-    "0": 428.7,
-    "4": 428.7
+    "-4": 694.3,
+    "0": 694.3,
+    "4": 694.3
    },
    "inputs": [
     "volume"
@@ -7600,7 +7619,6 @@
     "shift"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 1.8,
    "input_kind": "volume",
    "opset": 20,
    "volume": {
@@ -7621,7 +7639,10 @@
       "type": "volume"
      }
     ]
-   }
+   },
+   "graph_version": "c4e5cbabb081",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.augmentation.CenterCrop",
@@ -11342,9 +11363,9 @@
     "7": "graphs/augmentation-RandomMedianBlur/7.onnx"
    },
    "graph_kb": {
-    "3": 11.6,
-    "5": 13.7,
-    "7": 20.7
+    "3": 11.0,
+    "5": 24.6,
+    "7": 44.2
    },
    "inputs": [
     "x"
@@ -11353,7 +11374,6 @@
     "kernel_size"
    ],
    "dynamic": true,
-   "cpu_latency_ms": 120.3,
    "kind": "class",
    "sampling_folded": true,
    "ports": {
@@ -11373,7 +11393,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "557d1ba0537e",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.augmentation.RandomMixUpV2",
@@ -13665,7 +13688,7 @@
     "0.5": "graphs/augmentation-RandomSnow/0p5.onnx"
    },
    "graph_kb": {
-    "0.5": 6213.7
+    "0.5": 1300.6
    },
    "inputs": [
     "x"
@@ -13674,7 +13697,6 @@
     "snow_coefficient"
    ],
    "dynamic": false,
-   "cpu_latency_ms": 18.4,
    "kind": "class",
    "sampling_folded": true,
    "ports": {
@@ -13694,7 +13716,10 @@
       "channels": 3
      }
     ]
-   }
+   },
+   "graph_version": "f790205c74e7",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.augmentation.RandomSolarize",
@@ -14848,9 +14873,9 @@
    "name": "distance_transform",
    "package": "kornia.contrib",
    "status": "live",
-   "summary": "Distance to the nearest foreground pixel of the thresholded grayscale image.",
+   "summary": "Measure Euclidean distance to the nearest foreground pixel. The demo thresholds a grayscale image first. Use small images for the ONNX graph because its memory use grows quickly with image size.",
    "doc_url": "https://kornia.readthedocs.io/en/latest/contrib.html#kornia.contrib.distance_transform",
-   "snippet": "kornia.contrib.distance_transform((kornia.color.rgb_to_grayscale({img}) > {threshold}).float(), kernel_size={kernel_size}, h={h})",
+   "snippet": "kornia.contrib.distance_transform((kornia.color.rgb_to_grayscale({img}) > {threshold} + 1e-6).float())",
    "module_snippet": "",
    "rust": null,
    "stochastic": false,
@@ -14867,34 +14892,6 @@
      "label": "",
      "kind": "live",
      "type": "float"
-    },
-    {
-     "name": "kernel_size",
-     "choices": [
-      3,
-      5,
-      7
-     ],
-     "default": 3,
-     "label": "",
-     "labels": null,
-     "literals": null,
-     "kind": "select",
-     "type": "int"
-    },
-    {
-     "name": "h",
-     "choices": [
-      0.2,
-      0.35,
-      0.5
-     ],
-     "default": 0.35,
-     "label": "",
-     "labels": null,
-     "literals": null,
-     "kind": "select",
-     "type": "float"
     }
    ],
    "output": {
@@ -14908,37 +14905,17 @@
    ],
    "mode": "onnx",
    "graphs": {
-    "3|0.2": "graphs/contrib-distance_transform/3_0p2.onnx",
-    "3|0.35": "graphs/contrib-distance_transform/3_0p35.onnx",
-    "3|0.5": "graphs/contrib-distance_transform/3_0p5.onnx",
-    "5|0.2": "graphs/contrib-distance_transform/5_0p2.onnx",
-    "5|0.35": "graphs/contrib-distance_transform/5_0p35.onnx",
-    "5|0.5": "graphs/contrib-distance_transform/5_0p5.onnx",
-    "7|0.2": "graphs/contrib-distance_transform/7_0p2.onnx",
-    "7|0.35": "graphs/contrib-distance_transform/7_0p35.onnx",
-    "7|0.5": "graphs/contrib-distance_transform/7_0p5.onnx"
+    "default": "graphs/contrib-distance_transform/default.onnx"
    },
    "graph_kb": {
-    "3|0.2": 2494.4,
-    "3|0.35": 2494.6,
-    "3|0.5": 2494.4,
-    "5|0.2": 1247.2,
-    "5|0.35": 1247.3,
-    "5|0.5": 1247.2,
-    "7|0.2": 840.2,
-    "7|0.35": 840.3,
-    "7|0.5": 840.2
+    "default": 5.5
    },
    "inputs": [
     "x",
     "p0"
    ],
-   "select_order": [
-    "kernel_size",
-    "h"
-   ],
+   "select_order": [],
    "dynamic": true,
-   "cpu_latency_ms": 198.0,
    "kind": "function",
    "ports": {
     "inputs": [
@@ -14957,7 +14934,10 @@
       "channels": 1
      }
     ]
-   }
+   },
+   "graph_version": "651c13f92177",
+   "kornia": "0.10.0",
+   "torch": "2.15.0"
   },
   {
    "id": "kornia.geometry.subpix.nms2d",

@@ -51,6 +51,10 @@
     return node;
   }
 
+  function graphUrl(op, key) {
+    return ROOT + op.graphs[key] + (op.graph_version ? "?v=" + op.graph_version : "");
+  }
+
   function nearest(values, target) {
     let best = 0;
     for (let i = 1; i < values.length; i++) {
@@ -384,12 +388,12 @@
       }
       setCode(pres.onnx, onnxCode());
       const key = graphKey();
-      download.href = ROOT + op.graphs[key];
+      download.href = graphUrl(op, key);
       download.setAttribute("download", graphFile());
       onnxNote.textContent = (op.graph_kb ? op.graph_kb[key] + " KB · " : "") + "opset " + opset + " · 1×1×" + N + "×" + N + "×" + N + " only · runs with onnxruntime, onnxruntime-web and the ort crate";
       table.innerHTML = "";
       [["ONNX graph", (op.graph_kb ? op.graph_kb[key] + " KB, " : "") + "opset " + opset], ["Input", "a 1×1×" + N + "×" + N + "×" + N + " volume, float in [0, 1]"],
-       ["Output", op.output ? op.output.depth + "×" + op.output.height + "×" + op.output.width : ""], ["Exported with", "kornia " + registry.kornia + " / torch " + registry.torch.split("+")[0]],
+       ["Output", op.output ? op.output.depth + "×" + op.output.height + "×" + op.output.width : ""], ["Exported with", "kornia " + (op.kornia || registry.kornia) + " / torch " + (op.torch || registry.torch).split("+")[0]],
        op.sampling_folded ? ["Randomness", "the random parameters were drawn once at export, so the graph is deterministic"] : null].filter(Boolean).forEach(function (r) {
         const tr = el("tr"); const th = el("th"); th.textContent = r[0]; const td = el("td"); td.textContent = r[1]; tr.appendChild(th); tr.appendChild(td); table.appendChild(tr);
       });
@@ -438,7 +442,7 @@
       let next = 1;
       op.params.filter(function (p) { return p.kind === "live"; }).forEach(function (p) { feeds[op.inputs[next++]] = new ort.Tensor("float32", new Float32Array([state.params[p.name]]), [1]); });
       const t0 = performance.now();
-      getSession(ROOT + op.graphs[graphKey()]).then(function (session) { return session.run(feeds); }).then(function (results) {
+      getSession(graphUrl(op, graphKey())).then(function (session) { return session.run(feeds); }).then(function (results) {
         const out = results[Object.keys(results)[0]];
         const dims = out.dims, d = dims[dims.length - 3], h = dims[dims.length - 2], w = dims[dims.length - 1];
         return getViewers().then(function (v) { v.b.setVolume(out.data, d, h, w, { normalize: op.output && op.output.display === "normalize" }); status.textContent = (performance.now() - t0).toFixed(0) + " ms on your machine"; });
@@ -983,14 +987,14 @@
         const kb = op.graph_kb ? op.graph_kb[key] : "?";
         setDetails([["ONNX graph", kb + " KB, opset " + registry.onnx_opset],
                     ["Input", op.dynamic ? "any batch and image size" : "fixed 1×3×" + size + "×" + size],
-                    ["Exported with", "kornia " + registry.kornia + " / torch " + registry.torch.split("+")[0]],
+                    ["Exported with", "kornia " + (op.kornia || registry.kornia) + " / torch " + (op.torch || registry.torch).split("+")[0]],
                     op.sampling_folded ? ["Randomness", "the random parameters were drawn once at export, so the graph is deterministic"] : null]);
       }
       note.hidden = !note.textContent;
       if (op.mode !== "onnx") return;
       const key = graphKey();
       if (download) {
-        download.href = ROOT +op.graphs[key];
+        download.href = graphUrl(op, key);
         download.setAttribute("download", op.slug + (key === "default" ? "" : "-" + key.replace(/\|/g, "_")) + ".onnx");
         onnxNote.textContent = (op.graph_kb ? op.graph_kb[key] + " KB · " : "") + "opset " + registry.onnx_opset + " · " + (op.dynamic ? "any image size" : size + "×" + size + " only") + " · runs with onnxruntime, onnxruntime-web and the ort crate";
       }
@@ -1145,7 +1149,7 @@
       op.params.filter(function (p) { return p.kind === "live"; }).forEach(function (p) {
         feeds[op.inputs[next++]] = new ort.Tensor("float32", new Float32Array([state.params[p.name]]), [1]);
       });
-      return getSession(ROOT +op.graphs[graphKey()])
+      return getSession(graphUrl(op, graphKey()))
         .then(function (session) { return session.run(feeds); })
         .then(function (results) {
           const out = results[Object.keys(results)[0]];
@@ -1457,7 +1461,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     pinRelativeLinks();
-    fetch(ROOT +"registry.json")
+    fetch(ROOT + "registry.json", { cache: "no-cache" })
       .then(function (r) {
         if (!r.ok) throw new Error("registry.json: HTTP " + r.status);
         return r.json();
