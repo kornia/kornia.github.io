@@ -28,6 +28,9 @@ jobs:
       - name: Check site structure
         run: python3 .github/scripts/check_site.py
 
+      - name: Install Python-Markdown for the blog entries in llms.txt
+        run: python3 -m pip install --disable-pip-version-check markdown
+
       - name: Check Playground examples, metadata and agent index
         run: |
           node --check playground/playground.js

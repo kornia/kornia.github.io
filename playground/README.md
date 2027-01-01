@@ -100,6 +100,7 @@ python build/build.py              # everything (~10 min on CPU)
 After updating the registry or model index, run these commands from the website root with Node.js and Python 3:
 
 ```bash
+python3 -m pip install markdown  # build_llms.py reads the blog through build_blog.py
 python3 scripts/prerender_playground.py
 python3 scripts/build_llms.py
 python3 .github/scripts/check_site.py
