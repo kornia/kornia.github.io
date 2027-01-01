@@ -12,10 +12,35 @@
   // Absolute URL of playground/, resolved once from body[data-base] (the relative path from this
   // page). Every asset URL and pushed history entry is built from it, so switching operators with
   // pushState (which changes the document URL) never makes relative paths pile up.
-  const ROOT = new URL(document.body.dataset.base || "./", window.location.href).href;
+  const INITIAL_HREF = window.location.href;
+  const ROOT = new URL(document.body.dataset.base || "./", INITIAL_HREF).href;
+  const NON_RELATIVE_URL = /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)/i;
   const RUN_DELAY_MS = 30;
   const RUST_VERSION = "0.2.0";
   let preferredLang = "python"; // code tab opened by default; the sidebar's Rust filter switches it
+
+  // Freeze relative DOM URLs against the initial document URL before pushState changes
+  // location.pathname (e.g. from /playground/ to /playground/ops/<slug>/ or /playground/models/<slug>/).
+  function pinRelativeLinks() {
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      const raw = (a.getAttribute("href") || "").trim();
+      if (raw && !NON_RELATIVE_URL.test(raw)) a.setAttribute("href", new URL(raw, INITIAL_HREF).href);
+    });
+    document.querySelectorAll("img[src]").forEach(function (img) {
+      const raw = (img.getAttribute("src") || "").trim();
+      if (raw && !NON_RELATIVE_URL.test(raw)) img.setAttribute("src", new URL(raw, INITIAL_HREF).href);
+    });
+    document.querySelectorAll("[data-href]").forEach(function (node) {
+      const raw = (node.getAttribute("data-href") || "").trim();
+      if (raw && !NON_RELATIVE_URL.test(raw)) node.setAttribute("data-href", new URL(raw, INITIAL_HREF).href);
+    });
+  }
+
+  function opUrl(op) {
+    return op.status === "unsupported"
+      ? ROOT + "?op=" + encodeURIComponent(op.slug)
+      : ROOT + "ops/" + op.slug + "/";
+  }
 
   // ------------------------------------------------------------------ helpers
 
@@ -1338,7 +1363,7 @@
       const list = el("ul", "pg-list");
       ops.forEach(function (op) {
         const li = el("li", "pg-row pg-row-" + op.status);
-        const a = el("a", "pg-row-name", { href: ROOT +"ops/" + op.slug + "/", "data-op": op.id, title: op.reason || op.summary || op.name });
+        const a = el("a", "pg-row-name", { href: opUrl(op), "data-op": op.id, title: op.reason || op.summary || op.name });
         a.textContent = op.name;
         if (op.mode === "frames") {   // pre-rendered frames: the result is shown from images made offline
           const tag = el("span", "pg-tag pg-tag-small pg-tag-pre", { title: "pre-rendered frames: this operator has no live graph in the browser" });
@@ -1346,6 +1371,7 @@
           a.appendChild(tag);
         }
         a.addEventListener("click", function (ev) {
+          if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
           ev.preventDefault();
           select(op, true);
         });
@@ -1405,6 +1431,11 @@
 
   // Site header hamburger (the homepage wires the same markup in its inline script).
   function initNavToggle() {
+    const emailSlot = document.getElementById("email-contact");
+    if (emailSlot && !emailSlot.innerHTML) {
+      const addr = "hello" + "@" + "kornia.org";
+      emailSlot.innerHTML = '<a href="mailto:' + addr + '">' + addr + "</a>";
+    }
     document.querySelectorAll(".nav-links a[data-section]").forEach(function (a) {
       const on = location.pathname.indexOf("/" + a.dataset.section + "/") !== -1;
       a.classList.toggle("active", on);
@@ -1482,7 +1513,7 @@
       if (search) search.placeholder = mode === "models" ? "Search models" : "Search operators";
     }
     modeButtons.forEach(function (b) { b.addEventListener("click", function () {
-      if (b.dataset.mode === "pipes") { window.location.href = b.dataset.href || (ROOT + "pipelines/"); return; }   // the editor lives on its own page
+      if (b.dataset.mode === "pipes") { window.location.href = ROOT + "pipelines/"; return; }   // the editor lives on its own page
       setMode(b.dataset.mode);
     }); });
 
@@ -1515,7 +1546,7 @@
       if (issue) issue.href = "https://github.com/kornia/kornia.github.io/issues/new?title=" + encodeURIComponent("playground: " + op.id);
       if (sidebar) sidebar.highlight(op);
       if (push && window.history && window.history.pushState) {
-        window.history.pushState({ op: op.id }, "", ROOT +"ops/" + op.slug + "/");
+        window.history.pushState({ op: op.id }, "", opUrl(op));
       }
       if (push && window.innerWidth < 900) detail.scrollIntoView({ behavior: "smooth", block: "start" });
       if (typeof ort === "undefined") {
@@ -1534,13 +1565,14 @@
       registry.ops.find(function (o) { return o.status === "live"; });
     if (initial && !wantedModel) select(initial, false);
 
+    let initialModel = null;
     fetch(ROOT + "models/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (idx) {
       if (!idx || !window.PGModels) return;
       modelsIndex = idx;
       window.PGModels.buildList(idx, document.getElementById("pg-side"), selectModel, ROOT);
       if (wantedModel) {
         const m = idx.models.find(function (x) { return x.id === wantedModel || x.slug === wantedModel; });
-        if (m) selectModel(m, false); else if (initial) select(initial, false);
+        if (m) { initialModel = m; selectModel(m, false); } else if (initial) select(initial, false);
       }
     }).catch(function () { if (wantedModel && initial) select(initial, false); });
 
@@ -1549,11 +1581,12 @@
       const mid = ev.state && ev.state.model;
       const op = id ? registry.ops.find(function (o) { return o.id === id; }) : null;
       const model = mid && modelsIndex ? modelsIndex.models.find(function (m) { return m.id === mid; }) : null;
-      if (model) selectModel(model, false); else if (op) select(op, false); else if (initial) select(initial, false);
+      if (model) selectModel(model, false); else if (op) select(op, false); else if (initialModel) selectModel(initialModel, false); else if (initial) select(initial, false);
     });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    pinRelativeLinks();
     fetch(ROOT +"registry.json")
       .then(function (r) {
         if (!r.ok) throw new Error("registry.json: HTTP " + r.status);
