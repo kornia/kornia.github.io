@@ -1,44 +1,44 @@
 {
-  "generated_at": "2026-09-03T17:41:13Z",
+  "generated_at": "2027-01-02T11:30:07Z",
   "repos": {
     "kornia/kornia": {
-      "stars": 11342,
-      "contributors": 380,
-      "dependents": 17571
+      "stars": 12601,
+      "contributors": 445,
+      "dependents": 18023
     },
     "kornia/kornia-rs": {
-      "stars": 699
+      "stars": 792
     },
     "kornia/bubbaloop": {
-      "stars": 28
+      "stars": 35
     },
     "kornia/kornia-slam": {
-      "stars": 36
+      "stars": 122
     },
     "kornia/vision-rt": {
-      "stars": 16
+      "stars": 31
     },
     "kornia/sensor-rt": {
-      "stars": 2
+      "stars": 3
     },
     "kornia/tutorials": {
       "stars": 53
     },
     "kornia/kornia-examples": {
-      "stars": 91
+      "stars": 92
     },
     "kornia/limbus": {
-      "stars": 28
+      "stars": 27
     }
   },
   "packages": {
     "kornia": {
-      "downloads_last_month": 2991596
+      "downloads_last_month": 3288158
     }
   },
   "playground": {
-    "operators": 156,
-    "live": 124,
-    "demos": 134
+    "operators": 177,
+    "live": 158,
+    "demos": 175
   }
 }
